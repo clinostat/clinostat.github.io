@@ -1,0 +1,6 @@
+﻿"Target","Weeks","DevelopmentRows","LateRows","Incumbent","Components","Reference","ReferenceMAE","IncumbentMAE","CandidateMAE","ErrorReductionPct","IncumbentRMSE","CandidateRMSE","StatesImproved","StatesWorse","StatesTied"
+"occupancy","1","782","605","median_ensemble","boosted+extra_trees+ridge","last_observed","1.45038","1.253229","1.248026","0.415","1.925111","1.909659","24","15","0"
+"occupancy","2","744","576","median_ensemble","extra_trees+mean4+ridge","mean4","1.442111","1.461899","1.456258","0.386","2.200483","2.190812","21","18","0"
+"flu_rate","4","708","528","boosted","boosted+extra_trees+last_observed","last_observed","1.120662","0.684268","0.706999","-3.322","1.153223","1.192371","14","24","0"
+"flu_rate","5","675","502","boosted","boosted+extra_trees+last_observed","last_observed","1.335963","0.929312","0.933931","-0.497","1.51444","1.5288","20","18","0"
+"icu_occupancy","2","423","402","median_ensemble","extra_trees+boosted+ridge","mean4","1.95637","1.906826","1.902734","0.215","2.62421","2.604693","13","13","0"
