@@ -1,23 +1,492 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';base-uri 'none';form-action 'none';object-src 'none';connect-src 'none'"><meta name="referrer" content="no-referrer"><title>Clinostat | Performance and limits</title><link rel="stylesheet" href="evidence.css"></head>
-<body><header><nav><a href="index.html">Clinostat</a><span>Research pilot by invitation only</span></nav></header><main><p class="note">Historical research only. Clinostat does not collect responses here. GitHub Pages logs IP addresses. <a href="privacy.html">Safety and privacy</a></p>
-<p class="label">RESEARCH NOTES &nbsp; / &nbsp; V0.7 &nbsp; / &nbsp; 28 DEC 2026</p>
-<h1>When did the models help?</h1><p class="lead">Four of five public comparisons beat a simple baseline on average. In two of those wins, the uncertainty ranges missed far too often.</p>
-<aside><strong>No clinic-level accuracy estimate is available.</strong> This page uses historical state data and fictional tests. The guided pilot tests understanding. Never use these results to schedule staff, order supplies, triage or guide care.</aside>
-<h2>Five public comparisons</h2><p>Mean absolute error (MAE) is the average size of a miss, regardless of direction. Smaller is better. Occupancy uses percentage points. Flu uses admissions per 100,000 people. Compare numbers within a row only.</p>
-<div tabindex="0" role="region" aria-label="Historical results, scroll horizontally for all columns"><table><caption>Late historical sample · observations starting July 4, 2026 by forecast origin</caption><thead><tr><th scope="col">Measure</th><th scope="col">Model MAE</th><th scope="col">Baseline MAE</th><th scope="col">Error vs baseline</th><th scope="col">90% range<br>coverage</th><th scope="col">Cases /<br>states</th></tr></thead><tbody><tr><th scope="row">Inpatient occupancy<small>1 wk · nowcast</small></th><td>1.253<small>Median ensemble</small></td><td>1.450<small>Last value</small></td><td><b>13.59% lower</b></td><td>90.7%</td><td>605 / 39</td></tr>
-<tr><th scope="row">Inpatient occupancy<small>2 wk</small></th><td>1.462<small>Median ensemble</small></td><td>1.442<small>4-week mean</small></td><td><b>1.37% higher</b></td><td>91.7%</td><td>576 / 39</td></tr>
-<tr><th scope="row">Flu admissions<small>4 wk</small></th><td>0.684<small>Gradient boosting</small></td><td>1.121<small>Last value</small></td><td><b>38.94% lower</b></td><td>62.3%</td><td>528 / 38</td></tr>
-<tr><th scope="row">Flu admissions<small>5 wk</small></th><td>0.929<small>Gradient boosting</small></td><td>1.336<small>Last value</small></td><td><b>30.44% lower</b></td><td>61.6%</td><td>502 / 38</td></tr>
-<tr><th scope="row">ICU occupancy<small>2 wk</small></th><td>1.907<small>Median ensemble</small></td><td>1.956<small>4-week mean</small></td><td><b>2.53% lower</b></td><td>90.5%</td><td>402 / 26</td></tr></tbody></table></div>
-<p class="note">On small screens scroll the table sideways. The percent change compares unrounded errors. Cases include repeated observations of the same states.</p>
-<h2>Three reasons for caution</h2>
-<article><h3>Timing changes the meaning</h3><p>Weeks count from the observation. The one-week inpatient result estimates a Wednesday that had already passed by the assumed Friday release. That is a nowcast, not advance warning.</p></article>
-<article><h3>A simple average won</h3><p>At two weeks, inpatient occupancy was closer to its recent four-week average than to the selected model on average. Complexity can add error.</p></article>
-<article><h3>Flu uncertainty was too narrow</h3><p>A well-calibrated 90% range would contain roughly nine out of ten actual values. The flu ranges contained only about six out of ten. A lower average error cannot fix that.</p></article>
-<h2>Why the homepage says 10.5%</h2><p>A separate test ran the local algorithm on public series from Indiana, New Jersey, Tennessee, Utah and Washington. At one report week, inpatient occupancy error fell 10.5% while flu admissions count error rose 7.9%. These five states had unusually complete histories. They cannot represent all clinics. This test used different targets and samples from the pooled comparison above.</p>
-<h2>Experiments we held back</h2><p><b>Blending models.</b> Combining the incumbent with three candidates chosen on earlier data reduced inpatient error by 0.415% and 0.386% and ICU error by 0.215%, but raised flu error by 3.32% and 0.50% at four and five weeks. The blend stays experimental. <a href="comparison.csv" download>Download the five comparison rows (CSV)</a>.</p>
-<p><b>Repeating patterns.</b> On fictional visits built to repeat quarterly, extra lags reduced four-week error by 84.5%. Without that pattern they increased it by 10.0%. This synthetic test cannot establish a scheduling pattern in a clinic.</p>
-<h2>How to read this evidence</h2><p>Development selection cutoff June 6, 2026. Late comparisons score revised observations using first-release inputs, 80–100% reporting coverage and a December 27 frozen snapshot. The simple comparator was chosen on development data. The same history has been used repeatedly. Changes could reflect chance, season or selection. These results do not measure prospective performance or fairness across groups. Recorded visits can miss unmet demand.</p>
-<p>Studio examples span 1, 2 and 4 weeks. The separate public study uses the horizons in the table. No independent facility validation or prospective safety review is complete.</p>
-<footer><a href="https://data.cdc.gov/d/rhwp-grxi" rel="noreferrer">CDC original releases ↗</a> · <a href="https://data.cdc.gov/d/ua7e-t2fy" rel="noreferrer">Revised series ↗</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Model performance · Clinostat 0.8</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-oXsxCJXDfMeTK4HDILENbYFwAGoUdCdvyH/y5LP9bFw='; script-src 'sha256-8J4dK0wDagBnR93HO40Xf3bi1s4aRHFp+L0PzTFDX9Q='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<style>*{box-sizing:border-box}
+:root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
+button,select{min-height:42px;border:1px solid var(--rule);border-radius:9px;background:white;font-size:var(--small);font-weight:600;padding:9px 15px}
+button:hover,select:hover{border-color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b76422;outline-offset:4px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;top:10px;left:12px;padding:12px;background:white;z-index:5}
+.wrap{width:min(1190px,91%);margin:auto}
+.mast{background:#fff;border-bottom:1px solid var(--rule)}
+.mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mastrow{min-height:76px}
+.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
+.mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
+.mark i:nth-child(2){height:31px}
+.mark i:nth-child(3){height:23px;background:#30ab89}
+.mark i:last-child{height:11px;background:#30ab89}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+.quiet{background:transparent;color:var(--teal)}
+.primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
+.primary:hover{background:#004f47}
+.heading{padding:34px 0 24px;align-items:end}
+.kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.5vw,3.4rem);margin-top:5px}
+h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+h3{font-size:1.42rem}
+.scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
+.scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
+#metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
+.measure{padding:17px 19px;text-align:left;font-weight:500;color:var(--muted)}
+.measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
+.measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
+.measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
+.measure canvas{width:46%;min-width:0;height:38px}
+.measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
+.measure[aria-pressed=true] strong{color:#fff}
+.toolbar{margin:32px 0 7px}
+.seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
+.seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
+.seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
+.seg button:hover{color:var(--teal)}
+.context,.caution{color:var(--muted);font-size:.91rem}
+.context{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);gap:18px}
+.card{padding:clamp(18px,2vw,28px)}
+.plot{display:flex;flex-direction:column}
+.plothead{align-items:start}
+.big{font-size:1rem;color:var(--muted)}
+.big strong{font-size:clamp(2.35rem,4vw,3.25rem);color:var(--ink);letter-spacing:-.05em;line-height:1.25;font-weight:610}
+.range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
+.range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
+#visual{position:relative;margin:16px 0 7px}
+#chart{height:238px;display:block;width:100%}
+.tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
+.key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
+.key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
+.key span:nth-child(2):before{border-top:3px dashed var(--blue)}
+.key span:nth-child(3):before{border-top:10px solid #c7d9ff}
+.key span:nth-child(4):before{border-color:var(--warm)}
+.lower{border-top:1px solid var(--rule);margin-top:22px;padding-top:15px;justify-content:start;gap:10px}
+.lower a{margin-left:auto}
+.lower select{padding:5px 8px;font-size:.83rem}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:95px;min-height:42px}
+#response{margin-top:12px;font-size:.95rem}
+.audit h3{margin:11px 0 20px}
+.audit p,.audit .line,.details{font-size:.91rem}
+.audit p{color:var(--muted);margin-top:13px}
+.audit .line{gap:6px}
+.audit progress{display:block;height:9px;margin:8px 0 16px;width:100%;border:none;border-radius:5px;overflow:hidden;background:#edf1f0;appearance:none}
+progress::-webkit-progress-bar{background:#edf1f0}
+progress::-webkit-progress-value{background:var(--bar,var(--teal));border-radius:5px}
+progress::-moz-progress-bar{background:var(--bar,var(--teal))}
+.audit progress:last-child{--bar:#91a2ae}
+#calibration{padding-top:19px;border-top:1px solid var(--rule);margin-top:22px}
+.blocks{margin:14px 0;display:flex;gap:4px}
+.blocks i{flex:1;height:21px;border-radius:3px;background:var(--teal)}
+.blocks .miss{background:repeating-linear-gradient(135deg,#fcdec3 0 3px,#ad5523 3px 5px)}
+.notes{padding:12px 15px;background:#fff5e8;color:#753e20!important;border-radius:9px}
+.details{margin:23px 0}
+details{border-top:1px solid var(--rule);padding:0 2px}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{padding:17px 0;font-weight:600;color:var(--teal)}
+details>div{padding:0 0 18px;overflow:auto}
+details p+p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+td,th{padding:12px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+caption{text-align:left;margin-bottom:10px}
+.prose p{margin:14px 0;max-width:76ch;color:#344f51}
+.prose h3:not(:first-child){margin-top:30px}
+.caution{margin-top:18px}
+footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:var(--small)}
+@media(max-width:930px){
+ .grid{grid-template-columns:1fr}
+ #metricPicker{grid-template-columns:repeat(2,1fr)}
+ .heading{padding-top:24px}
+}
+@media(max-width:650px){
+ .mastrow{padding-top:12px;gap:5px}
+ nav{order:3;flex-basis:100%;justify-content:space-between}
+ .brand{font-size:1.36rem}
+ .scenario,.scenario select{display:block;width:100%;margin:4px 0 0}
+ .heading{padding-bottom:16px;gap:10px}
+ #metricPicker{gap:8px}
+ .measure{padding:11px;font-size:.82rem;border-radius:12px}
+ .measure strong{font-size:1.45rem}
+ .measure canvas{height:30px}
+ .toolbar{margin:22px 0 12px;gap:12px}
+ .seg{width:100%}
+ .seg button{flex:1;padding:5px;font-size:.84rem}
+ .range{padding:8px 10px}
+ .range b{font-size:1.1rem}
+ .mini{letter-spacing:1px;font-size:.69rem}
+ .plothead{gap:7px}
+ #chart{height:210px}
+ .lower a{margin-left:0}
+ .lower{justify-content:space-between}
+ #reveal{width:100%}
+ .key{font-size:.78rem;gap:5px 10px}
+ .key span:before{width:12px}
+ footer.wrap{gap:8px}
+}
+@media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:nowrap}
+#withheld{font-size:.98rem;line-height:1.6}
+@media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
 
+.site{background:#f9faf6}
+.site .mast{background:#f9faf6;border:0}
+.about{font-size:.95rem;text-decoration:none}
+.about span{font-size:1.2rem;margin-left:6px}
+.hero{background:#0b3235;color:white;overflow:hidden}
+.heroGrid{display:grid;grid-template-columns: 1fr 1.1fr;gap:7%;align-items:center;min-height:520px;padding-block:64px}
+.hero .kicker{color:#9ae2c5}
+.hero h1{font:normal clamp(3.1rem,5.5vw,5.65rem)/1.03 Georgia,serif;letter-spacing:-.052em;max-width:12ch;margin:26px 0 21px;text-wrap:initial}
+.hero em{color:#b7f5db;white-space:nowrap}
+.heroGrid>div>p{font-size:1.07rem;line-height:1.68;color:#d7e7e2;max-width:49ch}
+.hero .primary{background:#c2f4d7;color:#103837;margin-top:31px;padding:14px 20px}
+.hero .primary:hover{background:white}
+figure{margin:0;min-width:0}
+figcaption,.ends,#readout{display:flex;justify-content:space-between;gap:5px 15px;flex-wrap:wrap;align-items:baseline}
+figcaption{font-size:1.14rem;font-weight:600}
+figcaption span:last-child,.ends{font-size:.8rem;color:#b6d2cd;font-weight:400}
+#canvasBox{margin-top:18px}
+#waves{display:block;width:100%;height:228px;touch-action:pan-y}
+#cursor{width:100%;margin:-7px 0 -6px;accent-color:#f8cb7a}
+#readout{margin:15px 0 0;padding-top:11px;border-top:1px solid #386062;font-size:.95rem;font-variant-numeric:tabular-nums}
+#readout strong{color:#ffda89}
+.hero details{font-size:.83rem;color:#d0e5e1;border:none}
+.hero summary{color:#a7dbc9;font-weight:500;padding:10px 0}
+.site section{padding:58px 0;border-bottom:1px solid var(--rule)}
+.site section:last-child{border:0}
+.site section h2{font:normal clamp(2.1rem,3.7vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
+.site section p{max-width:86ch;color:#3a5354;line-height:1.68}
+.site section .lead{font-size:1.07rem;margin-bottom:26px;max-width:74ch}
+.site section .footnote{font-size:.91rem;margin:17px 0;max-width:110ch}
+.site section details{margin-top:14px}
+.site section details p{padding-bottom:1.1em}
+.site section details+details{margin:0}
+.scrollbox{overflow:auto;border-radius:12px;border:1px solid var(--rule)}
+.site table{background:white;font-size:.93rem}
+.site td,.site th{text-align:right;vertical-align:middle;padding:18px 14px}
+.site tr:last-child td{border-bottom:none}
+.site th{font-size:.83rem;background:#eef3ee}
+.site td:first-child,.site th:first-child{text-align:left}
+.site td:first-child{font-weight:600}
+.site td:nth-child(5){font-weight:700}
+.good{color:#006958}
+.poor{color:#9f4013}
+.compare{padding:28px;background:#fff;border:1px solid var(--rule);border-radius:18px;display:grid;grid-template-columns:1fr 1.35fr;gap:6%}
+.compare>div{min-width:0}
+.compare label{font-size:.86rem;font-weight:500;display:block}
+.compare select{display:block;width:100%;margin:4px 0 17px;padding:11px}
+.compare .audit{padding-top:13px}
+.compare .line{overflow-wrap:anywhere}
+.compare .footnote{margin-bottom:0!important}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0}
+.columns h3{margin:12px 0;font-size:1.26rem}
+.columns>div{border-top:3px solid #239c82}
+.columns p{font-size:.97rem}
+@media(max-width:930px){
+ .heroGrid{gap:4%;padding-block:46px}
+ .hero h1{font-size:clamp(2.72rem,5.8vw,3.5rem)}
+ .heroGrid>div>p{font-size:1rem}
+ .site td,.site th{padding:10px}
+}
+@media(max-width:760px){
+ .heroGrid,.columns,.compare{grid-template-columns:1fr;gap:22px}
+ .heroGrid{padding-block:36px}
+ .hero h1{font-size:clamp(2.5rem,10.6vw,3.8rem);margin:20px 0}
+ .site section{padding:35px 0}
+ .compare{padding:17px;gap:7px}
+ .site table{min-width:735px}
+ .site .scrollbox:before{content:'Scroll across to see all scores →';font-size:.8rem;display:block;padding:10px;color:var(--muted)}
+ #waves{height:182px}
+ .hero .primary{margin-top:21px}
+ .hero figure{margin-top:14px}
+ .columns{gap:16px}
+}
+@media print{.hero{print-color-adjust:exact}.heroGrid{display:block}.site .scrollbox,.site table{min-width:0}.site td,.site th{padding:4px;font-size:10px}.site section{break-inside:avoid}.site .scrollbox:before{display:none}}
+
+.period{display:flex;align-items:center;gap:14px 30px;margin:18px 0 22px}
+.period label{display:block;font-size:.9rem;font-weight:600}
+.period select{display:block;max-width:100%;margin-top:6px}
+.period #periodNote{font-size:.92rem;max-width:56ch}
+@media(max-width:860px){
+ .period{display:block}
+ .period #periodNote{margin-top:10px}
+ .site .scrollbox{border:none;border-radius:0}
+ .site .scrollbox:before{display:none}
+ .site table,.site tbody,.site tr{display:block;min-width:0;background:none}
+ .site thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .site tr{margin:0 0 12px;border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+ .site td{display:flex;justify-content:space-between;background:white;gap:6px;padding:8px 13px}
+ .site td:first-child{background:#e6f1eb;padding:12px 13px}
+ .site td:not(:first-child):before{content:attr(data-label);color:var(--muted);text-align:left;font-weight:400}
+ .site td:last-child{flex-wrap:wrap}
+}
+@media(max-width:365px){.site nav a{font-size:.82rem}.site nav{gap:10px}.site .hero h1{font-size:2.3rem}}
+
+.jump{display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap}
+.jump a:not(.primary),.hero .limit a{color:#b7f5db}
+.heroGrid>div>.limit{margin-top:18px;font-size:.85rem;line-height:1.55;color:#c8e1db}
+#about p+p{margin-top:16px}
+@media(max-width:760px){.hero h1{margin-block:15px}.heroGrid>div>.limit{margin-top:12px}}
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#results">Skip to the research results</a>
+<header class="mast">
+ <div class="wrap mastrow">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+  <nav aria-label="Research"><a href="#results">Results</a><a href="#benchmark">Comparison</a><a href="#method">Methods</a></nav>
+  <a class="about" href="studio.html">Simulator <span>↗</span></a>
+ </div>
+</header>
+<main id="top">
+ <div class="hero" hidden><div class="wrap heroGrid">
+  <div>
+   <div class="kicker">Student research &nbsp; / &nbsp; Version 0.8</div>
+   <h1>Forecasting as a <em>public good.</em></h1>
+   <p>Can a hospital see a surge coming? We test how well weekly forecasts anticipate changes in flu admissions and bed occupancy across U.S. states.</p>
+   <div class="jump"><a class="primary" href="studio.html">Try the simulator &nbsp; →</a><a href="#results">See results ↓</a></div>
+   <p class="limit">Research only. Never use for care or resource decisions. GitHub Pages logs IP addresses. <a href="privacy.html">Safety &amp; privacy</a></p>
+  </div>
+  <figure>
+   <figcaption><span>Flu admissions</span><span>Per 100,000 people</span></figcaption>
+   <div id="canvasBox"><canvas id="waves" role="img" aria-label="Weekly distribution of observed admission rates in the study sample. Select a week below for values."></canvas></div>
+   <input id="cursor" type="range" min="0" max="52" value="48" aria-label="Week ending" aria-describedby="readout">
+   <div class="ends"><span>Dec 2025</span><span>Dec 2026</span></div>
+   <div id="readout" role="status"></div>
+   <details><summary>How to read the lines</summary><p>Gold traces the median observed rate. Each green line is another percentile, from the 5th through the 95th in steps of five. The states with usable reports change each week. These revised historical rates describe the five-week evaluation sample. Each jurisdiction counts equally. Move the slider or use its arrow keys.</p></details>
+  </figure>
+ </div></div>
+ <div class="wrap">
+  <section id="results">
+   <div class="kicker">Historical evaluation &nbsp; / &nbsp; 2025–26</div>
+   <h2>Where did accuracy improve?</h2>
+   <p class="lead">We evaluated three approaches on the same cases. Smaller average misses are better. These state-level models differ from the fictional clinic simulator. We reused these weeks during model design.</p>
+   <noscript><p>JavaScript is needed for interactive tables. <a href="results.csv">Download study results (CSV)</a>.</p></noscript><div class="period"><label>Evaluation period <select id="period"><option value="all">Full historical sample</option><option value="late">From July 4, 2026</option><option value="peak">Highest 10% of observed values</option></select></label><p id="periodNote" role="status"></p></div><div class="scrollbox" role="region" aria-label="Forecast error comparison" tabindex="0">
+   <table><thead><tr><th>Measure</th><th>Cases</th><th>Simple rule</th><th>v0.7</th><th>v0.8</th><th>Change in error vs v0.7</th><th>Coverage of 90% range</th></tr></thead>
+   <tbody></tbody></table>
+   </div>
+   <p class="footnote">Occupancy uses percentage points. Flu uses weekly admissions per 100,000 people. The simple rule uses the most recent value for flu and the nowcast, and a four-week mean for the other rows. The one-week occupancy estimate describes a Wednesday that had passed by Friday’s assumed release. A nowcast gives no advance warning.</p>
+   <details><summary>What counts as an improvement?</summary>
+    <p>The change compares average error with version 0.7. Lower means a smaller miss. Coverage shows how often actual values fell inside the model’s range. Narrow ranges can miss too often. Wide ranges can include almost everything while offering little precision.</p>
+    <p>Clinostat 0.8 combines regional and national growth with the previous boosted flu model. For occupancy, it blends calendar-aware regression with the existing ensemble. We tuned these choices on reused history, including the period shown. We also widened the flu ranges after seeing earlier misses. These estimates need a fresh season of evaluation.</p><p>With all the weeks included, resampling groups of consecutive weeks gave a range of improvements that crossed zero for every measure. Five-week flu error improved in 17 of 53 weeks, with many ties. The overall gain may be sensitive to the season.</p>
+   </details>
+  </section>
+  <section id="benchmark">
+   <div class="kicker">Archived forecasts &nbsp; / &nbsp; CDC FluSight archive</div>
+   <h2>Compare the same flu weeks</h2>
+   <p class="lead">In the autumn sample, Clinostat beat 24 of 37 entries at four weeks and 17 of 40 at five weeks among entries with complete overlap. The best observed entries were Georgia Tech at four weeks and NU-EMBERS at five. Clinostat’s error was 18.3% and 43.5% higher, respectively. Choose a lead time and an archived submission. Each comparison uses the same dates and locations for both models. Missing forecasts can change which cases count.</p>
+   <div class="compare">
+    <div><label>Clinostat observation lead<select id="lead"><option value="4">4 weeks</option><option value="5">5 weeks</option></select></label>
+    <label>Archive entry<select id="peer"></select></label>
+    <p class="footnote" id="sample"></p></div>
+    <div class="audit" id="comparison" role="status"><noscript>Enable JavaScript for the comparison controls or open the <a href="benchmark.csv">archived scores (CSV)</a>.</noscript></div>
+   </div>
+   <p class="footnote">The hub deadline came five days after Clinostat’s assumed data release. Lead times here count from Clinostat’s last observation. The hub labels these horizons two and three. This check scores point estimates using mean absolute error. CDC’s official evaluation uses a different score that includes uncertainty.</p>
+   <p class="footnote">On the same 182 four-week cases, Clinostat missed by 1.173 admissions per 100,000 on average. The CDC ensemble missed by 1.135 at an earlier deadline and 1.041 at the later one. The gap was smaller with the earlier deadline.</p>
+   <details><summary>Why results can change from one season to the next</summary>
+    <p>States in the same week can experience the same surge. Hundreds of state observations may span only a few distinct weeks. Comparing many methods and choosing a winner afterward can overstate the advantage. The strongest entry on these weeks may fall behind in a new season.</p>
+    <p>Clinostat’s earlier four-model comparison included development data. Only one later week was common to all four. This comparison focuses on the later autumn period and reports missing submissions for each model.</p>
+   </details>
+  </section>
+  <section id="method">
+   <div class="kicker">Research design</div>
+   <h2>How the tests work</h2>
+   <div class="columns">
+    <div><h3>Follow the calendar</h3><p>Use initial reports to build the forecast. As each week arrives, train only on outcomes already available. Score against a frozen set of revised observations. Check reporting gaps before counting a case.</p></div>
+    <div><h3>Keep a simple rival</h3><p>Compare each candidate with a recent observation or a four-week average. A recent average can be hard to beat when a series is stable. Test small changes against both that rule and the previous version.</p></div>
+    <div><h3>Check uncertainty</h3><p>A forecast can get the average closer while underestimating the chance of a large miss. Check range width, coverage and the size of errors outside the range, especially during abrupt changes.</p></div>
+   </div>
+   <details><summary>What did the fictional clinic tests show?</summary><p>A separate nine-model blend reduced average error by 15.0% versus version 0.7 on 4,608 reserved synthetic forecasts. It lost 134 of 288 runs. Error rose 14.0% for sparse demand. Its 90% range contained 87.6% of outcomes overall in this sample, and only 71.4% when variability jumped. The simulated units and scenarios differ from the public hospital tests.</p></details>
+   <details><summary>Source data and further reading</summary>
+    <p>The frozen series ends December 12, 2026. The snapshot flagged stale data and reporting anomalies. We filter for 80–100% reporting, bound occupancy to 0–100% and exclude unavailable cases. Historical observations come from <a href="https://data.cdc.gov/d/rhwp-grxi">initial hospital reports</a> and <a href="https://data.cdc.gov/d/ua7e-t2fy">revised CDC data</a>. The comparison uses the <a href="https://github.com/cdcepi/FluSight-forecast-hub">FluSight archive</a>. Read the <a href="https://www.cdc.gov/flu-forecasting/evaluation/2025-2026-report.html">CDC evaluation</a> for official scores and rules.</p>
+   </details>
+  </section>
+  <section id="about">
+   <div class="kicker">About Clinostat</div>
+   <h2>Student research into healthcare forecasting</h2>
+   <p class="lead">Clinostat studies how well simple and adaptive models can describe future demand using weekly totals. The public study uses U.S. state reports. Clinic exercises use fictional observations. Accuracy at individual facilities remains unknown.</p>
+   <p>For earlier state and DC charts, context studies and exports, open the <a href="archive.html">archived 0.7 research workspace</a>. <a href="results.csv">Study scores (CSV)</a> · <a href="benchmark.csv">Comparison scores (CSV)</a>.</p>
+   <p>For research only. Never use these results for treatment, staffing, scheduling, purchasing or other real decisions. This page takes no personal information or uploads. Charts run in your browser. Web hosts and external sites may log requests.</p>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; 0.8 &nbsp; · &nbsp; <a href="#about">About</a> &nbsp; · &nbsp; <a href="privacy.html">Privacy</a></span><a href="index.html">Home ↑</a></footer>
+<script>(() => {
+  'use strict';
+  const weeks = [["2025-12-13",34,1.062,1.173,1.396,1.757,2.03,2.076,2.21,2.249,2.292,2.434,2.646,2.748,3.153,3.309,3.908,4.555,4.761,5.257,5.81],["2025-12-20",35,1.799,2.313,2.89,3.686,3.985,4.665,4.805,5.055,5.353,5.739,6.344,6.694,6.815,7.812,9.017,9.413,9.585,11.182,12.317],["2025-12-27",32,3.715,6.503,6.662,7.741,8.775,9.519,9.642,10.242,10.625,11.822,11.941,12.541,12.913,13.668,13.921,14.762,15.498,16.228,17.936],["2026-01-03",34,4.495,7.521,7.805,9.406,10.396,11.604,11.823,12.967,13.652,14.165,16.243,16.708,17.937,18.169,18.933,19.467,19.992,20.993,22.844],["2026-01-10",30,3.509,4.489,5.862,6.119,6.674,7.103,7.526,8.854,9.393,9.536,10.153,11.731,12.012,12.071,12.224,12.393,12.855,14.455,16.252],["2026-01-17",27,2.625,3.209,3.949,4.393,4.882,5.241,5.537,5.845,6.376,6.53,6.761,7.047,7.17,7.279,7.739,8.304,9.737,11.278,12.457],["2026-01-24",29,2.761,3.051,3.228,3.882,4.317,4.439,4.551,4.897,5.329,5.679,5.881,6.085,6.23,6.614,7.23,7.253,8.153,9.117,9.532],["2026-01-31",36,2.119,2.38,2.801,3.137,3.422,3.501,3.668,3.784,4.284,4.419,4.769,4.911,5.114,5.73,6.474,6.818,6.905,6.991,7.722],["2026-02-07",36,1.499,1.732,2.134,2.213,2.883,3.163,3.222,4.186,4.287,4.488,4.661,4.84,4.913,5.157,5.496,6.43,6.861,7.108,7.296],["2026-02-14",36,1.224,1.695,2.121,2.408,2.694,3.399,3.507,3.766,3.953,4.255,4.354,4.435,4.54,4.972,5.46,6.002,6.924,7.918,8.665],["2026-02-21",37,1.141,1.875,2.171,2.709,2.762,3.157,3.371,3.597,4.017,4.244,4.435,4.617,4.664,4.79,5.296,5.845,6.063,6.686,7.493],["2026-02-28",31,1.056,1.227,1.834,2.109,2.209,2.271,2.332,2.387,2.594,3.06,3.386,3.473,3.708,3.803,4.203,4.393,4.772,5.299,5.916],["2026-03-07",35,1.049,1.4,1.666,1.744,1.811,1.866,2.109,2.35,2.439,2.491,2.74,2.795,2.942,2.987,3.234,3.482,4.026,4.259,4.85],["2026-03-14",34,0.902,1.173,1.258,1.307,1.376,1.481,1.756,1.847,1.883,2.088,2.248,2.402,2.529,2.7,3.068,3.421,3.503,3.595,5.207],["2026-03-21",34,0.664,0.9,0.988,1.003,1.13,1.373,1.55,1.641,1.779,1.883,1.974,2.037,2.113,2.142,2.231,2.288,2.66,2.846,3.303],["2026-03-28",34,0.258,0.368,0.423,0.539,0.579,0.603,0.616,0.673,0.809,0.843,0.885,1.043,1.096,1.123,1.303,1.399,1.452,1.669,1.762],["2026-04-04",31,0.188,0.295,0.311,0.49,0.541,0.569,0.576,0.665,0.688,0.748,0.8,0.81,0.868,0.925,0.996,1.079,1.151,1.191,1.322],["2026-04-11",27,0.211,0.26,0.346,0.427,0.447,0.463,0.482,0.532,0.567,0.621,0.646,0.667,0.673,0.695,0.733,0.782,0.894,1.026,1.203],["2026-04-18",28,0.159,0.207,0.239,0.342,0.426,0.45,0.476,0.493,0.503,0.52,0.54,0.565,0.61,0.649,0.69,0.75,0.802,1.024,1.504],["2026-04-25",33,0.221,0.252,0.311,0.33,0.345,0.366,0.379,0.382,0.466,0.49,0.52,0.544,0.566,0.635,0.712,0.785,0.868,0.899,0.913],["2026-05-02",31,0.103,0.199,0.219,0.227,0.259,0.285,0.339,0.364,0.375,0.388,0.402,0.421,0.44,0.47,0.512,0.541,0.607,0.71,1.141],["2026-05-09",25,0.124,0.138,0.163,0.182,0.19,0.213,0.215,0.222,0.253,0.276,0.321,0.355,0.372,0.38,0.388,0.478,0.643,0.691,0.746],["2026-05-16",30,0.118,0.134,0.14,0.149,0.191,0.209,0.225,0.247,0.283,0.298,0.35,0.399,0.43,0.468,0.492,0.559,0.758,0.881,0.994],["2026-05-23",29,0.02,0.054,0.09,0.111,0.118,0.141,0.169,0.19,0.197,0.214,0.232,0.265,0.316,0.374,0.408,0.46,0.612,0.753,1.12],["2026-05-30",28,0,0.038,0.065,0.099,0.111,0.115,0.126,0.127,0.14,0.155,0.178,0.211,0.22,0.3,0.35,0.357,0.425,0.606,0.753],["2026-06-06",29,0,0,0.045,0.055,0.067,0.085,0.097,0.105,0.127,0.149,0.162,0.206,0.227,0.252,0.257,0.283,0.289,0.386,0.572],["2026-06-13",31,0.021,0.049,0.053,0.067,0.073,0.082,0.09,0.095,0.125,0.138,0.142,0.146,0.195,0.271,0.307,0.332,0.396,0.44,0.622],["2026-06-20",26,0,0,0,0.017,0.047,0.052,0.055,0.058,0.091,0.096,0.106,0.113,0.149,0.178,0.227,0.251,0.333,0.411,0.507],["2026-06-27",28,0,0,0.03,0.053,0.056,0.059,0.063,0.079,0.085,0.098,0.112,0.132,0.143,0.181,0.221,0.32,0.398,0.492,0.592],["2026-07-04",33,0,0.027,0.039,0.05,0.052,0.058,0.063,0.07,0.072,0.088,0.101,0.128,0.14,0.143,0.194,0.223,0.26,0.365,0.455],["2026-07-11",29,0,0,0.005,0.028,0.03,0.047,0.055,0.064,0.067,0.069,0.071,0.073,0.078,0.095,0.126,0.163,0.241,0.278,0.34],["2026-07-18",24,0.003,0.019,0.029,0.035,0.048,0.055,0.057,0.06,0.069,0.076,0.084,0.09,0.098,0.117,0.135,0.144,0.179,0.224,0.282],["2026-07-25",29,0,0,0.036,0.042,0.05,0.054,0.055,0.06,0.071,0.075,0.099,0.112,0.117,0.123,0.128,0.174,0.188,0.253,0.357],["2026-08-01",32,0,0,0.009,0.025,0.032,0.035,0.045,0.052,0.062,0.067,0.073,0.095,0.109,0.128,0.136,0.198,0.234,0.251,0.424],["2026-08-08",30,0,0,0.006,0.025,0.034,0.056,0.064,0.085,0.09,0.092,0.102,0.11,0.115,0.172,0.201,0.214,0.247,0.296,0.36],["2026-08-15",23,0.014,0.022,0.04,0.05,0.059,0.067,0.073,0.08,0.084,0.086,0.114,0.129,0.143,0.146,0.169,0.216,0.234,0.294,0.478],["2026-08-22",29,0,0,0.058,0.068,0.076,0.086,0.107,0.11,0.116,0.126,0.137,0.144,0.159,0.176,0.19,0.217,0.266,0.333,0.668],["2026-08-29",26,0.052,0.056,0.068,0.109,0.123,0.13,0.134,0.136,0.143,0.15,0.166,0.19,0.198,0.208,0.228,0.276,0.325,0.408,0.45],["2026-09-05",30,0.021,0.056,0.07,0.095,0.109,0.127,0.164,0.171,0.18,0.191,0.197,0.207,0.242,0.324,0.37,0.428,0.434,0.545,0.602],["2026-09-12",26,0.074,0.091,0.109,0.135,0.14,0.162,0.193,0.214,0.248,0.255,0.26,0.27,0.319,0.373,0.44,0.453,0.54,0.661,0.84],["2026-09-19",23,0.059,0.091,0.113,0.16,0.194,0.223,0.239,0.281,0.309,0.316,0.324,0.361,0.378,0.394,0.476,0.599,0.672,0.696,1.008],["2026-09-26",30,0.182,0.242,0.275,0.347,0.377,0.414,0.427,0.43,0.453,0.488,0.533,0.558,0.569,0.637,0.744,0.783,0.989,1.34,1.637],["2026-10-03",29,0.321,0.391,0.436,0.478,0.488,0.548,0.614,0.632,0.649,0.685,0.739,0.761,0.803,0.854,0.865,0.95,1.024,1.341,2.007],["2026-10-10",25,0.375,0.429,0.442,0.546,0.587,0.599,0.635,0.708,0.751,0.836,0.856,0.883,0.939,0.952,0.996,1.083,1.32,1.744,2.562],["2026-10-17",24,0.391,0.549,0.652,0.702,0.742,0.76,0.792,0.86,0.936,0.977,1.008,1.093,1.194,1.24,1.317,1.42,1.765,2.051,2.937],["2026-10-24",23,0.665,0.757,0.823,0.853,0.89,0.932,1.041,1.175,1.232,1.348,1.381,1.399,1.412,1.469,1.583,1.685,1.848,1.93,2.026],["2026-10-31",30,0.874,0.899,1.093,1.222,1.266,1.351,1.518,1.55,1.647,1.874,1.983,2.116,2.272,2.658,2.688,2.761,3.015,3.227,3.905],["2026-11-07",25,0.962,1.166,1.481,1.667,1.921,2.019,2.134,2.196,2.341,2.472,2.682,2.773,2.981,3.325,3.416,3.527,3.683,3.965,4.456],["2026-11-14",27,1.005,1.279,1.508,1.648,2.043,2.149,2.176,2.28,2.503,2.616,2.77,3.114,3.641,3.877,3.965,4.01,4.301,6.215,6.929],["2026-11-21",27,2.231,2.561,2.763,2.893,2.955,2.992,3.117,3.169,3.266,3.825,3.883,4.139,4.55,4.639,4.973,5.382,6.242,7.146,7.364],["2026-11-28",26,2.371,2.659,3.101,3.333,3.525,4.098,4.353,4.582,4.718,4.795,4.972,5.138,5.688,6.222,6.379,6.553,7.05,7.473,7.813],["2026-12-05",28,3.444,3.587,3.945,4.576,4.716,5.384,5.793,6.14,6.205,6.467,6.948,7.135,7.699,7.831,7.901,8.069,9.75,10.623,11.182],["2026-12-12",21,3.265,3.569,3.701,5.197,5.68,5.851,5.948,6.08,6.107,6.199,6.328,6.458,6.833,6.871,7.01,7.155,7.409,7.9,8.665]]
+;
+  const rows = [{"name":"ACCIDDA-Chromantis","local":1.06661415730486,"other":1.07259994132578,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"ACCIDDA-insightcast","local":1.21050475274628,"other":1.63119976867623,"cases":155,"states":33,"dates":6,"h":4,"wins":5},{"name":"bayvaxbio-CountCast","local":1.17037690318617,"other":1.31280342033029,"cases":155,"states":33,"dates":6,"h":4,"wins":5},{"name":"BFrimpong-baseline","local":1.25942610217205,"other":2.43562039004041,"cases":157,"states":33,"dates":6,"h":4,"wins":6},{"name":"BFrimpong-sirs","local":1.3584300637867,"other":2.16286333154418,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"BFrimpong-sirs_hol","local":1.3584300637867,"other":2.48321439134702,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"BFrimpong-trend","local":1.3225692742033,"other":2.19606506581805,"cases":130,"states":32,"dates":5,"h":4,"wins":5},{"name":"BYFlu-STMGGP","local":0.975568680432413,"other":1.23324775933858,"cases":183,"states":32,"dates":7,"h":4,"wins":6},{"name":"CADPH-FluCAT_Ensemble","local":1.0115807153021,"other":1.41834239935337,"cases":2,"states":1,"dates":2,"h":4,"wins":1},{"name":"CADPH-FluCAT_HJudge_BU","local":0.826930613065393,"other":0.296718875071285,"cases":1,"states":1,"dates":1,"h":4,"wins":0},{"name":"CADPH-FluCAT_HJudge_TD","local":0.826930613065393,"other":0.240925582322839,"cases":1,"states":1,"dates":1,"h":4,"wins":0},{"name":"CCC_and_Tom-ARX23","local":1.41995483690312,"other":1.21575204366228,"cases":103,"states":31,"dates":4,"h":4,"wins":0},{"name":"CEPH-Rtrend_dyn","local":1.13261554842388,"other":1.31080568777791,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"CEPH-Rtrend_fluH","local":1.06661415730486,"other":1.20032776892126,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"CFA-PyRenew_H","local":1.15611384308458,"other":1.598310099802,"cases":181,"states":33,"dates":7,"h":4,"wins":7},{"name":"CFA-PyRenew_HE","local":1.05992313106974,"other":1.56084088905811,"cases":208,"states":33,"dates":8,"h":4,"wins":7},{"name":"CMU-TimeSeries","local":1.06661415730486,"other":1.15311692673605,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CMU-TimeSeries_Cal","local":1.06661415730486,"other":1.08358497247977,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"Cornell_JHU-hierarchSIR","local":1.06661415730486,"other":1.79857825414946,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"Cornell_JHU-SCARCHhierarSIR","local":1.06661415730486,"other":1.30999829824549,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"CU-ensemble","local":1.06661415730486,"other":1.18868968676025,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CU-STS_base","local":1.06661415730486,"other":1.31403971858881,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"CU-STS_Residual","local":1.06661415730486,"other":1.15051897390363,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CyberEpi-EAKF","local":1.13261554842388,"other":1.63840076906646,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"DMAPRIME-HYB","local":1.06661415730486,"other":1.10636362341324,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"DMAPRIME-QR","local":1.61901007972507,"other":2.14385535516031,"cases":30,"states":23,"dates":8,"h":4,"wins":7},{"name":"DMAPRIME-RF","local":1.36502872493301,"other":2.03814767541957,"cases":6,"states":1,"dates":6,"h":4,"wins":5},{"name":"docxology-panelqr","local":1.07585874864982,"other":1.10272397037351,"cases":159,"states":33,"dates":6,"h":4,"wins":5},{"name":"Emory-EpiRSI","local":1.3584300637867,"other":1.54260090464858,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"Epistorm-Ensemble_Flu","local":1.06661415730486,"other":0.939598322871049,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-baseline","local":1.06661415730486,"other":2.06265073849307,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"FluSight-ensemble","local":1.06661415730486,"other":0.9440655988045,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-HJudge_ensemble","local":1.06661415730486,"other":0.93774469442817,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"FluSight-lop_norm","local":1.06661415730486,"other":0.947047763893646,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-trained_mean","local":1.06661415730486,"other":0.916733296322729,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"FluSight-trained_med","local":1.06661415730486,"other":0.947667329983396,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluTurists-ensemble","local":1.30152778374476,"other":1.49321638418004,"cases":50,"states":28,"dates":2,"h":4,"wins":1},{"name":"FluTurists-gbqr","local":1.1857670028296,"other":1.89226363093899,"cases":27,"states":27,"dates":1,"h":4,"wins":1},{"name":"Gatech-ensemble_prob","local":1.06661415730486,"other":0.901924619835465,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"Gatech-ensemble_stat","local":1.05774300258457,"other":1.00131514649124,"cases":186,"states":33,"dates":7,"h":4,"wins":3},{"name":"Google_SAI-FluEns","local":1.41069000942556,"other":1.45477471520762,"cases":48,"states":27,"dates":2,"h":4,"wins":1},{"name":"GT_Influencers-ensemble","local":1.06661415730486,"other":1.02707062510784,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"HallAI-FluTrend","local":1.17266004983657,"other":1.39413823494351,"cases":182,"states":33,"dates":7,"h":4,"wins":6},{"name":"influcast-peak_gbm","local":1.43080651101837,"other":1.64384530934483,"cases":78,"states":31,"dates":3,"h":4,"wins":1},{"name":"JPAT-FluGBM","local":1.13261554842388,"other":1.74046208174341,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"LUcompUncertLab-puca","local":1.06661415730486,"other":0.940667953822667,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"MetroCast-ensemble","local":0.826930613065393,"other":0.905372977781615,"cases":1,"states":1,"dates":1,"h":4,"wins":1},{"name":"MIGHTE-Base","local":1.06661415730486,"other":1.08664110268808,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"MIGHTE-Linear","local":1.06661415730486,"other":1.45993014530774,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"MIGHTE-Nsemble","local":1.06661415730486,"other":0.92425118332684,"cases":211,"states":33,"dates":8,"h":4,"wins":1},{"name":"MOBS-GLEAM_NCB_FLUH","local":1.17266004983657,"other":1.40488972210563,"cases":182,"states":33,"dates":7,"h":4,"wins":6},{"name":"MOBS-GLEAM_PONG","local":1.3584300637867,"other":2.77507490089326,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"MTsim-FluCast","local":2.11953967235685,"other":3.27171634440764,"cases":1,"states":1,"dates":1,"h":4,"wins":1},{"name":"NAU_PyBNF-GroundHogCGR","local":1.06655634919344,"other":1.34564558991699,"cases":208,"states":33,"dates":8,"h":4,"wins":6},{"name":"NAU_PyBNF-OracleSIHRS","local":1.05371724710689,"other":1.22587207279952,"cases":209,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-ABERT","local":1.17266004983657,"other":0.965485850562062,"cases":182,"states":33,"dates":7,"h":4,"wins":1},{"name":"NAU-epymorph","local":1.06661415730486,"other":1.50105351459429,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-FourCAT","local":1.06661415730486,"other":1.34301102119167,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-vulPES","local":1.06661415730486,"other":0.947923786791359,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"NDP-v1","local":0.951061386866964,"other":0.835523958453382,"cases":27,"states":27,"dates":1,"h":4,"wins":0},{"name":"NEU_ISI-AdaptiveEnsemble","local":1.3584300637867,"other":1.4694262084096,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"NEU_ISI-FluBcast","local":1.07554866358866,"other":1.18561366412121,"cases":206,"states":33,"dates":8,"h":4,"wins":5},{"name":"NU-EMBERS","local":1.06661415730486,"other":0.923537465918792,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"NU-FLARE","local":1.05756273916716,"other":1.67748994124877,"cases":146,"states":32,"dates":6,"h":4,"wins":6},{"name":"OHT_JHU-nbxd","local":1.06661415730486,"other":1.09001613914213,"cases":211,"states":33,"dates":8,"h":4,"wins":4},{"name":"OHTJHU-BM","local":1.3225692742033,"other":1.38227088433605,"cases":130,"states":32,"dates":5,"h":4,"wins":3},{"name":"OHTJHU-FLUFFHEAD","local":1.3584300637867,"other":1.56448928768508,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"Ozgen-GBQR","local":1.66166138114981,"other":1.60133915176622,"cases":28,"states":28,"dates":1,"h":4,"wins":0},{"name":"PLANET_NEU-ClaudeScience","local":1.18161529479058,"other":1.42578466863503,"cases":104,"states":31,"dates":4,"h":4,"wins":2},{"name":"PSI-PROF","local":0.506031280561369,"other":0.674263547404561,"cases":54,"states":30,"dates":2,"h":4,"wins":2},{"name":"PSI-PROF_MOA","local":0.506031280561369,"other":0.621283689344814,"cases":54,"states":30,"dates":2,"h":4,"wins":2},{"name":"reasonspire-lagQR","local":1.5031531463766,"other":2.19254532556672,"cases":76,"states":31,"dates":3,"h":4,"wins":2},{"name":"SahilLab-Trio","local":1.13261554842388,"other":1.0030234146093,"cases":25,"states":25,"dates":1,"h":4,"wins":0},{"name":"Schnitzels-stack5","local":0.795632470666378,"other":0.688921372693708,"cases":52,"states":30,"dates":2,"h":4,"wins":1},{"name":"Sentinel-Ens","local":1.06661415730486,"other":1.06680431860512,"cases":211,"states":33,"dates":8,"h":4,"wins":4},{"name":"UGA_CEID-auto_AVG_LB","local":1.05774300258457,"other":1.84754464267636,"cases":186,"states":33,"dates":7,"h":4,"wins":7},{"name":"UGA_CEID-Walk","local":1.05774300258457,"other":2.29712905335984,"cases":186,"states":33,"dates":7,"h":4,"wins":7},{"name":"UGA_flucast-Copycat","local":1.06661415730486,"other":1.66047611446909,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"UGA_flucast-INFLAenza","local":1.06661415730486,"other":1.17323871718157,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"UGA_flucast-Scenariocast","local":1.5031531463766,"other":1.37466868808544,"cases":76,"states":31,"dates":3,"h":4,"wins":0},{"name":"UMass-AR2","local":1.06661415730486,"other":1.94899522719924,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"UMass-axial_r2","local":1.5031531463766,"other":1.34602803027326,"cases":76,"states":31,"dates":3,"h":4,"wins":1},{"name":"UMass-flusion","local":1.06661415730486,"other":0.960107463615594,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"UM-DeepOutbreak","local":1.06661415730486,"other":1.40107607181862,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"UVAFluX-Ensemble","local":1.06661415730486,"other":1.33644827982613,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"VTSanghani-PRIME","local":0.975568680432413,"other":1.29867566231498,"cases":183,"states":32,"dates":7,"h":4,"wins":4},{"name":"Xi_lab-Agents","local":1.17266004983657,"other":1.21474330467937,"cases":182,"states":33,"dates":7,"h":4,"wins":3},{"name":"Xi_lab-Agents_Adapt","local":1.13261554842388,"other":0.948399313975504,"cases":25,"states":25,"dates":1,"h":4,"wins":0},{"name":"Xi_lab-GLEAM_AI","local":1.06661415730486,"other":1.70794257018087,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"Xi_lab-GLEAM_AI_hybrid","local":1.06661415730486,"other":1.32102750889708,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"ACCIDDA-Chromantis","local":1.48287277505548,"other":1.2463854900947,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"ACCIDDA-insightcast","local":1.72608836238176,"other":2.27212292682287,"cases":127,"states":31,"dates":5,"h":5,"wins":5},{"name":"bayvaxbio-CountCast","local":1.59838751108015,"other":1.52870510345932,"cases":127,"states":31,"dates":5,"h":5,"wins":2},{"name":"BFrimpong-baseline","local":1.78228135442853,"other":3.17607427835581,"cases":129,"states":31,"dates":5,"h":5,"wins":5},{"name":"BFrimpong-sirs","local":2.03359970233632,"other":2.77290571082743,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"BFrimpong-sirs_hol","local":2.03359970233632,"other":3.19067413573652,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"BFrimpong-trend","local":1.95417784564612,"other":3.07051718716216,"cases":102,"states":30,"dates":4,"h":5,"wins":4},{"name":"BYFlu-STMGGP","local":1.43320571221457,"other":1.5211674723607,"cases":156,"states":33,"dates":6,"h":5,"wins":4},{"name":"CADPH-FluCAT_Ensemble","local":0.978617428171209,"other":0.512949757053204,"cases":1,"states":1,"dates":1,"h":5,"wins":0},{"name":"CCC_and_Tom-ARX23","local":1.7413715142567,"other":1.58839418362845,"cases":76,"states":30,"dates":3,"h":5,"wins":2},{"name":"CEPH-Rtrend_fluH","local":1.48287277505548,"other":1.43911317031447,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CFA-PyRenew_H","local":1.91996703117465,"other":2.5349973087056,"cases":74,"states":29,"dates":3,"h":5,"wins":2},{"name":"CFA-PyRenew_HE","local":1.91996703117465,"other":2.436440283192,"cases":74,"states":29,"dates":3,"h":5,"wins":2},{"name":"CMU-TimeSeries","local":1.48287277505548,"other":1.3586947789557,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CMU-TimeSeries_Cal","local":1.48287277505548,"other":1.25705149469395,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"Cornell_JHU-hierarchSIR","local":1.48287277505548,"other":2.32277608836156,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"Cornell_JHU-SCARCHhierarSIR","local":1.48287277505548,"other":2.07534652005182,"cases":184,"states":34,"dates":7,"h":5,"wins":5},{"name":"CU-ensemble","local":1.48287277505548,"other":1.48900329338573,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CU-STS_base","local":1.48287277505548,"other":1.715003074029,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"CU-STS_Residual","local":1.48287277505548,"other":1.49907129015688,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"DMAPRIME-HYB","local":1.48287277505548,"other":1.13959835809626,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"DMAPRIME-QR","local":1.80372822647255,"other":1.57234004108684,"cases":27,"states":21,"dates":7,"h":5,"wins":3},{"name":"DMAPRIME-RF","local":2.12717415801016,"other":1.80391279331911,"cases":6,"states":1,"dates":6,"h":5,"wins":4},{"name":"docxology-panelqr","local":1.30295370530261,"other":1.28215880908442,"cases":158,"states":34,"dates":6,"h":5,"wins":3},{"name":"Emory-EpiRSI","local":2.03359970233632,"other":1.63329067914377,"cases":75,"states":29,"dates":3,"h":5,"wins":1},{"name":"Epistorm-Ensemble_Flu","local":1.48287277505548,"other":1.16987790650111,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-baseline","local":1.48287277505548,"other":2.69424115445765,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"FluSight-ensemble","local":1.48287277505548,"other":1.18928676971909,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-HJudge_ensemble","local":1.48287277505548,"other":1.15422284208979,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-lop_norm","local":1.48287277505548,"other":1.2107708819072,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"FluSight-trained_mean","local":1.48287277505548,"other":1.07157096052197,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-trained_med","local":1.48287277505548,"other":1.18450566255523,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"FluTurists-ensemble","local":2.19683996107426,"other":1.75986282026124,"cases":47,"states":26,"dates":2,"h":5,"wins":0},{"name":"FluTurists-gbqr","local":1.73356157706223,"other":2.61020995916632,"cases":27,"states":27,"dates":1,"h":5,"wins":1},{"name":"Gatech-ensemble_prob","local":1.48287277505548,"other":1.03610827152523,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"Gatech-ensemble_stat","local":1.48287277505548,"other":1.34767661139313,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"Google_SAI-FluEns","local":1.72712252371878,"other":1.28958559937735,"cases":21,"states":21,"dates":1,"h":5,"wins":0},{"name":"GT_Influencers-ensemble","local":1.48287277505548,"other":1.33058919473347,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"HallAI-FluTrend","local":1.62208686031078,"other":1.75797533930168,"cases":154,"states":31,"dates":6,"h":5,"wins":4},{"name":"influcast-peak_gbm","local":2.03359970233632,"other":1.86038451079329,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"LUcompUncertLab-puca","local":1.48287277505548,"other":1.17422848029079,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"MIGHTE-Base","local":1.48287277505548,"other":1.21091285680606,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"MIGHTE-Linear","local":1.48287277505548,"other":1.9509354773151,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"MIGHTE-Nsemble","local":1.48287277505548,"other":1.1093058964211,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"MOBS-GLEAM_NCB_FLUH","local":1.62208686031078,"other":1.80319228444614,"cases":154,"states":31,"dates":6,"h":5,"wins":4},{"name":"MOBS-GLEAM_PONG","local":2.03359970233632,"other":3.386037530813,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"NAU_PyBNF-GroundHogCGR","local":1.49084728048097,"other":1.68421627259066,"cases":183,"states":34,"dates":7,"h":5,"wins":3},{"name":"NAU_PyBNF-OracleSIHRS","local":1.43720393868058,"other":1.68880368780938,"cases":182,"states":34,"dates":7,"h":5,"wins":5},{"name":"NAU-ABERT","local":1.62208686031078,"other":1.09818700154808,"cases":154,"states":31,"dates":6,"h":5,"wins":1},{"name":"NAU-epymorph","local":1.48287277505548,"other":1.95810530189899,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"NAU-FourCAT","local":1.48287277505548,"other":1.84738339784499,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"NAU-vulPES","local":1.48287277505548,"other":1.23220273135095,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"NDP-v1","local":2.57622712201522,"other":1.37670211129956,"cases":26,"states":26,"dates":1,"h":5,"wins":0},{"name":"NEU_ISI-AdaptiveEnsemble","local":2.03359970233632,"other":1.90931783663791,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"NEU_ISI-FluBcast","local":1.51480812785822,"other":1.42041095058693,"cases":179,"states":33,"dates":7,"h":5,"wins":3},{"name":"NU-EMBERS","local":1.48287277505548,"other":1.03355439014642,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"NU-FLARE","local":1.46437762985379,"other":2.04542860767441,"cases":118,"states":30,"dates":5,"h":5,"wins":5},{"name":"OHT_JHU-nbxd","local":1.48287277505548,"other":1.38432799936256,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"OHTJHU-BM","local":1.95417784564612,"other":1.82736235654026,"cases":102,"states":30,"dates":4,"h":5,"wins":1},{"name":"OHTJHU-FLUFFHEAD","local":2.03359970233632,"other":1.9422827220493,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"Ozgen-GBQR","local":1.75958926802623,"other":2.20506306691544,"cases":28,"states":28,"dates":1,"h":5,"wins":1},{"name":"PLANET_NEU-ClaudeScience","local":1.7885722298668,"other":1.24464221278048,"cases":101,"states":30,"dates":4,"h":5,"wins":0},{"name":"PSI-PROF","local":0.780623561616854,"other":1.11934076886248,"cases":55,"states":31,"dates":2,"h":5,"wins":2},{"name":"PSI-PROF_MOA","local":0.780623561616854,"other":0.849594676223683,"cases":55,"states":31,"dates":2,"h":5,"wins":1},{"name":"reasonspire-lagQR","local":1.74567494903732,"other":2.73890428861454,"cases":49,"states":28,"dates":2,"h":5,"wins":2},{"name":"Schnitzels-stack5","local":1.70331346939166,"other":0.991894489608316,"cases":51,"states":29,"dates":2,"h":5,"wins":1},{"name":"Sentinel-Ens","local":1.48287277505548,"other":1.12384770804207,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"UGA_CEID-auto_AVG_LB","local":1.48287277505548,"other":2.57411653198874,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UGA_CEID-Walk","local":1.48287277505548,"other":3.00686573582808,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UGA_flucast-Copycat","local":1.48287277505548,"other":2.12287216570897,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"UGA_flucast-INFLAenza","local":1.48287277505548,"other":1.38491998688076,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"UGA_flucast-Scenariocast","local":1.74567494903732,"other":1.58134638870122,"cases":49,"states":28,"dates":2,"h":5,"wins":1},{"name":"UMass-AR2","local":1.48287277505548,"other":2.53847257582787,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UMass-axial_r2","local":1.74567494903732,"other":1.57599125462657,"cases":49,"states":28,"dates":2,"h":5,"wins":1},{"name":"UMass-flusion","local":1.48287277505548,"other":1.26596499583156,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"UM-DeepOutbreak","local":1.48287277505548,"other":1.60074128982486,"cases":184,"states":34,"dates":7,"h":5,"wins":5},{"name":"UVAFluX-Ensemble","local":1.48287277505548,"other":1.84495709461176,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"VTSanghani-PRIME","local":1.43320571221457,"other":1.64515083651289,"cases":156,"states":33,"dates":6,"h":5,"wins":4},{"name":"Xi_lab-Agents","local":1.62208686031078,"other":1.53729812615448,"cases":154,"states":31,"dates":6,"h":5,"wins":3},{"name":"Xi_lab-GLEAM_AI","local":1.48287277505548,"other":2.25801169919174,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"Xi_lab-GLEAM_AI_hybrid","local":1.48287277505548,"other":1.77950274371352,"cases":184,"states":34,"dates":7,"h":5,"wins":6}];
+  const el = id => document.getElementById(id);
+  const canvas = el('waves');
+  const cursor = el('cursor');
+  const rate = n => Number(n).toFixed(2);
+  const monthDay = s => new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{
+    month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
+  });
+  function paint() {
+    const {width:w,height:h} = canvas.getBoundingClientRect();
+    const dpr=Math.min(3,window.devicePixelRatio||1);
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    const ctx=canvas.getContext('2d');
+    ctx.scale(dpr,dpr);
+    const idx=Number(cursor.value);
+    const x=i=>8+(w-16)*i/(weeks.length-1);
+    const max=Math.ceil(Math.max(...weeks.map(r=>r[20]))/5)*5;
+    const y=v=>h-8-(h-22)*v/max;
+    ctx.font='12px Segoe UI,sans-serif';
+    for(let tick=0;tick<=max;tick+=5) {
+      ctx.beginPath();
+      ctx.strokeStyle='#2a5050';
+      ctx.moveTo(8,y(tick));
+      ctx.lineTo(w-8,y(tick));
+      ctx.stroke();
+      ctx.fillStyle='#a9c4bd';
+      if(tick>0)ctx.fillText(tick,w*.65,y(tick)-4);
+    }
+    const series = c => {
+      ctx.beginPath();
+      weeks.forEach((row,i)=>ctx.lineTo(x(i),y(row[c])));
+    };
+    const fill=ctx.createLinearGradient(0,0,0,h);
+    fill.addColorStop(0,'#65fccc55');
+    fill.addColorStop(1,'#45d5b019');
+    series(20);
+    ctx.lineTo(w-8,y(0));
+    ctx.lineTo(8,y(0));
+    ctx.fillStyle=fill;
+    ctx.fill();
+    for(let c=2;c<=20;c++){
+      series(c);
+      ctx.strokeStyle=c===20?'#73dbb9':'#65dcb088';
+      ctx.lineWidth=1;
+      ctx.stroke();
+    }
+    series(11);
+    ctx.lineWidth=2.5;
+    ctx.strokeStyle='#ffcf78';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x(idx),3);
+    ctx.lineTo(x(idx),h);
+    ctx.setLineDash([3,4]);
+    ctx.lineWidth=1;
+    ctx.strokeStyle='#fff';
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const row=weeks[idx];
+    ctx.fillStyle='#ffd884';
+    ctx.beginPath();
+    ctx.arc(x(idx),y(row[11]),5.5,0,Math.PI*2);
+    ctx.fill();
+    cursor.setAttribute('aria-valuetext',monthDay(row[0]));
+    const rateLabel=document.createElement('strong');
+    rateLabel.textContent='Median '+rate(row[11]);
+    el('readout').replaceChildren(monthDay(row[0]),rateLabel,row[1]+' jurisdictions');
+  }
+  cursor.oninput=paint;
+  canvas.onclick=e=>{
+    cursor.value=Math.round((e.offsetX-8)/(canvas.clientWidth-16)*(weeks.length-1));
+    paint();
+  };
+  window.addEventListener('resize',paint);
+  paint();
+  const peer=el('peer');
+  const lead=el('lead');
+  const score=n=>Number(n).toFixed(3);
+  const groups = [{"target":"occupancy","horizon":"1","period":"all","cases":"1655","weeks":"57","states":"44","states_improved":"30","states_worse":"14","prior_mae":"1.6260944164956936","candidate_mae":"1.6017054636008987","reference_mae":"1.9236072507552853","vs_prior_pct":"1.499848511094093","vs_reference_pct":"16.73427811358036","interval_n":"1465","coverage90":"0.9249146757679181","width90":"8.928589162460021","interval_score90":"12.128535925064762"},{"target":"occupancy","horizon":"1","period":"late","cases":"605","weeks":"23","states":"39","states_improved":"30","states_worse":"9","prior_mae":"1.2532291350792857","candidate_mae":"1.1634342473344215","reference_mae":"1.4503801652892556","vs_prior_pct":"7.165081407015272","vs_reference_pct":"19.78418657549742","interval_n":"605","coverage90":"0.9223140495867769","width90":"6.467879172774503","interval_score90":"9.382413277522005"},{"target":"occupancy","horizon":"1","period":"peak","cases":"166","weeks":"55","states":"9","states_improved":"4","states_worse":"5","prior_mae":"1.4151029086126838","candidate_mae":"1.4227635263112752","reference_mae":"1.7352409638554207","vs_prior_pct":"-0.541347039283635","vs_reference_pct":"18.007725961578956","interval_n":"150","coverage90":"0.9333333333333333","width90":"8.756402426661138","interval_score90":"10.645960184425931"},{"target":"occupancy","horizon":"2","period":"all","cases":"1622","weeks":"56","states":"44","states_improved":"23","states_worse":"21","prior_mae":"1.840642440628164","candidate_mae":"1.833357146334516","reference_mae":"2.0304115289765696","vs_prior_pct":"0.39580171210014115","vs_reference_pct":"9.705144983164027","interval_n":"1403","coverage90":"0.9287241625089094","width90":"9.56165613149661","interval_score90":"13.860316003862817"},{"target":"occupancy","horizon":"2","period":"late","cases":"576","weeks":"22","states":"39","states_improved":"31","states_worse":"8","prior_mae":"1.4618990285362843","candidate_mae":"1.4305380902084446","reference_mae":"1.4421108217592595","vs_prior_pct":"2.145219178320379","vs_reference_pct":"0.8024855909962048","interval_n":"576","coverage90":"0.9201388888888888","width90":"8.059168864602876","interval_score90":"11.852284853372112"},{"target":"occupancy","horizon":"2","period":"peak","cases":"163","weeks":"54","states":"8","states_improved":"5","states_worse":"3","prior_mae":"1.5402086534416795","candidate_mae":"1.5296517828588436","reference_mae":"1.6787678936605326","vs_prior_pct":"0.6854182100097916","vs_reference_pct":"8.882473352319309","interval_n":"144","coverage90":"0.9722222222222222","width90":"9.408101354117598","interval_score90":"11.780318075403025"},{"target":"icu_occupancy","horizon":"2","period":"all","cases":"1034","weeks":"56","states":"32","states_improved":"20","states_worse":"12","prior_mae":"2.20268465594688","candidate_mae":"2.2009557071621044","reference_mae":"2.376736782720824","vs_prior_pct":"0.07849279651118701","vs_reference_pct":"7.395899993498234","interval_n":"874","coverage90":"0.9050343249427918","width90":"10.435367806561478","interval_score90":"15.30482724271516"},{"target":"icu_occupancy","horizon":"2","period":"late","cases":"402","weeks":"22","states":"26","states_improved":"17","states_worse":"9","prior_mae":"1.9068261418142296","candidate_mae":"1.9003362684779903","reference_mae":"1.9563702321724703","vs_prior_pct":"0.3403495050715355","vs_reference_pct":"2.8641799375702326","interval_n":"402","coverage90":"0.9154228855721394","width90":"9.73084778542733","interval_score90":"12.438200826231233"},{"target":"icu_occupancy","horizon":"2","period":"peak","cases":"104","weeks":"52","states":"11","states_improved":"3","states_worse":"8","prior_mae":"3.5948220568927853","candidate_mae":"3.605132677863807","reference_mae":"3.6520592948717954","vs_prior_pct":"-0.28681867441120446","vs_reference_pct":"1.2849357915377335","interval_n":"77","coverage90":"0.8051948051948052","width90":"10.331391531961193","interval_score90":"21.31947556519949"},{"target":"flu_rate","horizon":"4","period":"all","cases":"1584","weeks":"54","states":"43","states_improved":"37","states_worse":"0","prior_mae":"1.3193878520568865","candidate_mae":"1.284016912049131","reference_mae":"2.133841003314578","vs_prior_pct":"2.680859911860889","vs_reference_pct":"39.826026866358944","interval_n":"1291","coverage90":"0.9488768396591789","width90":"9.222110488543242","interval_score90":"9.807929425715505"},{"target":"flu_rate","horizon":"4","period":"late","cases":"528","weeks":"20","states":"38","states_improved":"36","states_worse":"0","prior_mae":"0.6842680958597928","candidate_mae":"0.5580771771263491","reference_mae":"1.120662264392379","vs_prior_pct":"18.441736432981426","vs_reference_pct":"50.20112706044068","interval_n":"528","coverage90":"0.9071969696969697","width90":"2.665016565763907","interval_score90":"3.4310018306770145"},{"target":"flu_rate","horizon":"4","period":"peak","cases":"159","weeks":"17","states":"35","states_improved":"9","states_worse":"0","prior_mae":"3.817728525080826","candidate_mae":"3.8043216250502443","reference_mae":"8.155158554106265","vs_prior_pct":"0.35117478737695107","vs_reference_pct":"53.350733774088276","interval_n":"45","coverage90":"0.9111111111111111","width90":"19.789109839458533","interval_score90":"22.339107746698396"},{"target":"flu_rate","horizon":"5","period":"all","cases":"1559","weeks":"53","states":"43","states_improved":"33","states_worse":"5","prior_mae":"1.4095086085332689","candidate_mae":"1.3587622646102033","reference_mae":"2.4266962950044935","vs_prior_pct":"3.6002862001582314","vs_reference_pct":"44.00773317174874","interval_n":"1230","coverage90":"0.9658536585365853","width90":"11.13524370286457","interval_score90":"11.529233084161088"},{"target":"flu_rate","horizon":"5","period":"late","cases":"502","weeks":"19","states":"38","states_improved":"36","states_worse":"1","prior_mae":"0.9293116425845704","candidate_mae":"0.7315229617603286","reference_mae":"1.3359627682791997","vs_prior_pct":"21.283353372627356","vs_reference_pct":"45.24376134354596","interval_n":"502","coverage90":"0.9163346613545816","width90":"3.318689303579897","interval_score90":"4.284041771696865"},{"target":"flu_rate","horizon":"5","period":"peak","cases":"156","weeks":"17","states":"37","states_improved":"10","states_worse":"0","prior_mae":"4.317546937363027","candidate_mae":"4.294282670253857","reference_mae":"9.00672909380799","vs_prior_pct":"0.53883067044036","vs_reference_pct":"52.321396307943566","interval_n":"32","coverage90":"0.90625","width90":"17.51661036164511","interval_score90":"22.077324833703532"}];
+  function showPeriod(){
+    const chosen=el('period').value;
+    const list=groups.filter(r=>r.period===chosen);
+    const body=document.querySelector('#results tbody');
+    body.replaceChildren();
+    const labels=['Measure','Cases','Simple rule','v0.7','v0.8','Change vs v0.7','90% range coverage'];
+    for (const r of list) {
+      const row=body.insertRow();
+      const label=r.target==='flu_rate'?'Flu admissions':r.target==='occupancy'?'Inpatient occupancy':'ICU occupancy';
+      const values=[label+' · '+(r.horizon==='1'?'Nowcast':r.horizon+' weeks'),r.cases,score(r.reference_mae),
+        score(r.prior_mae),score(r.candidate_mae),Math.abs(Number(r.vs_prior_pct)).toFixed(2)+'% '+(Number(r.vs_prior_pct)>0?'lower':Number(r.vs_prior_pct)<0?'higher':'change'),(100*r.coverage90).toFixed(1)+'% ('+r.interval_n+' cases)'];
+      values.forEach((v,i)=>{
+        const cell=row.insertCell();
+        cell.dataset.label=labels[i];
+        cell.textContent=v;
+        if(i===5) cell.className=r.vs_prior_pct>0?'good':'poor';
+      });
+    }
+    el('periodNote').textContent={
+      all:'The full archive includes development weeks. Improvements range from 0.08% to 3.60%.',
+      late:'This period begins in July 2026. It helped shape the model, so these gains need a fresh test.',
+      peak:'Selected after seeing the outcomes. At high occupancy, two of the three occupancy estimates got worse. Ranges cover only the cases with enough history.'
+    }[chosen];
+  }
+  el('period').onchange=showPeriod;
+  showPeriod();
+  function comparison() {
+    const group=rows.filter(r=>r.h===+lead.value);
+    const selected=group.find(r=>r.name===peer.value);
+    const {local,other,cases,dates,states,wins,name}=selected;
+    const total=Math.max(...group.map(r=>r.cases));
+    el('sample').textContent=cases+' of '+total+' possible matches across '+dates+' weeks and '+states+' jurisdictions.';
+    const chart=el('comparison');
+    chart.replaceChildren();
+    for (const [label,value] of [['Clinostat 0.8',local],[name,other]]) {
+      const row=document.createElement('div');
+      row.className='line';
+      const title=document.createElement('span');
+      title.textContent=label;
+      const val=document.createElement('b');
+      val.textContent=score(value);
+      row.append(title,val);
+      const bar=document.createElement('progress');
+      bar.setAttribute('aria-hidden','true');
+      bar.max=Math.max(local,other,.001);
+      bar.value=value;
+      chart.append(row,bar);
+    }
+    const p=document.createElement('p');
+    p.textContent='Average miss in admissions per 100,000. Clinostat had the smaller average miss in '+wins+' of '+dates+' weeks.';
+    const aim=document.createElement('p');
+    aim.textContent='A 60% reduction against this entry requires an average miss of '+score(.4*other)+' or less.';
+    chart.append(p,aim);
+  }
+  function choices() {
+    const group=rows.filter(r=>r.h===+lead.value);
+    const total=Math.max(...group.map(r=>r.cases));
+    const previous=peer.value;
+    peer.replaceChildren();
+    for(const full of [true,false]){
+      const list=document.createElement('optgroup');
+      list.label=full?'Complete overlap · lowest error first':'Partial overlap · alphabetical';
+      for(const r of group.filter(r=>(r.cases===total)===full)
+          .sort((a,b)=>full?a.other-b.other:a.name.localeCompare(b.name))){
+        list.append(new Option(r.name,r.name));
+      }
+      peer.append(list);
+    }
+    peer.value=group.some(r=>r.name===previous)?previous:'FluSight-ensemble';
+    comparison();
+  }
+  lead.onchange=choices;
+  peer.onchange=comparison;
+  choices();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Clinostat · Ternwharf Clinic studio</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-p7DBPvuwkrvJte0dXa+0/9HgRTa6UHHfnyxfmSJnHgs='; script-src 'sha256-e2Ji+XFU+X1uf9o8bdcFIe/rIOs7VbRz4JvU6+lRA+M='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<style>*{box-sizing:border-box}
+:root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
+button,select{min-height:42px;border:1px solid var(--rule);border-radius:9px;background:white;font-size:var(--small);font-weight:600;padding:9px 15px}
+button:hover,select:hover{border-color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b76422;outline-offset:4px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;top:10px;left:12px;padding:12px;background:white;z-index:5}
+.wrap{width:min(1190px,91%);margin:auto}
+.mast{background:#fff;border-bottom:1px solid var(--rule)}
+.mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mastrow{min-height:76px}
+.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
+.mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
+.mark i:nth-child(2){height:31px}
+.mark i:nth-child(3){height:23px;background:#30ab89}
+.mark i:last-child{height:11px;background:#30ab89}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+.quiet{background:transparent;color:var(--teal)}
+.primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
+.primary:hover{background:#004f47}
+.heading{padding:34px 0 24px;align-items:end}
+.kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.5vw,3.4rem);margin-top:5px}
+h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+h3{font-size:1.42rem}
+.scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
+.scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
+#metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
+.measure{padding:17px 19px;text-align:left;font-weight:500;color:var(--muted)}
+.measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
+.measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
+.measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
+.measure canvas{width:46%;min-width:0;height:38px}
+.measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
+.measure[aria-pressed=true] strong{color:#fff}
+.toolbar{margin:32px 0 7px}
+.seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
+.seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
+.seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
+.seg button:hover{color:var(--teal)}
+.context,.caution{color:var(--muted);font-size:.91rem}
+.context{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);gap:18px}
+.card{padding:clamp(18px,2vw,28px)}
+.plot{display:flex;flex-direction:column}
+.plothead{align-items:start}
+.big{font-size:1rem;color:var(--muted)}
+.big strong{font-size:clamp(2.35rem,4vw,3.25rem);color:var(--ink);letter-spacing:-.05em;line-height:1.25;font-weight:610}
+.range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
+.range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
+#visual{position:relative;margin:16px 0 7px}
+#chart{height:238px;display:block;width:100%}
+.tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
+.key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
+.key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
+.key span:nth-child(2):before{border-top:3px dashed var(--blue)}
+.key span:nth-child(3):before{border-top:10px solid #c7d9ff}
+.key span:nth-child(4):before{border-color:var(--warm)}
+.lower{border-top:1px solid var(--rule);margin-top:22px;padding-top:15px;justify-content:start;gap:10px}
+.lower a{margin-left:auto}
+.lower select{padding:5px 8px;font-size:.83rem}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:95px;min-height:42px}
+#response{margin-top:12px;font-size:.95rem}
+.audit h3{margin:11px 0 20px}
+.audit p,.audit .line,.details{font-size:.91rem}
+.audit p{color:var(--muted);margin-top:13px}
+.audit .line{gap:6px}
+.audit progress{display:block;height:9px;margin:8px 0 16px;width:100%;border:none;border-radius:5px;overflow:hidden;background:#edf1f0;appearance:none}
+progress::-webkit-progress-bar{background:#edf1f0}
+progress::-webkit-progress-value{background:var(--bar,var(--teal));border-radius:5px}
+progress::-moz-progress-bar{background:var(--bar,var(--teal))}
+.audit progress:last-child{--bar:#91a2ae}
+#calibration{padding-top:19px;border-top:1px solid var(--rule);margin-top:22px}
+.blocks{margin:14px 0;display:flex;gap:4px}
+.blocks i{flex:1;height:21px;border-radius:3px;background:var(--teal)}
+.blocks .miss{background:repeating-linear-gradient(135deg,#fcdec3 0 3px,#ad5523 3px 5px)}
+.notes{padding:12px 15px;background:#fff5e8;color:#753e20!important;border-radius:9px}
+.details{margin:23px 0}
+details{border-top:1px solid var(--rule);padding:0 2px}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{padding:17px 0;font-weight:600;color:var(--teal)}
+details>div{padding:0 0 18px;overflow:auto}
+details p+p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+td,th{padding:12px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+caption{text-align:left;margin-bottom:10px}
+.prose p{margin:14px 0;max-width:76ch;color:#344f51}
+.prose h3:not(:first-child){margin-top:30px}
+.caution{margin-top:18px}
+footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:var(--small)}
+@media(max-width:930px){
+ .grid{grid-template-columns:1fr}
+ #metricPicker{grid-template-columns:repeat(2,1fr)}
+ .heading{padding-top:24px}
+}
+@media(max-width:650px){
+ .mastrow{padding-top:12px;gap:5px}
+ nav{order:3;flex-basis:100%;justify-content:space-between}
+ .brand{font-size:1.36rem}
+ .scenario,.scenario select{display:block;width:100%;margin:4px 0 0}
+ .heading{padding-bottom:16px;gap:10px}
+ #metricPicker{gap:8px}
+ .measure{padding:11px;font-size:.82rem;border-radius:12px}
+ .measure strong{font-size:1.45rem}
+ .measure canvas{height:30px}
+ .toolbar{margin:22px 0 12px;gap:12px}
+ .seg{width:100%}
+ .seg button{flex:1;padding:5px;font-size:.84rem}
+ .range{padding:8px 10px}
+ .range b{font-size:1.1rem}
+ .mini{letter-spacing:1px;font-size:.69rem}
+ .plothead{gap:7px}
+ #chart{height:210px}
+ .lower a{margin-left:0}
+ .lower{justify-content:space-between}
+ #reveal{width:100%}
+ .key{font-size:.78rem;gap:5px 10px}
+ .key span:before{width:12px}
+ footer.wrap{gap:8px}
+}
+@media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:nowrap}
+#withheld{font-size:.98rem;line-height:1.6}
+@media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to forecast</a>
+<header class="mast">
+ <div class="wrap mastrow">
+  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+  <nav aria-label="Workspace"><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="#methods">Methods</a></nav>
+  <button class="quiet" id="reset">Reset</button>
+ </div>
+</header>
+<main class="wrap" id="main">
+ <div class="heading">
+  <div><div class="kicker"><b class="dot"></b> Fictional clinic &nbsp; / &nbsp; Research studio 0.8</div>
+  <h1>Ternwharf Clinic</h1></div>
+  <label class="scenario">Scenario
+   <select id="scenario"><option>Regular activity</option><option>Seasonal peak</option><option>Unexpected jump</option><option>Steady growth</option><option>Temporary closure</option></select>
+  </label>
+ </div>
+ <div class="safety"><strong>Fictional exercise only.</strong> Never use these numbers for care, staffing, purchases or scheduling. Choose a measure and lead time, then try Replay to check a prediction. <a href="privacy.html">Safety &amp; privacy</a></div>
+ <div id="load" role="status">Preparing the simulation. JavaScript is required.</div>
+ <div id="ready" hidden>
+  <div id="metricPicker" role="group" aria-label="Clinic measure"></div>
+  <div class="toolbar">
+   <h2 id="viewTitle" tabindex="-1"></h2>
+   <div class="seg" id="horizons" role="group" aria-label="Weeks ahead">
+    <button data-h="1">1 week</button><button data-h="2">2 weeks</button><button data-h="4">4 weeks</button>
+   </div>
+  </div>
+  <p class="context" id="story"></p>
+  <div id="analytics">
+   <div class="grid">
+    <article class="card plot">
+     <div id="withheld" class="notes" hidden></div><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
+     <div class="range"><span>Target 90% range</span><b id="range"></b></div></div>
+     <div id="visual"><canvas id="chart" role="img" aria-describedby="chartDesc" aria-label="Weekly history and a single forecast"></canvas>
+     <div class="tip" id="tooltip" hidden></div></div>
+     <p id="chartDesc" class="sr"></p>
+     <div class="key" id="key"><span>Observed</span><span>Forecast</span><span>Target range</span><span id="actualKey">Outcome</span></div>
+     <div class="lower" id="browse"><label for="lookback">History</label><select id="lookback"><option value="12">12 weeks</option><option value="26" selected>26 weeks</option><option value="52">52 weeks</option></select><a href="#replay">Replay a forecast →</a></div>
+     <div id="replayTools" hidden>
+      <div class="lower"><label for="period" id="case"></label><input type="range" min="1" max="16" value="16" id="period">
+       <button class="primary" id="reveal">Reveal outcome</button></div>
+      <p id="response" role="status"></p>
+     </div>
+    </article>
+    <aside class="card audit">
+     <div class="mini" id="auditLabel"></div>
+     <h3 id="auditTitle"></h3>
+     <div id="scores"></div>
+     <p id="interpret"></p>
+     <div id="calibration"></div>
+    </aside>
+   </div>
+   <div class="details">
+    <details id="history"><summary>Weekly values</summary><div id="table"></div></details>
+    <details id="explain"><summary>How this forecast was calculated</summary><div id="model"></div></details>
+   </div>
+  </div>
+  <article id="methodPanel" class="card prose" hidden>
+   <h3>Read the result in three steps</h3>
+   <p>Choose a clinic measure and a lead time. The large number estimates one week at that distance. A four-week forecast describes the fourth week alone.</p>
+   <p>A forward estimate appears only when the model beats its simple comparison, covers at least 14 of 16 earlier outcomes and passes the other data checks. Open guided Replay to see only the history available at one past forecast date. Compare the model with a simple rule before revealing the actual fictional outcome. Try another date or another scenario.</p>
+   <p>Return to Forecast to compare average absolute misses. A lower number means smaller misses. Look at range coverage too. Wide ranges can cover more outcomes and still be less informative.</p>
+   <h3>Where the numbers come from</h3>
+   <p>Each measure has 156 made-up weekly observations ending December 26, 2026. Repeating a scenario reuses the same history. An unexpected jump affects the final observation, so you can see how an unforeseen event changes the last replay.</p>
+   <div id="technical"></div>
+   <h3>Limits and privacy</h3>
+   <p>This exercise uses simulated activity. Completed visits can miss unmet demand, worked hours measure past work and supply use can be constrained by shortages. Real clinic accuracy and planning benefits are unknown.</p>
+   <p>The simulation runs in your browser. It accepts preset choices only and uses no tracking or persistent browser storage. GitHub Pages logs IP addresses for security. Never submit patient, staff or confidential information.</p>
+   <a href="#outlook">Return to the forecast →</a>
+  </article>
+  <div id="notify" class="sr" role="status"></div>
+ </div>
+ <p class="caution">Fictional data only. Never use these estimates for care, staffing, scheduling or purchases.</p>
+</main>
+<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; Student research &nbsp; · &nbsp; <a href="index.html#results">Model performance</a></span><button id="print" class="quiet">Print view</button></footer>
+<script>/*
+ * Clinostat 0.8 | Fictional weekly series. Research simulation only.
+ * A forecast made at i can use observations 0..i. A prediction's error
+ * enters the fitting and calibration history only at i + horizon.
+ */
+(function (root) {
+  'use strict';
+
+  const BLOCK = 16;
+  const LIMIT = 100000000;
+  const names = [
+    'Last observation', 'Four-week average', 'Year-ago week',
+    'Recent median', 'Damped trend', 'Annual trend adjustment',
+    'Quarterly pattern', 'Regularized autoregression', 'Seasonal trend regression'
+  ];
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const clamp = value => Math.max(0, Math.min(value, LIMIT));
+  const absoluteError = (actual, predicted) => Math.abs(actual - predicted);
+
+  function median(values) {
+    const ordered = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(ordered.length / 2);
+    return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
+  }
+
+  // Ridge regression using a centered, standardized design and a Cholesky solve.
+  // Constant columns contribute zero, including on a history that is all zeros.
+  function regression(rows, targets, query, penalty) {
+    const n = targets.length;
+    const d = query.length;
+    const center = mean(targets);
+    const columns = query.map((value, j) => {
+      const source = rows.map(row => row[j]);
+      const mu = mean(source);
+      const sd = Math.sqrt(mean(source.map(x => (x - mu) ** 2)));
+      const z = x => sd < 1e-8 ? 0 : (x - mu) / sd;
+      return {x:source.map(z), point:Math.max(-5, Math.min(5, z(value)))};
+    });
+    const lower = Array.from({length:d}, () => new Float64Array(d));
+    const coefficient = new Float64Array(d);
+    for (let j = 0; j < d; j++) {
+      for (let k = 0; k <= j; k++) {
+        let dot = j === k ? penalty : 0;
+        for (let i = 0; i < n; i++) dot += columns[j].x[i] * columns[k].x[i];
+        for (let i = 0; i < k; i++) dot -= lower[j][i] * lower[k][i];
+        lower[j][k] = k === j ? Math.sqrt(dot) : dot / lower[k][k];
+      }
+      let rhs = 0;
+      for (let i = 0; i < n; i++) rhs += columns[j].x[i] * (targets[i] - center);
+      for (let k = 0; k < j; k++) rhs -= lower[j][k] * coefficient[k];
+      coefficient[j] = rhs / lower[j][j];
+    }
+    let result = center;
+    for (let j = d - 1; j >= 0; j--) {
+      for (let k = j + 1; k < d; k++) coefficient[j] -= lower[k][j] * coefficient[k];
+      coefficient[j] /= lower[j][j];
+      result += coefficient[j] * columns[j].point;
+    }
+    return result;
+  }
+
+  function predictMembers(y, origin, horizon) {
+    const target = origin + horizon;
+    const last = y[origin];
+    const four = mean(y.slice(origin - 3, origin + 1));
+    const local = median(y.slice(origin - 4, origin + 1));
+    const previous = median(y.slice(origin - 9, origin - 4));
+    const damped = last + .55 * horizon * (local - previous) / 5;
+    const seasonal = target >= 52 ? y[target - 52] : last;
+    const adjustment = origin >= 57
+      ? median(y.slice(origin - 5, origin + 1).map((v, i) => v - y[origin - 57 + i]))
+      : 0;
+    const quarterly = median([13, 26, 39, 52].filter(lag => target >= lag).map(lag => y[target - lag]));
+
+    const calendar = t => {
+      const angle = 2 * Math.PI * t / 52.18;
+      return [t, Math.cos(angle), Math.sin(angle), Math.cos(2 * angle), Math.sin(2 * angle)];
+    };
+    const features = i => [
+      y[i], y[i - 1], y[i - 2], y[i - 4],
+      mean(y.slice(i - 3, i + 1)), y[i + horizon - 13],
+      ...calendar(i + horizon)
+    ];
+    const autoRows = [], autoTargets = [], trendRows = [], trendTargets = [];
+    for (let i = Math.max(0, origin - 103); i <= origin; i++) {
+      trendRows.push(calendar(i));
+      trendTargets.push(y[i]);
+      if (i >= 13 && i + horizon <= origin) {
+        autoRows.push(features(i));
+        autoTargets.push(y[i + horizon]);
+      }
+    }
+    const autoregression = regression(autoRows, autoTargets, features(origin), 4);
+    const trend = regression(trendRows, trendTargets, calendar(target), 1);
+    return [
+      last, four, seasonal, local, damped, seasonal + adjustment, quarterly,
+      autoregression, trend
+    ].map(clamp);
+  }
+
+  // Each expert is scored on at most 32 resolved forecasts at this horizon.
+  // A 12-week half-life balances recent errors against the older record.
+  function combine(predictions, resolved) {
+    const losses = predictions.map((_, j) => {
+      let total = 0, denominator = 0;
+      for (let i = 0; i < resolved.length; i++) {
+        const row = resolved[i];
+        const decay = 2 ** ((i + 1 - resolved.length) / 12);
+        total += decay * absoluteError(row.actual, row.members[j]);
+        denominator += decay;
+      }
+      return total / denominator;
+    });
+    const floor = Math.max(1e-8, .03 * median(losses));
+    const lowest = Math.min(...losses);
+    const scores = losses.map(loss => ((lowest + floor) / (loss + floor)) ** 5);
+    const total = scores.reduce((sum, score) => sum + score, 0);
+    const weights = scores.map(score => score / total);
+    const pred = predictions.every(x => x === predictions[0])
+      ? predictions[0]
+      : clamp(predictions.reduce((sum, x, j) => sum + x * weights[j], 0));
+    return {pred, weights};
+  }
+
+  function bounds(pred, history) {
+    // Empirical 90% interval. Weekly dependence and shifts limit coverage.
+    const errors = history.map(row => absoluteError(row.actual, row.pred)).sort((a, b) => a - b);
+    const rank = Math.ceil(.9 * (errors.length + 1));
+    const radius = errors[rank - 1];
+    return {lo:clamp(pred - radius), hi:clamp(pred + radius)};
+  }
+
+  function run(values, horizon) {
+    if (!Array.isArray(values) || values.length < 96 || values.length > 520) {
+      throw new RangeError('Expected 96 to 520 consecutive weekly observations.');
+    }
+    if (![1, 2, 4].includes(horizon)) throw new RangeError('Choose a 1, 2 or 4 week horizon.');
+    const y = Array.from(values);
+    if (y.some(v => !Number.isFinite(v) || v < 0 || v > LIMIT)) {
+      throw new RangeError('Use complete weekly values between zero and 100 million.');
+    }
+    const n = y.length;
+    const start = n - BLOCK - horizon;
+    const selectionStart = n - 3 * (BLOCK + horizon);
+    const trace = [];
+    const cases = [];
+    let baselineIndex, current;
+    // Cover calibration's 26 resolved errors and the 32 resolved expert
+    // losses used in the oldest such forecast, including both horizon gaps.
+    const firstOrigin = Math.max(25, start - 56 - 2 * horizon);
+    for (let origin = firstOrigin; origin < n; origin++) {
+      const members = predictMembers(y, origin, horizon);
+      // The same three comparators and early selection block as v0.7.
+      if (origin === start) {
+        const development = trace.filter(row => row.origin >= selectionStart && row.origin < selectionStart + BLOCK);
+        const scores = [0, 1, 2].map(j =>
+          mean(development.map(row => absoluteError(y[row.index], row.members[j])))
+        );
+        baselineIndex = scores.indexOf(Math.min(...scores));
+      }
+      const resolved = trace.filter(row => row.index <= origin).slice(-32);
+      for (const row of resolved) row.actual = y[row.index];
+      const row = {origin, index:origin + horizon, members};
+      if (resolved.length >= 10) Object.assign(row, combine(members, resolved));
+      if (origin >= start) {
+        const calibration = resolved.filter(r => r.pred !== undefined).slice(-26);
+        const range = bounds(row.pred, calibration);
+        const point = {index:row.index, pred:row.pred, baseline:members[baselineIndex], ...range};
+        if (origin < start + BLOCK) cases.push({...point, actual:y[row.index]});
+        if (origin === n - 1) current = {...point, weights:row.weights};
+      }
+      trace.push(row);
+    }
+    const mae = mean(cases.map(c => absoluteError(c.actual, c.pred)));
+    const baselineMae = mean(cases.map(c => absoluteError(c.actual, c.baseline)));
+    const coverage = mean(cases.map(c => Number(c.actual >= c.lo && c.actual <= c.hi)));
+    const width = mean(cases.map(c => c.hi - c.lo));
+    const intervalScore = mean(cases.map(c =>
+      c.hi - c.lo + 20 * Math.max(0, c.lo - c.actual, c.actual - c.hi)
+    ));
+    const warnings = [];
+    if (mae >= baselineMae) warnings.push('The simple comparison matched or beat the model on average.');
+    if (coverage < .85) warnings.push('The range missed at least three of the 16 outcomes.');
+    if (y.slice(-8).every(x => x === 0)) warnings.push('The last eight weeks are all zero. Check whether activity was recorded.');
+    if (width === 0) warnings.push('Recent errors gave a zero-width range. Unseen changes remain possible.');
+    if (cases.some(c => ![c.pred, c.lo, c.hi].every(Number.isFinite)) ||
+        ![current.pred, current.lo, current.hi, mae, baselineMae, coverage, intervalScore].every(Number.isFinite)) {
+      throw new Error('The forecast failed a numerical check.');
+    }
+    return {
+      forecast:current.pred, lo:current.lo, hi:current.hi,
+      model:'Adaptive blend of nine weekly models', baselineModel:names[baselineIndex],
+      mae, baselineMae, coverage, cases, warnings, width, intervalScore,
+      weights:names.map((name, i) => ({name, weight:current.weights[i]}))
+        .sort((a, b) => b.weight - a.weight)
+    };
+  }
+
+  root.Clinostat08 = Object.freeze({run});
+})(typeof window === 'undefined' ? globalThis : window);
+
+
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => { byId(id).textContent = value; };
+  const number = n => n.toLocaleString('en-US', {maximumFractionDigits:1});
+  const week = 604800000;
+  const last = 155;
+  const asOf = Date.UTC(2026, 11, 26);
+  const date = (index, full = true) => new Date(asOf + (index - last) * week)
+    .toLocaleDateString('en-US', {month:'short', day:'numeric', year:full ? 'numeric' : undefined, timeZone:'UTC'});
+  const measures = [
+    ['Visit requests','requests','Requests recorded, including those that could not be scheduled.'],
+    ['Completed visits','visits','Appointments that took place. Unmet needs may be invisible.'],
+    ['Staff hours','hours','Hours worked across the team. Required staffing may differ.'],
+    ['Supplies used','units','Units of one routine item consumed. Shortages can suppress use.']
+  ];
+  const descriptions = [
+    'Routine variation with a yearly cycle.',
+    'Activity rises near the end of each year.',
+    'One unexpected jump in the last week of history.',
+    'A sustained increase over the final 30 weeks.',
+    'A temporary closure cuts activity for three weeks before reopening.'
+  ];
+  function generate(profile) {
+    // Shared demand drives the four fictional measurements. Each has its own noise.
+    let seed = 426187;
+    function noise() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296 - .5;
+    }
+    const series = measures.map(() => []);
+    let residual = 0;
+    for (let i = 0; i <= last; i++) {
+      const annual = (i - last) * 2 * Math.PI / 52;
+      residual = residual * .62 + noise() * 22;
+      const demand = 229 + i * .23 + 22 * Math.cos(annual + .7)
+        + 12 * Math.sin(annual * 4) + residual + noise() * 19;
+      const multiplier = [1, 1 + .31 * Math.max(0, Math.cos(annual)) ** 6,
+        i === last ? 1.42 : 1, 1 + Math.max(0, i - 125) * .011,
+        i >= 150 && i <= 152 ? .38 : 1][profile];
+      const requests = Math.round(demand * multiplier);
+      const visits = Math.round(requests * (.83 + noise() * .08));
+      const hours = Math.round(178 + visits * .91 + noise() * 36);
+      const units = Math.round(28 + visits * 1.46 + noise() * 56);
+      [requests, visits, hours, units].forEach((v, m) => series[m].push(v));
+    }
+    return series;
+  }
+  const state = {profile:0, m:0, h:2, revealed:false, caseIndex:15};
+  const histories = descriptions.map((_, i) => generate(i));
+  const cache = new Map();
+  const methodText = 'Nine forecasting rules compete on up to 32 earlier outcomes. Recent misses count more, with the weight halving every 12 weeks. A rule earns more influence when its misses shrink. The range uses up to 26 recent absolute misses at the same lead time. Weekly patterns can change, so coverage can fall short of 90%.';
+  write('technical', methodText);
+  let chartState;
+  const cards = measures.map(([label], i) => {
+    const button = document.createElement('button');
+    button.className = 'measure';
+    button.innerHTML = '<span></span><div class="line"><strong></strong><canvas aria-hidden="true"></canvas></div>';
+    button.querySelector('span').textContent = label;
+    button.onclick = () => {state.m = i; refresh();};
+    byId('metricPicker').append(button);
+    return button;
+  });
+  function surface(canvas) {
+    const {width:w, height:h} = canvas.getBoundingClientRect();
+    const scale = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const g = canvas.getContext('2d');
+    g.scale(scale, scale);
+    return {g, w, h};
+  }
+  function path(g, pts, color, width, dashed = false) {
+    g.beginPath();
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.lineJoin = g.lineCap = 'round';
+    g.setLineDash(dashed ? [5, 6] : []);
+    pts.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.stroke();
+    g.setLineDash([]);
+  }
+  function draw() {
+    if (!chartState || byId('ready').hidden) return;
+    const {series, end, after, result} = chartState;
+    cards.forEach((button, i) => {
+      const {g, w, h} = surface(button.querySelector('canvas'));
+      const recent = series[i].slice(end - 15, end + 1);
+      const min = Math.min(...recent);
+      const span = Math.max(1, Math.max(...recent) - min);
+      path(g, recent.map((v,j) => [2 + (w-4)*j/15, h-4-(h-8)*(v-min)/span]),
+        i === state.m ? '#81e6bf' : '#168373', 2);
+    });
+    if (byId('analytics').hidden) return;
+    const {g, w, h} = surface(byId('chart'));
+    const len = Number(byId('lookback').value);
+    const start = end + 1 - len;
+    const past = series[state.m].slice(start, end+1);
+    const visible = result ? [...past, result.lo, result.hi] : past;
+    if (after) visible.push(result.actual);
+    const step = Math.max(5, Math.ceil((Math.max(...visible)-Math.min(...visible))/16)*5);
+    const min = Math.max(0, Math.floor(Math.min(...visible)/step)*step - step);
+    const max = Math.ceil(Math.max(...visible)/step)*step + step;
+    const right = w - 16;
+    const stop = result ? right - Math.min(103, w * .20) : right;
+    const x = i => 40 + (stop-40)*i/(len-1);
+    const y = v => 9 + (h-42)*(max-v)/(max-min);
+    g.fillStyle='#576d70';
+    g.font='12px Segoe UI, sans-serif';
+    g.textAlign='right';
+    for (let v = min; v <= max; v += step) {
+      path(g, [[39,y(v)], [w-2,y(v)]], '#e4eae8', 1);
+      g.fillText(number(v), 32, y(v)+4);
+    }
+    g.textAlign='left';
+    g.fillText(date(start,false), 37,h-7);
+    if(w>395){
+      g.textAlign='center';
+      const middle = Math.floor(len/2);
+      g.fillText(date(start+middle,false),x(middle),h-7);
+    }
+    g.textAlign='right';
+    g.fillText(date(end,false),stop,h-7);
+    g.fillStyle='#335cca';
+    if (result) g.fillText('+'+state.h+' wk',w-1,h-7);
+    const pts = past.map((v,i) => [x(i), y(v)]);
+    path(g, pts, '#007568', 2.7);
+    const gradient = g.createLinearGradient(0,9,0,h-33);
+    gradient.addColorStop(0,'#37b59c38');
+    gradient.addColorStop(1,'#37b59c02');
+    g.lineTo(stop,h-33);
+    g.lineTo(40,h-33);
+    g.fillStyle=gradient;
+    g.fill();
+    if (result) {
+    const anchor = pts[pts.length-1];
+    path(g, [[stop,9],[stop,h-33]], '#88aaa7',1,true);
+    g.fillStyle='#dce6ff';
+    g.fillRect(right-10,y(result.hi),20, y(result.lo)-y(result.hi));
+    path(g, [[right,y(result.hi)],[right,y(result.lo)]], '#8da7ef', 2);
+    path(g, [anchor,[right,y(result.pred)]], '#335cca', 2.6, true);
+    function dot(a,b,c) {
+      g.beginPath();
+      g.arc(a,b,5,0,Math.PI*2);
+      g.fillStyle=c;
+      g.fill();
+      g.strokeStyle='white';
+      g.lineWidth=1.5;
+      g.stroke();
+    }
+    dot(...anchor,'#007568');
+    dot(right,y(result.pred),'#335cca');
+    if (after) dot(right+7,y(result.actual),'#a44a21');
+    }
+    const tip = byId('tooltip');
+    tip.hidden=true;
+    tip.textContent='';
+    byId('chart').onpointermove = e => {
+      const i = Math.max(0,Math.round((e.offsetX - 40)*(len - 1)/(stop - 40)));
+      tip.hidden=false;
+      tip.textContent = result && i >= len ? date(result.index,false)+' · Estimate '+number(result.pred)
+        : date(start+i,false)+' · '+number(past[Math.min(i,len-1)]);
+      tip.style.left = Math.max(0,Math.min(w-tip.offsetWidth,e.offsetX-tip.offsetWidth/2))+'px';
+    };
+    byId('chart').onpointerleave = () => {tip.hidden=true;};
+  }
+  function scores(pairs) {
+    const el = byId('scores');
+    el.replaceChildren();
+    for(const [name,value] of pairs) {
+      const line = document.createElement('div');
+      line.className='line';
+      const b = document.createElement('b');
+      b.textContent=number(value);
+      line.append(name,b);
+      const bar=document.createElement('progress');
+      bar.max=Math.max(.01,...pairs.map(p=>p[1]));
+      bar.value=value;
+      bar.setAttribute('aria-hidden','true');
+      el.append(line,bar);
+    }
+  }
+  function audit(r, replay, c, unit) {
+    const cal=byId('calibration');
+    cal.replaceChildren();
+    if (replay) {
+      write('auditLabel','As of '+date(c.index-state.h));
+      write('auditTitle', state.revealed ? 'Absolute miss' : 'Two estimates');
+      const value = x => state.revealed ? Math.abs(x-c.actual) : x;
+      scores([['Clinostat',value(c.pred)],[r.baselineModel,value(c.baseline)]]);
+      write('interpret',state.revealed ? 'Distance from the outcome in '+unit+'. Smaller is better.' : 'Which estimate would you expect to be closer? Compare both with the recent history.');
+      cal.textContent = state.revealed ? 'The outcome fell '+(c.actual>=c.lo && c.actual<=c.hi?'inside':'outside')+' the forecast range. One outcome gives only a partial picture.'
+        : 'The chart stops at the forecast date. Reveal the result to see the outcome and both errors.';
+      return;
+    }
+    write('auditLabel','Last 16 forecasts');
+    write('auditTitle','Average miss');
+    scores([['Clinostat',r.mae],[r.baselineModel,r.baselineMae]]);
+    const gap = r.mae-r.baselineMae;
+    write('interpret', Math.abs(gap)<.05 ? 'Both methods were about equally close.' :
+      (gap<0 ? 'Clinostat' : 'The simple comparison')+' missed by '+number(Math.abs(gap))+' fewer '+unit+' on average.');
+    const label=document.createElement('b');
+    label.textContent=Math.round(16*r.coverage)+' of 16 inside the range';
+    const plot=document.createElement('div');
+    plot.className='blocks';
+    plot.setAttribute('aria-hidden','true');
+    for (const o of r.cases) {
+      const block=document.createElement('i');
+      if(o.actual<o.lo || o.actual>o.hi) block.className='miss';
+      plot.append(block);
+    }
+    const desc=document.createElement('p');
+    desc.textContent=r.coverage<.85 ? 'Coverage fell short. The last 16 cases suggest more uncertainty than the ranges show.' : 'The goal is 9 in 10 over many weeks. Sixteen tests are too few to establish reliability.';
+    if (r.coverage<.85) desc.className='notes';
+    cal.append(label,plot,desc);
+  }
+  function details(r, replay, result, end, series) {
+    const m=state.m;
+    const items=[];
+    for(let i=end; i>=end-Number(byId('lookback').value)+1; i--) {
+      items.push([date(i), 'Observed', series[m][i]]);
+    }
+    if (result) items.unshift([date(result.index),'Forecast',number(result.pred)]);
+    if(replay && state.revealed)items.unshift([date(result.index),'Outcome',result.actual]);
+    const table=document.createElement('table');
+    table.innerHTML='<caption>Weekly '+measures[m][1]+' · Latest first</caption><thead><tr><th>Week ending</th><th>Type</th><th>Value</th></tr></thead>';
+    const body=table.createTBody();
+    for(const row of items){
+      const tr=body.insertRow();
+      for(const v of row) tr.insertCell().textContent=v;
+    }
+    byId('table').replaceChildren(table);
+    byId('model').replaceChildren();
+    const notes=[methodText,'The simple rule ('+r.baselineModel+') was chosen using an earlier set of weeks.'];
+    if(!replay) {
+      notes.push('Current weights, rounded to whole percentages. '+r.weights.map(v=>v.name+' '+Math.round(100*v.weight)+'%').join(' · '),
+        'Average range width was '+number(r.width)+' '+measures[m][1]+' across the 16 test weeks.');
+    }
+    for(const note of notes){
+      const p=document.createElement('p');
+      p.textContent=note;
+      byId('model').append(p);
+    }
+  }
+  function releaseChecks(r,values,horizon,observedThrough,simulationDate) {
+    if (!histories.some(series=>series.includes(values))) return ['Only built-in fictional data are eligible.'];
+    const issues = new Set(r.warnings);
+    const age = (simulationDate-observedThrough)/86400000;
+    if (!Number.isFinite(age) || age<0 || age>14) issues.add('The history is outside the allowed date window.');
+    if (!(observedThrough+horizon*week>simulationDate)) issues.add('The target date has already passed.');
+    if (![r.forecast,r.mae,r.baselineMae,r.coverage,r.lo,r.hi].every(Number.isFinite)
+        || !(0<=r.lo && r.lo<=r.forecast && r.forecast<=r.hi && r.hi>r.lo)
+        || r.cases.length!==16 || r.coverage<0 || r.coverage>1) issues.add('A numerical check failed.');
+    if (!(r.mae<r.baselineMae) && !r.warnings.length) issues.add('The simpler rule was at least as accurate.');
+    if (r.coverage<.85 && !r.warnings.length) issues.add('Too many outcomes fell outside the range.');
+    return [...issues];
+  }
+  function render() {
+    const page=['#replay','#methods'].includes(location.hash)?location.hash:'#outlook';
+    const replay=page==='#replay';
+    const methods=page==='#methods';
+    for(const a of document.querySelectorAll('nav a')){
+      if(a.hash===page)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    byId('methodPanel').hidden=!methods;
+    for(const id of ['analytics','horizons','metricPicker','story']) byId(id).hidden=methods;
+    byId('scenario').parentElement.hidden=methods;
+    byId('load').hidden=true;
+    byId('ready').hidden=false;
+    if(methods){ write('viewTitle','Inside the simulation'); chartState=null;return; }
+    const {profile,m,h,caseIndex}=state;
+    const series=histories[profile];
+    const key=[profile,m,h].join('-');
+    if(!cache.has(key)) cache.set(key,Clinostat08.run(series[m],h));
+    const r=cache.get(key);
+    const withheld = replay ? [] : releaseChecks(r,series[m],h,asOf,Date.UTC(2026,11,27));
+    const result = replay ? r.cases[caseIndex] : withheld.length ? null : {pred:r.forecast,index:last+h,lo:r.lo,hi:r.hi};
+    const end = replay ? result.index-h : last;
+    byId('withheld').hidden=!!result;
+    write('withheld',result ? '' : 'Forecast withheld. '+withheld.join(' ')+' Use Replay to examine earlier weeks.');
+    byId('plothead').hidden=!result;
+    byId('key').hidden=!result;
+    byId('chart').setAttribute('aria-label',result ? 'Weekly history and forecast' : 'Observed history only');
+    const after = replay && state.revealed;
+    const [name,unit,description]=measures[m];
+    write('viewTitle', name+(replay?' · Guided replay':' outlook'));
+    const setting = replay ? 'Guided replay' : byId('scenario').selectedOptions[0].textContent;
+    write('story',setting+' · '+h+' week'+(h===1?'':'s')+' ahead · History through '+date(end)+'. '+description+(replay?'':' '+descriptions[profile]));
+    cards.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===m));
+      button.querySelector('strong').textContent=number(series[i][end]);
+      button.setAttribute('aria-label', measures[i][0]+', '+series[i][end]+' for '+date(end));
+    });
+    for(const b of document.querySelectorAll('[data-h]')) b.setAttribute('aria-pressed',String(+b.dataset.h===h));
+    byId('replayTools').hidden=!replay;
+    byId('browse').hidden=replay;
+    byId('actualKey').hidden=!after;
+    write('target',result ? 'Week ending '+date(result.index) : '');
+    write('point',result ? number(result.pred) : '');
+    write('range',result ? number(result.lo)+' – '+number(result.hi) : '');
+    write('unit',result ? unit : '');
+    write('case','Week '+(caseIndex+1)+' of 16');
+    write('reveal', after?'Hide outcome':'Reveal outcome');
+    write('response', after?'Observed '+result.actual+' '+unit+' for '+date(result.index)+'.':'');
+    write('chartDesc',!result ? byId('withheld').textContent : 'Last observation '+series[m][end]+'. Forecast '+number(result.pred)+' '+unit+' for '+date(result.index)+'. All values are available under weekly values.');
+    write('notify',name+' · '+byId('chartDesc').textContent);
+    chartState={series,end,after,result};
+    audit(r,replay,result,unit);
+    details(r,replay,result,end,series);
+    draw();
+  }
+  function refresh(keep=false) {
+    if(!keep)state.revealed=false;
+    try{ render(); }
+    catch(error){
+      byId('ready').hidden=true;
+      byId('load').hidden=false;
+      write('load','Forecast unavailable. Reset the simulation or reload this page.');
+      console.error(error);
+    }
+  }
+  byId('scenario').onchange=e=>{state.profile=e.target.selectedIndex;refresh();};
+  byId('lookback').onchange=()=>refresh(true);
+  byId('period').oninput=e=>{state.caseIndex=+e.target.value-1;refresh();};
+  byId('reveal').onclick=()=>{state.revealed=!state.revealed;refresh(true);};
+  byId('print').onclick=()=>window.print();
+  for(const b of document.querySelectorAll('[data-h]'))b.onclick=()=>{state.h=+b.dataset.h;refresh();};
+  byId('reset').onclick=()=>{
+    Object.assign(state,{m:0,h:2,caseIndex:15,profile:0});
+    byId('scenario').selectedIndex=0;
+    byId('period').value=16;
+    byId('lookback').value=26;
+    for(const panel of document.querySelectorAll('details'))panel.open=false;
+    location.hash='outlook';
+    refresh();
+  };
+  window.addEventListener('hashchange',()=>{refresh();byId('viewTitle').focus({preventScroll:true});window.scrollTo(0,0);});
+  window.addEventListener('resize',draw);
+  window.addEventListener('beforeprint',draw);
+  window.addEventListener('afterprint',draw);
+  refresh();
+})();
+</script>
+</body>
+</html>
