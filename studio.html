@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Clinostat · Ternwharf Clinic studio</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-p7DBPvuwkrvJte0dXa+0/9HgRTa6UHHfnyxfmSJnHgs='; script-src 'sha256-e2Ji+XFU+X1uf9o8bdcFIe/rIOs7VbRz4JvU6+lRA+M='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Clinostat · Tara Clinic studio</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-p7DBPvuwkrvJte0dXa+0/9HgRTa6UHHfnyxfmSJnHgs='; script-src 'sha256-ohASErd28SsxkwExmht3sI7x/UBaGa0Ck0Dqa9CznBc='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -148,7 +148,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to forecast</a>
+<a class="skip" href="#main">Skip to simulator controls</a>
 <header class="mast">
  <div class="wrap mastrow">
   <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
@@ -156,15 +156,15 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
   <button class="quiet" id="reset">Reset</button>
  </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
  <div class="heading">
-  <div><div class="kicker"><b class="dot"></b> Fictional clinic &nbsp; / &nbsp; Research studio 0.8</div>
-  <h1>Ternwharf Clinic</h1></div>
+  <div><div class="kicker"><b class="dot"></b> Fictional clinic &nbsp; / &nbsp; Simulator 0.8</div>
+  <h1>Tara Clinic</h1></div>
   <label class="scenario">Scenario
    <select id="scenario"><option>Regular activity</option><option>Seasonal peak</option><option>Unexpected jump</option><option>Steady growth</option><option>Temporary closure</option></select>
   </label>
  </div>
- <div class="safety"><strong>Fictional exercise only.</strong> Never use these numbers for care, staffing, purchases or scheduling. Choose a measure and lead time, then try Replay to check a prediction. <a href="privacy.html">Safety &amp; privacy</a></div>
+ <div class="safety"><strong>Tara Clinic is fictional.</strong> Never use these numbers for care, staffing, purchases or scheduling. Choose a measure and lead time, then try Replay to check a prediction. <a href="privacy.html">Safety &amp; privacy</a></div>
  <div id="load" role="status">Preparing the simulation. JavaScript is required.</div>
  <div id="ready" hidden>
   <div id="metricPicker" role="group" aria-label="Clinic measure"></div>
@@ -212,6 +212,8 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
    <h3>Where the numbers come from</h3>
    <p>Each measure has 156 made-up weekly observations ending December 26, 2026. Repeating a scenario reuses the same history. An unexpected jump affects the final observation, so you can see how an unforeseen event changes the last replay.</p>
    <div id="technical"></div>
+   <h3>How is this different from Build your study?</h3>
+   <p>This simulator blends nine methods for four measures at one fictional clinic. The archived v0.7 workspace lets you choose a setting and test extra factors such as weather or closures. On these fictional histories, version 0.7 had a lower average error in 43 of 60 settings. <a href="performance.html#clinic">Read the comparison.</a> <a href="archive.html#study">Open the archived study builder →</a></p>
    <h3>Limits and privacy</h3>
    <p>This exercise uses simulated activity. Completed visits can miss unmet demand, worked hours measure past work and supply use can be constrained by shortages. Real clinic accuracy and planning benefits are unknown.</p>
    <p>The simulation runs in your browser. It accepts preset choices only and uses no tracking or persistent browser storage. GitHub Pages logs IP addresses for security. Never submit patient, staff or confidential information.</p>
@@ -221,7 +223,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
  </div>
  <p class="caution">Fictional data only. Never use these estimates for care, staffing, scheduling or purchases.</p>
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; Student research &nbsp; · &nbsp; <a href="index.html#results">Model performance</a></span><button id="print" class="quiet">Print view</button></footer>
+<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; Student research &nbsp; · &nbsp; <a href="performance.html#clinic">Model performance</a></span><button id="print" class="quiet">Print view</button></footer>
 <script>/*
  * Clinostat 0.8 | Fictional weekly series. Research simulation only.
  * A forecast made at i can use observations 0..i. A prediction's error
@@ -750,6 +752,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
   byId('lookback').onchange=()=>refresh(true);
   byId('period').oninput=e=>{state.caseIndex=+e.target.value-1;refresh();};
   byId('reveal').onclick=()=>{state.revealed=!state.revealed;refresh(true);};
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();byId('main').focus();};
   byId('print').onclick=()=>window.print();
   for(const b of document.querySelectorAll('[data-h]'))b.onclick=()=>{state.h=+b.dataset.h;refresh();};
   byId('reset').onclick=()=>{
