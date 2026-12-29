@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';script-src 'self';connect-src 'none';form-action https://script.google.com https://script.googleusercontent.com;object-src 'none';base-uri 'none'"><title>Share feedback | Clinostat</title><link href="feedback.css" rel="stylesheet"><script src="feedback.js" defer></script></head>
+<body><header><nav aria-label="Main"><a href="index.html">Clinostat</a><a href="pilot.html">Try the pilot</a><a href="privacy.html">Privacy</a></nav></header>
+<main><div><p class="tag">PILOT FEEDBACK</p><h1>What would make this more useful?</h1>
+<p class="lead">Maybe the chart clicked right away. Maybe the word “baseline” slowed you down. Either way, I’d love to hear what stood out.</p>
+<p>Clinostat is a student project exploring how to explain healthcare forecasts. Your feedback helps decide what to simplify, test or build next.</p>
+<h3>What happens next?</h3><ol><li>Share a thought or choose a rating. Skip any question.</li><li>Check exactly what you want to share.</li><li>Send to the project inbox. I’ll review the responses and use them to improve the pilot.</li></ol>
+<p class="notice"><b>Keep it about the tool.</b> Leave out names, patient or staff information, clinic details, internal numbers and links. No records or attachments. This isn’t a channel for care or urgent requests.</p>
+<p class="muted">Participation is voluntary. The pilot uses fictional data only. GitHub Pages logs visitor IP addresses for security. <a href="privacy.html">See safety and privacy details</a>.</p>
+</div>
+<div class="card"><div id="edit"><h2>Tell me about your experience</h2>
+<p class="muted">One sentence or a single rating is enough.</p>
+<label for="note">What helped, or what would you change?</label>
+<textarea id="note" rows="4" maxlength="400" spellcheck="false" autocomplete="off" placeholder="For example, I’d like to see how the error was calculated." aria-describedby="noteHelp"></textarea><small id="noteHelp">Product feedback only <span id="count">0 / 400</span></small>
+<input id="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><div id="ratings"></div>
+<details id="more"><summary>More about the pilot (optional)</summary><div id="extra"></div></details>
+<details><summary>Future conversations (optional)</summary><p class="muted">Interest creates no commitment. Please answer only for yourself unless authorized to represent your organization.</p><div id="contact"></div><div id="addressBox" hidden><label for="reply">Work email for one follow-up</label><input id="reply" type="email" maxlength="120" autocomplete="off" spellcheck="false"><small>Only provide an address you’re authorized to use.</small></div></details>
+<p id="error" role="alert"></p><div class="actions"><button id="review" type="button">Review feedback →</button><button class="plain" type="button" id="reset">Clear</button></div></div>
+<div id="preview" hidden><h2 tabindex="-1" id="reviewTitle">Does this look right?</h2><p>Skipped questions are left out. Remove any sensitive details before sharing.</p><pre id="summary" tabindex="0"></pre>
+<p class="muted">Sending passes these answers through Google Apps Script to the project inbox. Google processes the submission and messages may be retained. Do not include identifying details outside the optional work email field. No spreadsheet or automatic follow-up.</p>
+<label class="check"><input type="checkbox" autocomplete="off" id="consent">I agree to share this feedback for product improvement. I have left out private and healthcare information.</label>
+<div class="actions"><button type="button" id="send" disabled>Send feedback</button><button class="plain" type="button" id="back">Edit</button><button class="plain" type="button" id="discard">Discard</button></div><p id="status" role="status"></p></div>
+<noscript>JavaScript is needed to review responses. You can instead reply to your original invitation with a short comment about the tool.</noscript></div></main>
+<footer>Clinostat &nbsp; / &nbsp; Student Research Project &nbsp; · &nbsp; <a href="performance.html">Explore model performance</a></footer></body></html>
