@@ -1,11 +1,9 @@
-# Clinostat Research Studio
+# Clinostat
 
-Student-led research prototype for historical healthcare resource forecasting. Public demonstration uses an archived public surveillance snapshot and fictional facility examples only. No patient records, real clinic data uploads, validated clinical recommendations, or operational decision support.
+Student-led research prototype for weekly clinic forecasting, led by Samia Naveed (samiaanav@gmail.com).
+The public demo uses fictional data. It is not validated for care, staffing or purchasing decisions.
 
-## Website
-
-GitHub Pages publishing source: `main`, repository root. The website is `index.html`; `Clinostat-v0.7.html` is the offline bundle. Use the live site for the fictional example workflow.
-
-## Research scope
-
-The prototype compares demand, workforce and routine non-medication supplies patterns using 1-, 2- and 4-week historical evaluations. New context fields and quarterly lags are exploratory. Results are not independently validated for facility use.
+- Site: published from `main`, repository root.
+- After editing the engine or any inline style or script, run `node tools/build.js` (updates results.csv, the accuracy table and security hashes).
+- `node tools/clinic_forecast.js weekly-totals.csv` runs the engine locally on a clinic's own weekly totals. Start from `clinic-template.csv`.
+- `benchmark.csv` and `comparison.csv` are historical research outputs on public data; they cannot be regenerated from this repository.

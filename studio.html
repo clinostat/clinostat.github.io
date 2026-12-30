@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Clinostat · Weekly clinic forecasts</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ctSQZ9S7wAvLXIazBMgfOzuE3x9tf0965KFIRraFRuU='; script-src 'sha256-719tMDc+6irmRHyjMdYFpOshen8YMyFtPMznfX5XRNE='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-9wsW3c3wMt+3Lh7MF0LlN2B99XF7q6Nqyg2+o4IVi2U='; script-src 'sha256-Zpj54VSgxz1l4PuBs5+PvHJAyHn+qBtbkm9QkoIcg9Q='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -215,7 +215,10 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 .report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
 }
 @media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
-@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}</style>
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}.key #slotKey:before{border-top:2px dashed #9c6125}.fallback{display:block;margin-top:10px;color:var(--ink)}.replaynote{margin-bottom:12px}
+@media(max-width:760px){.replaying .intro,.replaying .measure canvas,.replaying #story{display:none}.replaying .measure{padding:7px 11px}.replaying .heading{padding:12px 0 6px}}
+@media(max-width:760px){.big #point{font-size:1.8rem;white-space:nowrap}}
+@media print{details:not([open]){display:none}.scenario select{appearance:none;border:0;padding:0}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to simulator controls</a>
@@ -249,12 +252,12 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   <div id="analytics">
    <div class="grid" id="displaygrid">
     <article class="card plot">
-     <div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Check a past forecast →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
+     <div id="replayNote" class="notes replaynote" hidden></div><div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Check a past forecast →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
      <div class="range"><span>Estimated range · 90% target</span><b id="range"></b></div></div>
      <div id="visual"><canvas id="chart" role="img" aria-describedby="chartDesc" aria-label="Weekly history and a single forecast"></canvas>
      <div class="tip" id="tooltip" hidden></div></div>
      <p id="chartDesc" class="sr"></p>
-     <div class="key" id="key"><span>Recorded counts</span><span>Forecast</span><span>Estimated range</span><span id="actualKey">What happened</span></div>
+     <div class="key" id="key"><span>Recorded counts</span><span>Forecast</span><span>Estimated range</span><span id="actualKey">What happened</span><span id="slotKey"></span></div>
      <div class="lower" id="browse"><label for="lookback">History</label><select id="lookback"><option value="12">12 weeks</option><option value="26" selected>26 weeks</option><option value="52">52 weeks</option></select><a href="#replay">Check a past forecast →</a></div>
      <div id="replayTools" hidden>
       <div class="lower"><label for="period" id="case"></label><input type="range" min="1" max="16" value="16" id="period">
@@ -291,7 +294,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
    <h3>Check a prediction for yourself</h3>
    <p>In <a href="#replay">Replay</a>, pick one of 16 past weeks. The chart stops where the prediction was made. Choose <strong>Show what happened</strong> to see what happened and which estimate came closer. No outcome from that target week was used to make its prediction.</p>
    <h3>Why is a forecast sometimes withheld?</h3>
-   <p>Clinostat checks whether it beat a simple rule and whether its range covered at least 14 of 16 recent outcomes. The data must also pass date and quality checks. If a check fails, you can still review past weeks. <a href="performance.html">See the accuracy results.</a></p>
+   <p>A Clinostat forecast is shown only if, over the last 16 known outcomes, its average error was lower than all three simple rules (last week, four-week average, same week last year) and its range held at least 14. It is also held back when the latest week was far outside its expected range or the new range is wider than half the estimate. Those last two limits were chosen after looking at these fictional examples. When a forecast is held back, a simple-rule estimate may be shown and is labeled as such. <a href="performance.html">See the accuracy results.</a></p>
    <details><summary>How the forecast works</summary><div><p>Tara Clinic has 156 made-up weekly observations ending December 26, 2026. The simulated date is December 27, 2026. Each scenario always generates the same example. Each measure is forecast from its own history.</p><p id="technical"></p></div></details>
    <p><a href="factors.html">Test extra factors →</a> Find out whether historical information such as closures helped in a separate fictional exercise.</p>
    <p><a class="primary" href="#outlook">Return to forecast →</a></p>
@@ -300,7 +303,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
  </div>
  
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Privacy</a></span><span class="host">GitHub Pages logs IP addresses.</span><button id="print" class="quiet">Print view</button></footer>
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student-led research &nbsp; · &nbsp; <a href="for-clinics.html">For clinics</a> &nbsp; · &nbsp; <a href="about.html">About &amp; contact</a> &nbsp; · &nbsp; <a href="privacy.html">Privacy</a></span><span class="host">GitHub Pages logs IP addresses.</span><button id="print" class="quiet">Print view</button></footer>
 <script>/*
  * Clinostat | Fictional weekly series. Research simulation only.
  * A forecast made at i can use observations 0..i. A prediction's error
@@ -444,59 +447,93 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     }
     const n = y.length;
     const start = n - BLOCK - horizon;
-    const selectionStart = n - 3 * (BLOCK + horizon);
     const trace = [];
     const cases = [];
-    let baselineIndex, current;
-    // Cover calibration's 26 resolved errors and the 32 resolved expert
-    // losses used in the oldest such forecast, including both horizon gaps.
-    const firstOrigin = Math.max(25, start - 56 - 2 * horizon);
+    const oneStep = horizon === 1 ? trace : run.oneStep(y);
+    let current;
+    // Early enough that every replayed week can be checked using only the
+    // 16 forecasts that had already resolved on its own forecast date.
+    const firstOrigin = Math.max(25, start - 56 - 2 * horizon - (BLOCK + horizon));
     for (let origin = firstOrigin; origin < n; origin++) {
       const members = predictMembers(y, origin, horizon);
-      // Select a simple comparison on early weeks.
-      if (origin === start) {
-        const development = trace.filter(row => row.origin >= selectionStart && row.origin < selectionStart + BLOCK);
-        const scores = [0, 1, 2].map(j =>
-          mean(development.map(row => absoluteError(y[row.index], row.members[j])))
-        );
-        baselineIndex = scores.indexOf(Math.min(...scores));
-      }
       const resolved = trace.filter(row => row.index <= origin).slice(-32);
       for (const row of resolved) row.actual = y[row.index];
       const row = {origin, index:origin + horizon, members};
       if (resolved.length >= 10) Object.assign(row, combine(members, resolved));
-      if (origin >= start) {
-        const calibration = resolved.filter(r => r.pred !== undefined).slice(-26);
-        const range = bounds(row.pred, calibration);
-        const point = {index:row.index, pred:row.pred, baseline:members[baselineIndex], ...range};
-        if (origin < start + BLOCK) cases.push({...point, actual:y[row.index]});
-        if (origin === n - 1) current = {...point, weights:row.weights};
-      }
+      const calibration = resolved.filter(r => r.pred !== undefined).slice(-26);
+      if (row.pred !== undefined && calibration.length >= 10) Object.assign(row, bounds(row.pred, calibration));
       trace.push(row);
+      if (origin >= start && origin < start + BLOCK) cases.push(row);
+      if (origin === n - 1) current = row;
     }
-    const mae = mean(cases.map(c => absoluteError(c.actual, c.pred)));
-    const baselineMae = mean(cases.map(c => absoluteError(c.actual, c.baseline)));
-    const coverage = mean(cases.map(c => Number(c.actual >= c.lo && c.actual <= c.hi)));
-    const width = mean(cases.map(c => c.hi - c.lo));
-    const intervalScore = mean(cases.map(c =>
-      c.hi - c.lo + 20 * Math.max(0, c.lo - c.actual, c.actual - c.hi)
-    ));
-    const warnings = [];
-    if (mae >= baselineMae) warnings.push('The simple comparison matched or beat the model on average.');
-    if (coverage < .85) warnings.push('The range missed at least three of the 16 outcomes.');
-    if (y.slice(-8).every(x => x === 0)) warnings.push('The last eight weeks are all zero. Check whether activity was recorded.');
-    if (width === 0) warnings.push('Recent errors gave a zero-width range. Unseen changes remain possible.');
-    if (cases.some(c => ![c.pred, c.lo, c.hi].every(Number.isFinite)) ||
-        ![current.pred, current.lo, current.hi, mae, baselineMae, coverage, intervalScore].every(Number.isFinite)) {
+    // The 16 forecasts whose outcomes were known at `origin`.
+    const known = origin => trace
+      .filter(r => r.index <= origin && r.lo !== undefined).slice(-BLOCK)
+      .map(r => ({...r, actual:y[r.index]}));
+    const step = horizon === 1 ? trace : oneStep;
+    const assess = row => check(y, row, known(row.origin), step);
+    const now = assess(current);
+    const scored = cases.map(row => ({
+      index:row.index, pred:row.pred, lo:row.lo, hi:row.hi, actual:y[row.index], ...assess(row)
+    }));
+    const recent = known(n - 1);
+    const mae = mean(recent.map(c => absoluteError(c.actual, c.pred)));
+    const coverage = mean(recent.map(c => Number(c.actual >= c.lo && c.actual <= c.hi)));
+    const width = mean(recent.map(c => c.hi - c.lo));
+    if (![current.pred, current.lo, current.hi, mae, coverage].every(Number.isFinite)) {
       throw new Error('The forecast failed a numerical check.');
     }
     return {
       forecast:current.pred, lo:current.lo, hi:current.hi,
-      model:'Adaptive blend of nine weekly models', baselineModel:names[baselineIndex],
-      mae, baselineMae, coverage, cases, warnings, width, intervalScore,
+      model:'Adaptive blend of nine weekly models',
+      baselineModel:now.simpleName, baselineMae:now.simpleMae, simpleNext:now.simpleNext,
+      lastMae:now.lastMae, reasons:now.reasons, surprise:now.surprise,
+      mae, coverage, cases:scored, width,
       weights:names.map((name, i) => ({name, weight:current.weights[i]}))
         .sort((a, b) => b.weight - a.weight)
     };
+  }
+
+  // One-week-ahead trace, used to notice that the latest week broke the pattern.
+  run.oneStep = y => {
+    const rows = [];
+    for (let origin = Math.max(25, y.length - 110); origin < y.length; origin++) {
+      const members = predictMembers(y, origin, 1);
+      const resolved = rows.filter(r => r.index <= origin).slice(-32);
+      for (const r of resolved) r.actual = y[r.index];
+      const row = {origin, index:origin + 1, members};
+      if (resolved.length >= 10) Object.assign(row, combine(members, resolved));
+      const calibration = resolved.filter(r => r.pred !== undefined).slice(-26);
+      if (row.pred !== undefined && calibration.length >= 10) Object.assign(row, bounds(row.pred, calibration));
+      rows.push(row);
+    }
+    return rows;
+  };
+
+  const SIMPLE = ['Last week', 'Four-week average', 'Same week last year'];
+
+  // Release rules. Everything here is known on the forecast date.
+  // The surprise (1.5 x) and width (50%) limits were set after looking at
+  // the fictional examples, so they are not independently tested.
+  function check(y, row, past, step) {
+    const errors = SIMPLE.map((_, j) => mean(past.map(c => absoluteError(c.actual, c.members[j]))));
+    const best = errors.indexOf(Math.min(...errors));
+    const mae = mean(past.map(c => absoluteError(c.actual, c.pred)));
+    const inside = past.filter(c => c.actual >= c.lo && c.actual <= c.hi).length;
+    const latest = step.find(r => r.index === row.origin && r.lo !== undefined);
+    const surprise = !!latest && absoluteError(y[row.origin], latest.pred) > 1.5 * (latest.hi - latest.pred);
+    const reasons = [];
+    if (past.length < BLOCK) reasons.push('There are not yet 16 past forecasts to check.');
+    else {
+      if (!(mae < errors[best])) reasons.push('A simple rule (' + SIMPLE[best].toLowerCase() + ') did as well or better.');
+      if (inside < 14) reasons.push('The range missed 3 or more of the last 16 outcomes.');
+    }
+    if (surprise) reasons.push('The latest week was far outside its expected range. Something may have changed.');
+    if (row.hi - row.lo > .5 * row.pred) reasons.push('The range is too wide to be useful.');
+    if (row.hi === row.lo) reasons.push('Recent errors gave a zero-width range.');
+    if (y.slice(row.origin - 7, row.origin + 1).every(x => x === 0)) reasons.push('The last eight weeks are all zero.');
+    return {simpleName:SIMPLE[best], simpleMae:errors[best], simpleNext:row.members[best],
+      baseline:row.members[best], lastMae:errors[0], inside, reasons, surprise};
   }
 
   root.Clinostat08 = Object.freeze({run});
@@ -506,6 +543,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   const byId = id => document.getElementById(id);
   const write = (id, value) => { byId(id).textContent = value; };
   const number = n => n.toLocaleString('en-US', {maximumFractionDigits:1});
+  const whole = n => Math.round(n).toLocaleString('en-US');
   const week = 604800000;
   const last = 155;
   const asOf = Date.UTC(2026, 11, 26);
@@ -640,9 +678,6 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     g.fill();
     if(capacityLine){
       path(g,[[40,y(slots)],[w-6,y(slots)]],'#9c6125',1.6,true);
-      g.fillStyle='#774411';g.textAlign='left';g.font='bold 11px Segoe UI, sans-serif';
-      g.fillStyle='#fff5e4';g.fillRect(43,y(slots)-17,65,16);
-      g.fillStyle='#774411';g.fillText(slots+' slots',47,y(slots)-5);
     }
     if (result) {
     const anchor = pts[pts.length-1];
@@ -670,7 +705,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     byId('chart').onpointermove = e => {
       const i = Math.min(len-1,Math.max(0,Math.round((e.offsetX - 40)*(len - 1)/(stop - 40))));
       tip.hidden=false;
-      tip.textContent = result && e.offsetX>(stop+right)/2 ? date(result.index,false)+' · Estimate '+number(result.pred)+(after?' · Observed '+number(result.actual):'')
+      tip.textContent = result && e.offsetX>(stop+right)/2 ? date(result.index,false)+' · Estimate '+whole(result.pred)+(after?' · Observed '+number(result.actual):'')
         : date(start+i,false)+' · '+number(past[i]);
       tip.style.left = Math.max(0,Math.min(w-tip.offsetWidth,e.offsetX-tip.offsetWidth/2))+'px';
     };
@@ -698,8 +733,8 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     if (replay) {
       write('auditLabel','As of '+date(c.index-state.h));
       write('auditTitle', state.revealed ? 'How far off were the forecasts?' : 'Two estimates');
-      const value = x => state.revealed ? Math.abs(x-c.actual) : x;
-      scores([['Clinostat',value(c.pred)],[r.baselineModel,value(c.baseline)]]);
+      const value = x => state.revealed ? Math.abs(x-c.actual) : Math.round(x);
+      scores([['Clinostat',value(c.pred)],[c.simpleName,value(c.baseline)]]);
       write('interpret',state.revealed ? 'Distance from the outcome in '+unit+'. Smaller is better.' : 'Both estimates use information available at the time. Show what happened to compare them.');
       cal.textContent = state.revealed ? 'The outcome fell '+(c.actual>=c.lo && c.actual<=c.hi?'inside':'outside')+' the forecast range. One outcome gives only a partial picture.'
         : 'The chart stops at the forecast date. Reveal the result to see the outcome and both errors.';
@@ -707,10 +742,12 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     }
     write('auditLabel','Last 16 forecasts');
     write('auditTitle','Average error · '+unit);
-    scores([['Clinostat',r.mae],[r.baselineModel,r.baselineMae]]);
+    const pairs=[['Clinostat',r.mae],['Best simple rule: '+r.baselineModel.toLowerCase(),r.baselineMae]];
+    if(r.baselineModel!=='Last week')pairs.push(['Last week',r.lastMae]);
+    scores(pairs);
     const gap = r.mae-r.baselineMae;
-    write('interpret', Math.abs(gap)<.05 ? 'Both methods were about equally close.' :
-      (gap<0 ? 'Clinostat' : 'The simple rule')+' had lower average error by '+number(Math.abs(gap))+' '+(number(Math.abs(gap))==='1'?unit.replace(/s$/,''):unit)+'.');
+    write('interpret', Math.abs(gap)<.05 ? 'Clinostat and the best simple rule were about equally close.' :
+      (gap<0 ? 'Clinostat' : 'The best simple rule')+' had lower average error by '+number(Math.abs(gap))+' '+(number(Math.abs(gap))==='1'?unit.replace(/s$/,''):unit)+'.');
     const label=document.createElement('b');
     label.textContent=Math.round(16*r.coverage)+' of 16 inside the range';
     const plot=document.createElement('div');
@@ -732,7 +769,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     for(let i=end; i>=end-Number(byId('lookback').value)+1; i--) {
       items.push([date(i), 'Observed', series[m][i]]);
     }
-    if (result) items.unshift([date(result.index),'Forecast',number(result.pred)]);
+    if (result) items.unshift([date(result.index),'Forecast',whole(result.pred)]);
     if(replay && state.revealed)items.unshift([date(result.index),'Outcome',result.actual]);
     const table=document.createElement('table');
     table.innerHTML='<caption>Weekly '+measures[m][1]+' · Latest first</caption><thead><tr><th>Week ending</th><th>Type</th><th>Value</th></tr></thead>';
@@ -743,7 +780,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     }
     byId('table').replaceChildren(table);
     byId('model').replaceChildren();
-    const notes=[methodText,'The simple rule ('+r.baselineModel+') was chosen using an earlier set of weeks.'];
+    const notes=[methodText,'The simple rule shown is whichever of last week, four-week average and same week last year had the lowest error on the last 16 outcomes known at the forecast date.'];
     if(!replay) {
       notes.push('Current weights, rounded to whole percentages. '+r.weights.map(v=>v.name+' '+Math.round(100*v.weight)+'%').join(' · '),
         'Average range width was '+number(r.width)+' '+measures[m][1]+' across the 16 test weeks.');
@@ -756,16 +793,11 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   }
   function releaseChecks(r,values,horizon,observedThrough,simulationDate) {
     if (!histories.some(series=>series.includes(values))) return ['Only built-in fictional data are eligible.'];
-    const issues = new Set(r.warnings);
+    const issues = [...r.reasons];
     const age = (simulationDate-observedThrough)/86400000;
-    if (!Number.isFinite(age) || age<0 || age>14) issues.add('The history is outside the allowed date window.');
-    if (!(observedThrough+horizon*week>simulationDate)) issues.add('The target date has already passed.');
-    if (![r.forecast,r.mae,r.baselineMae,r.coverage,r.lo,r.hi].every(Number.isFinite)
-        || !(0<=r.lo && r.lo<=r.forecast && r.forecast<=r.hi && r.hi>r.lo)
-        || r.cases.length!==16 || r.coverage<0 || r.coverage>1) issues.add('A numerical check failed.');
-    if (!(r.mae<r.baselineMae) && !r.warnings.length) issues.add('The simpler rule was at least as accurate.');
-    if (r.coverage<.85 && !r.warnings.length) issues.add('Too many outcomes fell outside the range.');
-    return [...issues];
+    if (!Number.isFinite(age) || age<0 || age>14) issues.push('The history is outside the allowed date window.');
+    if (!(observedThrough+horizon*week>simulationDate)) issues.push('The target date has already passed.');
+    return issues;
   }
   let slots=280;
   function showCapacity(result,replay){
@@ -814,14 +846,25 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     const result = replay ? r.cases[caseIndex] : withheld.length ? null : {pred:r.forecast,index:last+h,lo:r.lo,hi:r.hi};
     const end = replay ? result.index-h : last;
     byId('withheld').hidden=!!result;
-    write('withheld',result ? '' : 'Forecast withheld. '+withheld.join(' '));
+    write('withheld',result ? '' : 'Not shown: this forecast failed a reliability check. '+withheld.join(' '));
+    if(!result && !r.surprise){
+      const extra=document.createElement('b');
+      extra.className='fallback';
+      extra.textContent='Simple rule only, not a Clinostat forecast: about '+whole(r.simpleNext)+' '+measures[m][1]+' for the week ending '+date(last+h)+' ('+r.baselineModel.toLowerCase()+'). No range is given.';
+      byId('withheld').append(extra);
+    }
     byId('plothead').hidden=!result;
     byId('key').hidden=!result;
     byId('chart').setAttribute('aria-label',result ? 'Weekly history and forecast' : 'Observed history only');
     showCapacity(result,replay);
     byId('rescue').hidden=!!result;
-    write('stamp','Observed week ending '+date(end)+' · Select a measure');
+    write('stamp','Observed week ending '+date(end)+' · Simulated today: Dec 27, 2026 · Select a measure');
     const after = replay && state.revealed;
+    document.body.classList.toggle('replaying',replay);
+    byId('replayNote').hidden=!(replay && result.reasons.length);
+    write('replayNote',replay && result.reasons.length ? 'This forecast would not have been shown on its date. '+result.reasons.join(' ') : '');
+    byId('slotKey').hidden=!(result && !replay && m===0);
+    write('slotKey',slots+' slots');
     const [name,unit,description]=measures[m];
     write('viewTitle', name+(replay?' · Past forecast':' forecast'));
     const setting = replay ? 'Past forecast' : byId('scenario').selectedOptions[0].textContent;
@@ -837,13 +880,13 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     byId('actualKey').hidden=!after;
     byId('browse').querySelector('a').hidden=!result;
     write('target',result ? 'Week ending '+date(result.index) : '');
-    write('point',result ? number(result.pred) : '');
-    write('range',result ? number(result.lo)+' – '+number(result.hi) : '');
+    write('point',result ? 'About '+whole(result.pred) : '');
+    write('range',result ? Math.floor(result.lo)+' – '+Math.ceil(result.hi) : '');
     write('unit',result ? unit : '');
     write('case','Week '+(caseIndex+1)+' of 16');
     write('reveal', after?'Hide what happened':'Show what happened');
     write('response', after?'Observed '+result.actual+' '+unit+' for '+date(result.index)+'.':'');
-    write('chartDesc',!result ? byId('withheld').textContent : 'Last observation '+series[m][end]+'. Forecast '+number(result.pred)+' '+unit+' for '+date(result.index)+'. All values are available under weekly values.');
+    write('chartDesc',!result ? byId('withheld').textContent : 'Last observation '+series[m][end]+'. Forecast about '+whole(result.pred)+' '+unit+' for '+date(result.index)+'. All values are available under weekly values.');
     write('notify',name+' · '+byId('chartDesc').textContent);
     chartState={series,end,after,result};
     audit(r,replay,result,unit);
@@ -874,7 +917,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     byId('period').value=16;
     byId('lookback').value=26;
     for(const panel of document.querySelectorAll('details'))panel.open=false;
-    location.hash='outlook';
+    location.hash=/^#replay/.test(location.hash)?'replay':'outlook';
     refresh();
   };
   window.addEventListener('hashchange',()=>{loadPreset();refresh();byId('viewTitle').focus({preventScroll:true});window.scrollTo(0,0);});

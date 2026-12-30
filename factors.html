@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Test factors · Clinostat</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-3xyqCqGmSbnzpJpnMbanbCHloKrpF9dgEW2krJSsfcs='; script-src 'sha256-g8oGm/smWDyjut+iQn6TmgCnangB1q0FNk+YXGC8Mnk='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-3xyqCqGmSbnzpJpnMbanbCHloKrpF9dgEW2krJSsfcs='; script-src 'sha256-1MrYHBNw2vuF3FnJvfv5TYJtvG3HsCMizN/k8SEWey0='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -236,7 +236,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 <main id="main" tabindex="-1" class="wrap report">
 <div class="eyebrow" id="study">Historical exercise &nbsp; / &nbsp; Fictional data</div>
 <h1>Do extra factors help?</h1>
-<p class="intro">Test whether an earlier signal, such as a closure or change in temperature, helps predict a later week. Both approaches use the same 16 test weeks.</p>
+<p class="intro">Test whether an earlier signal, such as a closure or change in temperature, helps predict a later week. Both approaches use the same 16 test weeks. Often nothing changes: the extra factor is only used if it helped on earlier weeks.</p>
 <p class="safety"><strong>Fictional examples only.</strong> This experiment uses a separate practice dataset. Your choices have no effect on the Tara Clinic forecast. Never use for care, staffing, scheduling or purchases.</p>
 <form id="experiment" class="card">
 <div class="choices"><label>Measure<select id="metric"></select></label><label>Weeks ahead<select id="h"><option value="1">1 week</option><option value="2" selected>2 weeks</option><option value="4">4 weeks</option></select></label></div>
@@ -255,7 +255,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 <p>All factors come from earlier weeks. The exercise uses invented patterns that can coincide by chance. A lower error here does not establish cause or predict what would work at a real facility.</p>
 </section>
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="for-clinics.html">For clinics</a> &nbsp; · &nbsp; <a href="about.html">About &amp; contact</a> &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
 <script>const HOSTED_DEMO=true || (typeof location==='undefined' || location.protocol!=='file:');/* Independent, offline research-only local aggregate forecasting.
    No networking, storage, personal records, staffing decisions, or order logic.
    Candidate selection, interval calibration and later evaluation separated by
@@ -664,7 +664,7 @@ function runStudy(rows,metric,h,asof,source,keys=[],diagnostics=false){
 (()=>{
  const el=n=>document.getElementById(n);
  const metric=el('metric'), h=el('h'), btn=el('run'), asof='2026-12-27';
- const names=['appointments_requested','visits_completed','worked_staff_hours','consumable_units_used','ed_arrivals','weekly_admissions','inpatient_beds_used_avg','stockout_incidents','unfilled_staff_hours'];
+ const names=['appointments_requested','visits_completed','worked_staff_hours','consumable_units_used'];
  for(const k of names)metric.append(new Option(METRICS[k].label,k));
  const set=[['closure_days','Closure days'],['temperature_c','Temperature'],['precipitation_mm','Rainfall'],['available_service_hours','Service hours'],['other_service_volume','Other visits'],['community_resp_rate','Respiratory activity']];
  let serial=0;
