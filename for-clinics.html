@@ -1,6 +1,8 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>For clinics · Clinostat</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-3xyqCqGmSbnzpJpnMbanbCHloKrpF9dgEW2krJSsfcs='; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>For clinic teams · Clinostat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ssDqNhC716j8kLOleprNuE0vVCHtg+a1SK0UHKXobLY='; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -23,7 +25,7 @@ a:hover{text-decoration-thickness:2px}
 .mark i:nth-child(2){height:31px}
 .mark i:nth-child(3){height:23px;background:#30ab89}
 .mark i:last-child{height:11px;background:#30ab89}
-nav{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
 nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
 .quiet{background:transparent;color:var(--teal)}
@@ -213,6 +215,136 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 }
 @media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
 @media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}
+
+/* First visit and study information */
+.mast nav{flex-wrap:wrap}
+.mast .secondary{color:#c6ebdd}
+#main:focus{outline:none}
+.start{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:6%;padding:clamp(40px,5.7vw,90px) 0}
+.welcomeCopy h1{font-size:clamp(3.1rem,5.25vw,5rem);max-width:16ch;margin:.26em 0;line-height:1.01}
+.welcomeCopy p{max-width:47ch;font-size:clamp(1.08rem,1.37vw,1.23rem);color:#395958;line-height:1.55}
+.welcomeCopy .safety{max-width:55ch;margin:17px 0 24px;font-size:.94rem}
+.actions{display:flex;align-items:center;gap:16px 25px;flex-wrap:wrap}
+.actions .primary{padding:14px 23px}
+.example{border-radius:24px;padding:clamp(25px,3vw,42px);color:white;background:#0a3d40;box-shadow:0 12px 40px #07383714}
+.example .mini,.example a{color:#aff3d7}
+.example h2{font-size:clamp(1.85rem,3vw,2.75rem);margin:15px 0 6px;font-weight:560}
+.example p{font-size:.96rem;color:#d5e8e5}
+.example .take{padding:17px 0;border-top:1px solid #427072;line-height:1.6}
+.example strong{color:white}
+.example a{font-size:.92rem;text-underline-offset:4px}
+.scale{height:135px;position:relative;font-variant-numeric:tabular-nums}
+.band{background:#477371;position:absolute;top:57px;width:100%;height:12px;border-radius:12px}
+.band:after{content:"";display:block;width:80%;border-radius:12px;background:#91dfbb;margin:auto;height:100%}
+.pin,.floor,.ceiling{position:absolute;transform:translateX(-50%)}
+.floor,.ceiling{color:#c3dedb;top:75px;font-size:.9rem}
+.floor{left:10%}.ceiling{left:90%}
+.forecastPin{left:50%;top:16px;font-size:1.22rem;font-weight:650}
+.slotPin{left:63.3333%;top:90px;color:#ffda95;font-weight:620;white-space:nowrap}
+.pin:before,.pin:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:currentColor}
+.forecastPin:before{height:18px;width:2px;top:29px}
+.forecastPin:after{height:11px;width:11px;top:39px;border:3px solid #0a3d40;border-radius:50%}
+.slotPin:after{width:3px;height:43px;bottom:calc(100% + 3px)}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;border-top:1px solid #bacfc6;padding:35px 0}
+.learn h2{font-size:1.23rem;font-weight:620;letter-spacing:-.02em}
+.learn p{font-size:.98rem;color:#405e5c;margin-top:12px;line-height:1.62}
+.prose li{margin:8px 0}
+#asof{display:inline-block;margin-left:12px;letter-spacing:.02em;text-transform:none;font-size:.875rem;color:#3d5b59}
+#asof:empty,.printed,.compactMeasure{display:none}
+#slotsKey:before{border-top:2px dashed #9c6125}
+#compareAll,.checkCapacity{display:inline-block;margin-top:12px;font-size:.86rem}
+.checkCapacity{color:#c0f4dc}
+.check{margin-bottom:14px;padding:10px 14px;font-size:.93rem;border-radius:7px}
+.check:not(.notes){background:#e4f4ed;color:#145149}
+.alert{margin-bottom:16px}
+.revealRow{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:.9rem;color:#38504e;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+#response:not(:empty){padding:13px 15px;background:#f0f6fc;border-left:3px solid #4f74be}
+.range{line-height:1.4}
+#target{letter-spacing:.065em}
+#viewTitle{font-weight:610}
+#metricPicker button:hover{outline:1px solid #278974}
+.audit .line{font-variant-numeric:tabular-nums}
+.past .grid{align-items:start}
+.past .plothead{align-items:center}
+.past .audit p{font-size:.95rem}
+#main .alert,#main .check,#withheld{line-height:1.5}
+.kicker{letter-spacing:.08em}
+#period{min-width:100px}
+.heading>div{flex:1 1 430px}
+#workspace .heading{align-items:center}
+@media(max-width:900px){
+ .start{grid-template-columns:1fr 1fr;gap:24px}
+ .welcomeCopy h1{font-size:2.75rem}
+ .learn{gap:24px}
+}
+@media(max-width:760px){
+ .start,.learn{grid-template-columns:1fr;gap:25px}
+ .start{padding:30px 0}
+ .welcomeCopy h1{font-size:clamp(2.4rem,8.5vw,3.75rem)}
+ .welcomeCopy p{font-size:1rem}
+ .welcomeCopy .safety{font-size:.86rem;margin:12px 0 18px}
+ .example{padding:22px;border-radius:17px}
+ .example .mini{letter-spacing:.05em}
+ .actions{gap:15px;font-size:.95rem}
+ .actions .primary{padding:12px 16px}
+ .learn{padding:25px 0}
+ .learn p{margin-top:6px}
+ .kicker{font-size:.69rem}
+ #asof{margin-left:0;display:block;font-size:.79rem}
+ #metricPicker,#stamp{display:none}
+ .compactMeasure,.scenario{display:grid;grid-template-columns:77px minmax(0,1fr);align-items:center;gap:6px;color:#395b59;font-size:.9rem;font-weight:600;padding-bottom:0;margin:0}
+ .compactMeasure select,.scenario select{min-width:0;width:100%;font-size:.9rem;margin:0;max-width:100%}
+ #workspace .heading{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0 8px}
+ #workspace .heading>div{min-width:0}
+ #workspace .intro{font-size:.89rem;margin-top:5px}
+ #workspace h1{font-size:1.85rem}
+ #workspace .safety{font-size:.78rem;margin:0 0 9px}
+ .toolbar{margin:10px 0;gap:6px}
+ #viewTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .past #story{display:none}
+ .check{font-size:.85rem;padding:8px 10px;margin-bottom:10px}
+ .revealRow{margin-top:9px;padding-top:4px;gap:3px 10px}
+ #period{margin:0}
+ #reveal{width:100%}
+ .past #response:empty{margin:0}
+ .plot .range{max-width:100%;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap}
+ .plothead>div:first-child{max-width:100%;width:100%}
+ .big strong{display:inline-block;font-size:2.1rem}
+ .plothead{gap:6px}
+ .plot{padding:14px}
+ #target{font-size:.7rem;letter-spacing:.03em}
+ .alert{font-size:.89rem;padding:10px}
+ .report .intro{font-size:1rem}
+ #workspace .participant{font-size:.85rem;padding:8px}
+}
+@media(max-width:360px){
+ .mast nav{gap:4px}.mast nav a{font-size:.78rem}
+ .actions{display:grid;justify-items:start}
+ .example h2{font-size:1.65rem}
+ .slotPin{left:63.3333%;font-size:.83rem}
+}
+@page{margin:12mm}
+@media print{
+ .mast,.participant,.actions,.details,.compactMeasure,.scenario,.toolbar,.revealRow,.intro,#stamp,#metricPicker,#compareAll,.checkCapacity,.tip,footer.wrap,.again,.rescue{display:none!important}
+ details:not([open]){display:none}
+ .printed{display:block;font-size:12pt;font-weight:650;margin-bottom:6px}
+ body{font-size:10pt;color:black}
+ #workspace .heading{padding:0 0 5px}
+ #pageName{font-size:20pt}
+ .wrap{width:100%}
+ #workspace .safety,.context{margin-bottom:6px}
+ .card,.check,#main .alert,#withheld{border:0;box-shadow:none;padding:5px;margin:0}
+ .rail{display:block;margin-top:6px}
+ .audit progress,.blocks,.slots,.key #slotsKey,.audit #calibration p{display:none!important}
+ .capacity,#capacity h3,.capacity p,.capacity #gap{color:#10383a!important;background:white}
+ .capacity h3,.audit h3{font-size:12pt;margin:4px 0}
+ .audit #calibration,.audit #interpret,.capacity #gap,.capacity .assume{margin-top:4px;padding-top:4px}
+ #visual,.show-slots #visual{margin:4px 0;padding:0}
+ #chart,.show-slots #chart{height:160px}
+ .grid,.plot,.show-slots{display:block}
+ .scale{display:none}
+ .example,.example p,.example .mini,.example strong,.example a{background:white;color:#10383a;box-shadow:none}
+}
 .choices,#inputs,.actionrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .choices label{display:block;min-width:0;font-weight:600;color:#385657;font-size:.91rem}
 .choices label:first-child{flex:2;min-width:min(100%,248px)}.choices label+label{flex:1;min-width:146px}
@@ -228,30 +360,39 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 .actionrow button.primary{margin:0}.actionrow button:disabled{background:#576b68;cursor:default}
 #message:empty{display:none}#verdict{scroll-margin:15px}.cautionText{color:#904018}
 .report .data{margin-top:18px}.report details .data{margin:0}.report details a{display:inline}
-@media(max-width:580px){.choices label:first-child{flex-basis:100%}.choices select{padding-inline:8px}.report table{max-width:100%}#facts{font-size:.92rem;padding:13px}}</style></head>
+@media(max-width:580px){.choices label:first-child{flex-basis:100%}.choices select{padding-inline:8px}.report table{max-width:100%}#facts{font-size:.92rem;padding:13px}}
+
+.report td small{display:block;font-size:.8rem;line-height:1.42;margin-top:3px;max-width:23ch}
+.report #comparison .data td:last-child{max-width:200px}
+#capacity,#comparison,#evidence{scroll-margin-top:12px}
+.report .statement{padding:14px 18px;background:#e4f2ed;border-radius:10px;font-weight:600;color:#16493f}
+.report #results td:first-child{max-width:145px}
+.report .data th,.report .data td{white-space:normal}
+.report .data th{line-height:1.34}
+@media(max-width:800px){.report #comparison .data td:last-child,.report #results td:first-child{max-width:none}.report .data td small{margin-left:auto}}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <header class="mast"><div class="wrap mastrow">  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="studio.html#outlook">Forecast</a><a href="studio.html#replay">Replay</a><a href="performance.html">Accuracy</a><a href="studio.html#methods">Guide</a></nav>
 <a class="secondary" href="privacy.html">Privacy</a></div></header>
-<main id="main" tabindex="-1" class="wrap report">
-<div class="eyebrow">Clinostat &nbsp; / &nbsp; For clinics</div><h1>What working together would involve</h1><p class="intro">This is a proposal to discuss, not an agreement. You can stop at any stage. There is no charge.</p>
+<main class="wrap report" id="main" tabindex="-1">
+<div class="eyebrow">About Clinostat · Student research</div>
+<h1>Could a forecast give schedulers earlier notice?</h1>
+<p class="intro">Clinostat is a student-led project exploring whether a weekly estimate can help scheduling teams notice when requests might exceed available appointments. The current demo uses made-up records. Its value in real clinics is still an open question.</p>
 <section class="card prose">
-<h2>Three stages</h2>
-<p><strong>1. A 20-minute conversation.</strong> How you plan, and what goes wrong. No data.</p>
-<p><strong>2. A look back.</strong> Your staff run a small script on your own computer using past weekly totals. It shows how forecasts would have done. You decide whether to share the output.</p>
-<p><strong>3. A shadow trial of 8 to 12 weeks.</strong> Forecasts and your own estimate are written down before each week happens. Forecasts are kept away from whoever makes scheduling decisions, and nothing changes in how you operate.</p>
-<h2>Data sheet</h2>
-<p>One row per week, with the week-ending date (YYYY-MM-DD) and any of these totals: appointments requested, visits completed, staff hours worked, supply units used. Leave a column empty if you do not record it. At least 104 consecutive weeks are needed.</p>
-<p><a href="clinic-template.csv" download>Blank data template (CSV)</a> · <a href="pilot-log-template.csv" download>Blank trial log (CSV)</a> · <a href="https://github.com/clinostat/clinostat.github.io/blob/main/tools/clinic_forecast.js" rel="noreferrer">Read the script</a></p>
-<p>The script needs Node.js. It makes no network requests and writes no files.</p>
-<h2>What is never needed</h2>
-<p>Names, record numbers, birth dates, visit-level rows, notes, or access to your systems.</p>
-<h2>Privacy and ethics</h2>
-<p>Your privacy lead decides whether anything may be shared, including small weekly counts. Anything you share is used only for this project. Send results or data only to <a href="mailto:samiaanav+clinicdata@gmail.com">samiaanav+clinicdata@gmail.com</a>. An automated daily task moves mail at that address to Trash 120 days after it arrives, and Gmail erases Trash after 30 days. To remove yours sooner, email that address from the same account with the subject DELETE. If results might be published, we would first ask whether ethics review is needed and get your written permission.</p>
-<h2>Agreed before a trial starts</h2>
-<p>What counts as useful (for example, smaller average error than your own estimate), and what stops it: a privacy concern, staff time that is not worth it, or forecasts leaking into real decisions. Twelve weeks can show whether this is practical. It cannot prove reliability.</p>
-<p><a href="mailto:samiaanav@gmail.com">Email Samia Naveed</a></p>
-</section>
+<h2>What we’re asking for today</h2>
+<p>If you manage appointments, try <a href="studio.html#outlook">Tara Clinic</a> or join a 15-minute conversation about your workflow. Participation is optional. You can stop at any point. The demo runs in the browser and requires no login, installation or upload.</p>
+<ul><li>How do you usually know when a week will be busy?</li><li>What happens when someone asks for an appointment and the schedule is full?</li><li>Would an earlier warning change anything you could do?</li></ul>
+<p><strong>Please keep it general.</strong> Leave out patient and staff details, clinic figures, screenshots and files. If you received an invitation, reply to the sender to ask a question, arrange a conversation or request removal of feedback. If the invitation was forwarded, ask the sender for an introduction.</p>
+<p><a href="privacy.html">Read how the demo and optional feedback work →</a></p></section>
+<section class="card prose"><h2>What would a future evaluation involve?</h2>
+<p>Any further study would require a willing clinic partner, adult research supervision and the clinic’s privacy, security and research approvals. There is no fee or commitment for a conversation.</p>
+<h3>Define a useful warning</h3><p>Choose one appointment type. Agree on the week the appointment is needed, how to count unmet requests and which slots are actually usable. Decide in advance how many missed shortages and false alarms the team could accept.</p>
+<h3>Check earlier weeks first</h3><p>A clinic would run an approved analysis in its own environment. The existing local research script requires 104 to 520 consecutive weeks. The web demo never reads a file. Historical review would need to account for gaps, schedule changes and reporting delays. Even totals need a privacy review. Keep real information off this website and out of email.</p>
+<details><summary>Review the proposed data format</summary><div><p>Each row represents a week ending on the same day of the week. A column can contain appointment requests, completed visits, total hours worked or units of one supply. Leave unused columns blank. A missing count and a recorded zero have different meanings.</p>
+<p><a href="clinic-template.csv" download>Blank weekly template</a> · <a href="pilot-log-template.csv" download>Blank evaluation log</a> · <a href="https://github.com/clinostat/clinostat.github.io/blob/main/tools/clinic_forecast.js" rel="noreferrer">Inspect the research script</a></p><p>For review only. Please don’t fill in or send these files. No clinic data is requested. A future agreement would need to specify access, storage, deletion and who can review or publish any findings.</p></div></details>
+<h3>Test alongside routine planning</h3><p>Log predictions before outcomes are known. Keep them hidden from schedulers as they follow their normal process. Compare with the team’s own estimate, recent counts and last year. Count correct warnings, misses, false alarms, weeks without an estimate and staff time.</p>
+<p>Pause for any privacy concern, missing records or a change in definitions. An 8–12 week trial could assess feasibility. A decision about reliability would need enough independent weeks and busy periods to judge results.</p>
+<a href="performance.html#capacity">Explore the fictional warning exercise →</a></section>
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="for-clinics.html">For clinics</a> &nbsp; · &nbsp; <a href="about.html">About &amp; contact</a> &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
+<footer class="wrap"><span><a href="about.html">About</a> · <a href="for-clinics.html">For clinics</a></span><span>Student research · <a href="privacy.html">Safety &amp; privacy</a></span><a href="studio.html#outlook">Open forecast →</a></footer>
 </body></html>

@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Clinostat · Clinic forecasting demo</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ctSQZ9S7wAvLXIazBMgfOzuE3x9tf0965KFIRraFRuU='; script-src 'sha256-QJxA9fwUXXr4iz+iPOU6wBLtcNB7o2/BtOtw3xcVI5Y='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+<meta name="referrer" content="no-referrer"><title>Weekly appointment demand · Clinostat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SOlzEYdw4LgiMrrAbvd9v1uRNNmT71j/ewY66VfT2Zw='; script-src 'sha256-5uZhnnU9orAD7YqntBtjZ34iUNWuuNsbrCdbojxMZ4Y='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -26,7 +25,7 @@ a:hover{text-decoration-thickness:2px}
 .mark i:nth-child(2){height:31px}
 .mark i:nth-child(3){height:23px;background:#30ab89}
 .mark i:last-child{height:11px;background:#30ab89}
-nav{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
 nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
 .quiet{background:transparent;color:var(--teal)}
@@ -215,34 +214,171 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 .report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
 }
 @media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
-@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}</style>
-</head><body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="mast"><div class="wrap mastrow">
-  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
-<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="studio.html#outlook">Forecast</a><a href="studio.html#replay">Replay</a><a href="performance.html">Accuracy</a><a href="studio.html#methods">Guide</a></nav>
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}
 
-</div></header>
-<main class="wrap report" id="main" tabindex="-1">
- <p class="eyebrow">Student-led research project</p>
- <h1>What might next week look like at a clinic?</h1>
- <p class="intro">Clinostat uses a fictional clinic to show how forecasts estimate appointment demand, completed visits, staff hours and supply use.</p>
- <p class="safety"><strong>A demo on made-up data.</strong> It has not been tested at a real clinic. Do not use it for real decisions.</p>
- <p><a class="primary" href="studio.html#outlook">Try the demo</a></p>
- <section class="card prose">
-  <h2>Start with appointments</h2>
-  <p>See how many appointments people might ask for in a future week. Change the number of available slots to see whether the clinic might have room. The estimated range shows how much the count could vary.</p>
-  <h2>Check a past forecast</h2>
-  <p>In Replay, choose a past week. Clinostat makes a prediction using only the information it had at the time. Select <strong>Show what happened</strong> to compare the prediction with the recorded fictional count.</p>
-  <p><a href="performance.html">See how close the forecasts came →</a></p>
+/* First visit and study information */
+.mast nav{flex-wrap:wrap}
+.mast .secondary{color:#c6ebdd}
+#main:focus{outline:none}
+.start{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:6%;padding:clamp(40px,5.7vw,90px) 0}
+.welcomeCopy h1{font-size:clamp(3.1rem,5.25vw,5rem);max-width:16ch;margin:.26em 0;line-height:1.01}
+.welcomeCopy p{max-width:47ch;font-size:clamp(1.08rem,1.37vw,1.23rem);color:#395958;line-height:1.55}
+.welcomeCopy .safety{max-width:55ch;margin:17px 0 24px;font-size:.94rem}
+.actions{display:flex;align-items:center;gap:16px 25px;flex-wrap:wrap}
+.actions .primary{padding:14px 23px}
+.example{border-radius:24px;padding:clamp(25px,3vw,42px);color:white;background:#0a3d40;box-shadow:0 12px 40px #07383714}
+.example .mini,.example a{color:#aff3d7}
+.example h2{font-size:clamp(1.85rem,3vw,2.75rem);margin:15px 0 6px;font-weight:560}
+.example p{font-size:.96rem;color:#d5e8e5}
+.example .take{padding:17px 0;border-top:1px solid #427072;line-height:1.6}
+.example strong{color:white}
+.example a{font-size:.92rem;text-underline-offset:4px}
+.scale{height:135px;position:relative;font-variant-numeric:tabular-nums}
+.band{background:#477371;position:absolute;top:57px;width:100%;height:12px;border-radius:12px}
+.band:after{content:"";display:block;width:80%;border-radius:12px;background:#91dfbb;margin:auto;height:100%}
+.pin,.floor,.ceiling{position:absolute;transform:translateX(-50%)}
+.floor,.ceiling{color:#c3dedb;top:75px;font-size:.9rem}
+.floor{left:10%}.ceiling{left:90%}
+.forecastPin{left:50%;top:16px;font-size:1.22rem;font-weight:650}
+.slotPin{left:63.3333%;top:90px;color:#ffda95;font-weight:620;white-space:nowrap}
+.pin:before,.pin:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:currentColor}
+.forecastPin:before{height:18px;width:2px;top:29px}
+.forecastPin:after{height:11px;width:11px;top:39px;border:3px solid #0a3d40;border-radius:50%}
+.slotPin:after{width:3px;height:43px;bottom:calc(100% + 3px)}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;border-top:1px solid #bacfc6;padding:35px 0}
+.learn h2{font-size:1.23rem;font-weight:620;letter-spacing:-.02em}
+.learn p{font-size:.98rem;color:#405e5c;margin-top:12px;line-height:1.62}
+.prose li{margin:8px 0}
+#asof{display:inline-block;margin-left:12px;letter-spacing:.02em;text-transform:none;font-size:.875rem;color:#3d5b59}
+#asof:empty,.printed,.compactMeasure{display:none}
+#slotsKey:before{border-top:2px dashed #9c6125}
+#compareAll,.checkCapacity{display:inline-block;margin-top:12px;font-size:.86rem}
+.checkCapacity{color:#c0f4dc}
+.check{margin-bottom:14px;padding:10px 14px;font-size:.93rem;border-radius:7px}
+.check:not(.notes){background:#e4f4ed;color:#145149}
+.alert{margin-bottom:16px}
+.revealRow{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:.9rem;color:#38504e;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+#response:not(:empty){padding:13px 15px;background:#f0f6fc;border-left:3px solid #4f74be}
+.range{line-height:1.4}
+#target{letter-spacing:.065em}
+#viewTitle{font-weight:610}
+#metricPicker button:hover{outline:1px solid #278974}
+.audit .line{font-variant-numeric:tabular-nums}
+.past .grid{align-items:start}
+.past .plothead{align-items:center}
+.past .audit p{font-size:.95rem}
+#main .alert,#main .check,#withheld{line-height:1.5}
+.kicker{letter-spacing:.08em}
+#period{min-width:100px}
+.heading>div{flex:1 1 430px}
+#workspace .heading{align-items:center}
+@media(max-width:900px){
+ .start{grid-template-columns:1fr 1fr;gap:24px}
+ .welcomeCopy h1{font-size:2.75rem}
+ .learn{gap:24px}
+}
+@media(max-width:760px){
+ .start,.learn{grid-template-columns:1fr;gap:25px}
+ .start{padding:30px 0}
+ .welcomeCopy h1{font-size:clamp(2.4rem,8.5vw,3.75rem)}
+ .welcomeCopy p{font-size:1rem}
+ .welcomeCopy .safety{font-size:.86rem;margin:12px 0 18px}
+ .example{padding:22px;border-radius:17px}
+ .example .mini{letter-spacing:.05em}
+ .actions{gap:15px;font-size:.95rem}
+ .actions .primary{padding:12px 16px}
+ .learn{padding:25px 0}
+ .learn p{margin-top:6px}
+ .kicker{font-size:.69rem}
+ #asof{margin-left:0;display:block;font-size:.79rem}
+ #metricPicker,#stamp{display:none}
+ .compactMeasure,.scenario{display:grid;grid-template-columns:77px minmax(0,1fr);align-items:center;gap:6px;color:#395b59;font-size:.9rem;font-weight:600;padding-bottom:0;margin:0}
+ .compactMeasure select,.scenario select{min-width:0;width:100%;font-size:.9rem;margin:0;max-width:100%}
+ #workspace .heading{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0 8px}
+ #workspace .heading>div{min-width:0}
+ #workspace .intro{font-size:.89rem;margin-top:5px}
+ #workspace h1{font-size:1.85rem}
+ #workspace .safety{font-size:.78rem;margin:0 0 9px}
+ .toolbar{margin:10px 0;gap:6px}
+ #viewTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .past #story{display:none}
+ .check{font-size:.85rem;padding:8px 10px;margin-bottom:10px}
+ .revealRow{margin-top:9px;padding-top:4px;gap:3px 10px}
+ #period{margin:0}
+ #reveal{width:100%}
+ .past #response:empty{margin:0}
+ .plot .range{max-width:100%;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap}
+ .plothead>div:first-child{max-width:100%;width:100%}
+ .big strong{display:inline-block;font-size:2.1rem}
+ .plothead{gap:6px}
+ .plot{padding:14px}
+ #target{font-size:.7rem;letter-spacing:.03em}
+ .alert{font-size:.89rem;padding:10px}
+ .report .intro{font-size:1rem}
+ #workspace .participant{font-size:.85rem;padding:8px}
+}
+@media(max-width:360px){
+ .mast nav{gap:4px}.mast nav a{font-size:.78rem}
+ .actions{display:grid;justify-items:start}
+ .example h2{font-size:1.65rem}
+ .slotPin{left:63.3333%;font-size:.83rem}
+}
+@page{margin:12mm}
+@media print{
+ .mast,.participant,.actions,.details,.compactMeasure,.scenario,.toolbar,.revealRow,.intro,#stamp,#metricPicker,#compareAll,.checkCapacity,.tip,footer.wrap,.again,.rescue{display:none!important}
+ details:not([open]){display:none}
+ .printed{display:block;font-size:12pt;font-weight:650;margin-bottom:6px}
+ body{font-size:10pt;color:black}
+ #workspace .heading{padding:0 0 5px}
+ #pageName{font-size:20pt}
+ .wrap{width:100%}
+ #workspace .safety,.context{margin-bottom:6px}
+ .card,.check,#main .alert,#withheld{border:0;box-shadow:none;padding:5px;margin:0}
+ .rail{display:block;margin-top:6px}
+ .audit progress,.blocks,.slots,.key #slotsKey,.audit #calibration p{display:none!important}
+ .capacity,#capacity h3,.capacity p,.capacity #gap{color:#10383a!important;background:white}
+ .capacity h3,.audit h3{font-size:12pt;margin:4px 0}
+ .audit #calibration,.audit #interpret,.capacity #gap,.capacity .assume{margin-top:4px;padding-top:4px}
+ #visual,.show-slots #visual{margin:4px 0;padding:0}
+ #chart,.show-slots #chart{height:160px}
+ .grid,.plot,.show-slots{display:block}
+ .scale{display:none}
+ .example,.example p,.example .mini,.example strong,.example a{background:white;color:#10383a;box-shadow:none}
+}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><div class="wrap mastrow">  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+<nav aria-label="Main"><a aria-current="page" href="index.html">Home</a><a href="studio.html#outlook">Forecast</a><a href="studio.html#replay">Replay</a><a href="performance.html">Accuracy</a><a href="studio.html#methods">Guide</a></nav>
+<a class="secondary" href="privacy.html">Privacy</a></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="welcome" id="welcome">
+ <section class="start">
+  <div class="welcomeCopy">
+   <div class="kicker"><b class="dot"></b> Student research · Fictional clinic</div>
+   <h1>Will there be enough appointments?</h1>
+   <p>Clinostat helps scheduling teams explore that question. Try a forecast for Tara Clinic, then check how close earlier predictions came to actual requests in the simulation.</p>
+   <div class="safety"><strong>For learning and feedback only.</strong> Use fictional examples. Never use these results for care, staffing or scheduling.</div>
+   <div class="actions"><a class="primary" href="studio.html#outlook">Try the forecast →</a><a href="studio.html#replay">Check a past week</a></div>
+  </div>
+  <article class="example" aria-labelledby="exampleTitle">
+   <div class="mini">Tara Clinic &nbsp; / &nbsp; Two weeks ahead</div>
+   <h2 id="exampleTitle">About 272 requests</h2>
+   <p>For the week ending January 9, 2027</p>
+   <div class="scale" aria-label="The estimated range is 248 to 296 requests. The forecast is 272. The clinic has 280 slots.">
+    <div class="band"></div>
+    <span class="pin forecastPin">272</span>
+    <span class="pin slotPin">280 slots</span>
+    <span class="floor">248</span><span class="ceiling">296</span>
+   </div>
+   <p class="take"><strong>280 slots might be enough.</strong> The estimate leaves about eight spaces, but requests could exceed capacity. The estimated range runs from 248 to 296.</p>
+   <a href="performance.html#capacity">How often did the forecast flag a busy week? →</a>
+  </article>
  </section>
- <section class="card prose">
-  <h2>Do you help run a clinic?</h2>
-  <p>I would like to hear how you plan appointments, staffing and supplies, and where that goes wrong. A first conversation needs no data.</p>
-  <p><a href="for-clinics.html">What a pilot would involve →</a></p>
-  <p><a href="mailto:samiaanav@gmail.com">Email Samia Naveed</a></p>
+ <section class="learn">
+  <div><h2>What counts as a request?</h2><p>Every appointment someone asks for, including requests the clinic can’t book. The example assumes each request needs one slot that week.</p></div>
+  <div><h2>Can it miss a sudden change?</h2><p>Yes. When Tara Clinic closed temporarily, the model still expected a busy week. <a href="studio.html#replay-4-0-2-11">See the missed closure</a>.</p></div>
+  <div><h2>Do you manage appointments?</h2><p>We’re asking how teams spot a shortage early. <a href="for-clinics.html">See the research question</a> and what a short conversation would involve.</p></div>
  </section>
+</div>
 </main>
-<footer class="wrap"><span><a href="for-clinics.html">For clinics</a> &nbsp; · &nbsp; <a href="about.html">About &amp; contact</a> &nbsp; · &nbsp; <a href="privacy.html">Safety and privacy</a></span><span>GitHub Pages logs IP addresses.</span></footer>
-<script>if (/^#(?:outlook|methods|replay(?:-[0-4]-[0-3]-[124])?)$/.test(location.hash)) location.replace('studio.html'+location.hash);</script>
-</body></html>
+<footer class="wrap"><span><a href="about.html">About</a> · <a href="for-clinics.html">For clinics</a></span><span>Student research · <a href="privacy.html">Safety &amp; privacy</a></span><a href="studio.html#outlook">Open forecast →</a></footer>
+<script>if(/^#(?:outlook|methods|replay(?:-[0-4]-[0-3]-[124](?:-(?:[1-9]|1[0-6]))?)?)$/.test(location.hash))location.replace("studio.html"+location.hash);</script></body></html>
