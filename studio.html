@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Clinostat · Weekly clinic forecasts</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-EhAB+sG9Ock1bh8PhK5/YfunBCF8/rtlN3ETdkNjA5I='; script-src 'sha256-Hlr2c7WBX7CwLfYOLghpYRvLLLNfypRZg/bzbojg+54='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ctSQZ9S7wAvLXIazBMgfOzuE3x9tf0965KFIRraFRuU='; script-src 'sha256-719tMDc+6irmRHyjMdYFpOshen8YMyFtPMznfX5XRNE='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -26,7 +26,7 @@ a:hover{text-decoration-thickness:2px}
 .mark i:nth-child(2){height:31px}
 .mark i:nth-child(3){height:23px;background:#30ab89}
 .mark i:last-child{height:11px;background:#30ab89}
-nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,45px);align-self:stretch}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
 nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
 .quiet{background:transparent;color:var(--teal)}
@@ -221,7 +221,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
 <a class="skip" href="#main">Skip to simulator controls</a>
 <header class="mast"><div class="wrap mastrow">
   <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
-<nav aria-label="Main"><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="performance.html">Accuracy</a><a href="#methods">Guide</a></nav>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="performance.html">Accuracy</a><a href="#methods">Guide</a></nav>
 <button class="quiet" id="reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
 </div></header>
 <main class="wrap" id="main" tabindex="-1">
@@ -249,23 +249,23 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   <div id="analytics">
    <div class="grid" id="displaygrid">
     <article class="card plot">
-     <div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Replay a past week →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
+     <div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Check a past forecast →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
      <div class="range"><span>Estimated range · 90% target</span><b id="range"></b></div></div>
      <div id="visual"><canvas id="chart" role="img" aria-describedby="chartDesc" aria-label="Weekly history and a single forecast"></canvas>
      <div class="tip" id="tooltip" hidden></div></div>
      <p id="chartDesc" class="sr"></p>
-     <div class="key" id="key"><span>Observed</span><span>Forecast</span><span>Target range</span><span id="actualKey">Outcome</span></div>
-     <div class="lower" id="browse"><label for="lookback">History</label><select id="lookback"><option value="12">12 weeks</option><option value="26" selected>26 weeks</option><option value="52">52 weeks</option></select><a href="#replay">Replay a forecast →</a></div>
+     <div class="key" id="key"><span>Recorded counts</span><span>Forecast</span><span>Estimated range</span><span id="actualKey">What happened</span></div>
+     <div class="lower" id="browse"><label for="lookback">History</label><select id="lookback"><option value="12">12 weeks</option><option value="26" selected>26 weeks</option><option value="52">52 weeks</option></select><a href="#replay">Check a past forecast →</a></div>
      <div id="replayTools" hidden>
       <div class="lower"><label for="period" id="case"></label><input type="range" min="1" max="16" value="16" id="period">
-       <button class="primary" id="reveal">Reveal outcome</button></div>
+       <button class="primary" id="reveal">Show what happened</button></div>
       <p id="response" role="status"></p><a class="again" href="#outlook">Back to forecast →</a>
      </div>
     </article>
     <div class="rail">
     <section class="card capacity" id="capacity" hidden>
       <div class="mini">Fictional appointments</div>
-      <h3>Will requests fit?</h3>
+      <h3>Are there enough appointment slots?</h3>
       <div class="slots" role="group" aria-label="Example appointment slots"><button data-slot="240">240</button><button data-slot="280" aria-pressed="true">280</button><button data-slot="320">320</button><span>slots</span></div>
       <div role="status" id="gap"></div><p id="spread"></p>
       <p class="assume">One request per slot. Changing slots only changes this comparison.</p>
@@ -287,9 +287,9 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
    <h3>Choose a question</h3>
    <p>The four cards show the last observed week. Select a card, then choose how far ahead to look. A four-week forecast covers the fourth week alone. The scenario changes the fictional history, including any seasonal peak or closure.</p>
    <h3>Compare demand with appointments</h3>
-   <p>Select visit requests and try a different number of example slots. The comparison assumes one request per slot. A range that spans the slot count means requests could fall on either side. Completed visits can miss unmet demand, hours worked can differ from hours needed and shortages can limit reported use.</p>
+   <p>Select appointment requests and try a different number of example slots. The comparison assumes one request per slot. A range that spans the slot count means requests could fall on either side. Completed visits can miss unmet demand, hours worked can differ from hours needed and shortages can limit reported use.</p>
    <h3>Check a prediction for yourself</h3>
-   <p>In <a href="#replay">Replay</a>, pick one of 16 past weeks. The chart stops where the prediction was made. Choose <strong>Reveal outcome</strong> to see what happened and which estimate came closer. No outcome from that target week was used to make its prediction.</p>
+   <p>In <a href="#replay">Replay</a>, pick one of 16 past weeks. The chart stops where the prediction was made. Choose <strong>Show what happened</strong> to see what happened and which estimate came closer. No outcome from that target week was used to make its prediction.</p>
    <h3>Why is a forecast sometimes withheld?</h3>
    <p>Clinostat checks whether it beat a simple rule and whether its range covered at least 14 of 16 recent outcomes. The data must also pass date and quality checks. If a check fails, you can still review past weeks. <a href="performance.html">See the accuracy results.</a></p>
    <details><summary>How the forecast works</summary><div><p>Tara Clinic has 156 made-up weekly observations ending December 26, 2026. The simulated date is December 27, 2026. Each scenario always generates the same example. Each measure is forecast from its own history.</p><p id="technical"></p></div></details>
@@ -312,7 +312,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   const BLOCK = 16;
   const LIMIT = 100000000;
   const names = [
-    'Last observation', 'Four-week average', 'Year-ago week',
+    'Last observation', 'Four-week average', 'Same week last year',
     'Recent median', 'Damped trend', 'Annual trend adjustment',
     'Quarterly pattern', 'Regularized autoregression', 'Seasonal trend regression'
   ];
@@ -512,7 +512,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
   const date = (index, full = true) => new Date(asOf + (index - last) * week)
     .toLocaleDateString('en-US', {month:'short', day:'numeric', year:full ? 'numeric' : undefined, timeZone:'UTC'});
   const measures = [
-    ['Visit requests','requests','Requests recorded, including those that could not be scheduled.'],
+    ['Appointment requests','requests','How many appointments people asked for, including requests the clinic could not book.'],
     ['Completed visits','visits','Appointments that took place. Unmet needs may be invisible.'],
     ['Staff hours','hours','Hours worked across the team. Required staffing may differ.'],
     ['Supplies used','units','Units of one routine item consumed. Shortages can suppress use.']
@@ -697,10 +697,10 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     cal.replaceChildren();
     if (replay) {
       write('auditLabel','As of '+date(c.index-state.h));
-      write('auditTitle', state.revealed ? 'Absolute miss' : 'Two estimates');
+      write('auditTitle', state.revealed ? 'How far off were the forecasts?' : 'Two estimates');
       const value = x => state.revealed ? Math.abs(x-c.actual) : x;
       scores([['Clinostat',value(c.pred)],[r.baselineModel,value(c.baseline)]]);
-      write('interpret',state.revealed ? 'Distance from the outcome in '+unit+'. Smaller is better.' : 'Which estimate would you expect to be closer? Compare both with the recent history.');
+      write('interpret',state.revealed ? 'Distance from the outcome in '+unit+'. Smaller is better.' : 'Both estimates use information available at the time. Show what happened to compare them.');
       cal.textContent = state.revealed ? 'The outcome fell '+(c.actual>=c.lo && c.actual<=c.hi?'inside':'outside')+' the forecast range. One outcome gives only a partial picture.'
         : 'The chart stops at the forecast date. Reveal the result to see the outcome and both errors.';
       return;
@@ -823,9 +823,9 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     write('stamp','Observed week ending '+date(end)+' · Select a measure');
     const after = replay && state.revealed;
     const [name,unit,description]=measures[m];
-    write('viewTitle', name+(replay?' · Guided replay':' forecast'));
-    const setting = replay ? 'Guided replay' : byId('scenario').selectedOptions[0].textContent;
-    write('story',(replay?'Choose a past week and reveal its outcome. ':description+' ')+(replay?description:descriptions[profile]));
+    write('viewTitle', name+(replay?' · Past forecast':' forecast'));
+    const setting = replay ? 'Past forecast' : byId('scenario').selectedOptions[0].textContent;
+    write('story',(replay?'Choose a past week to see what Clinostat predicted. ':description+' ')+(replay?description:descriptions[profile]));
     cards.forEach((button,i)=>{
       button.setAttribute('aria-pressed',String(i===m));
       button.querySelector('strong').textContent=number(series[i][end]);
@@ -841,7 +841,7 @@ nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-
     write('range',result ? number(result.lo)+' – '+number(result.hi) : '');
     write('unit',result ? unit : '');
     write('case','Week '+(caseIndex+1)+' of 16');
-    write('reveal', after?'Hide outcome':'Reveal outcome');
+    write('reveal', after?'Hide what happened':'Show what happened');
     write('response', after?'Observed '+result.actual+' '+unit+' for '+date(result.index)+'.':'');
     write('chartDesc',!result ? byId('withheld').textContent : 'Last observation '+series[m][end]+'. Forecast '+number(result.pred)+' '+unit+' for '+date(result.index)+'. All values are available under weekly values.');
     write('notify',name+' · '+byId('chartDesc').textContent);
