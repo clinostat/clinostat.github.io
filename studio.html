@@ -1,12 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Clinostat · Tara Clinic studio</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-p7DBPvuwkrvJte0dXa+0/9HgRTa6UHHfnyxfmSJnHgs='; script-src 'sha256-ohASErd28SsxkwExmht3sI7x/UBaGa0Ck0Dqa9CznBc='; base-uri 'none'; form-action 'none'; object-src 'none'">
-<style>*{box-sizing:border-box}
+<title>Clinostat · Weekly clinic forecasts</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-EhAB+sG9Ock1bh8PhK5/YfunBCF8/rtlN3ETdkNjA5I='; script-src 'sha256-Hlr2c7WBX7CwLfYOLghpYRvLLLNfypRZg/bzbojg+54='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -22,7 +19,7 @@ a:hover{text-decoration-thickness:2px}
 .wrap{width:min(1190px,91%);margin:auto}
 .mast{background:#fff;border-bottom:1px solid var(--rule)}
 .mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.mastrow{min-height:76px}
+.mastrow{min-height:68px}
 .brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
 .mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
 .mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
@@ -35,33 +32,33 @@ nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal
 .quiet{background:transparent;color:var(--teal)}
 .primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
 .primary:hover{background:#004f47}
-.heading{padding:34px 0 24px;align-items:end}
+.heading{padding:25px 0 14px;align-items:end}
 .kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
 .dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
-h1{font-size:clamp(2.3rem,4.5vw,3.4rem);margin-top:5px}
+h1{font:normal clamp(2.15rem,4.1vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin-top:6px}
 h2{font-size:clamp(1.55rem,2.5vw,2rem)}
 h3{font-size:1.42rem}
 .scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
 .scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
 #metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
-.measure{padding:17px 19px;text-align:left;font-weight:500;color:var(--muted)}
+.measure{padding:13px 18px;text-align:left;font-weight:500;color:var(--muted)}
 .measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
 .measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
 .measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
 .measure canvas{width:46%;min-width:0;height:38px}
 .measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
 .measure[aria-pressed=true] strong{color:#fff}
-.toolbar{margin:32px 0 7px}
+.toolbar{margin:22px 0 4px}
 .seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
 .seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
 .seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
 .seg button:hover{color:var(--teal)}
 .context,.caution{color:var(--muted);font-size:.91rem}
-.context{margin-bottom:18px}
-.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);gap:18px}
+.context{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);gap:18px}
 .card{padding:clamp(18px,2vw,28px)}
 .plot{display:flex;flex-direction:column}
 .plothead{align-items:start}
@@ -70,7 +67,7 @@ h3{font-size:1.42rem}
 .range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
 .range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
 #visual{position:relative;margin:16px 0 7px}
-#chart{height:238px;display:block;width:100%}
+#chart{height:clamp(215px,27vh,330px);display:block;width:100%}
 .tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
 .key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
 .key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
@@ -141,32 +138,106 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
  footer.wrap{gap:8px}
 }
 @media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
-.safety{font-size:.91rem;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#e3efea}
-.safety a{white-space:nowrap}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:normal}
 #withheld{font-size:.98rem;line-height:1.6}
 @media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
-</style>
+:root{--ink:#10383a;--rule:#d6e2de;--paper:#f6f8f4;--muted:#496364}
+.mast{background:#0a3437;border-bottom:0}.mast .brand,.mast nav a:hover,.mast nav a[aria-current]{color:white}
+.mast .brand{font-size:1.45rem}.mast .mark i{background:#99e6bf}.mast .mark i:nth-child(3){background:#50c29a}
+.mast nav a{color:#c7dcd7;font-size:.93rem;letter-spacing:.005em}.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:#9fe9bf}
+.mast .quiet{color:#eefff9;border:1px solid #578082;padding:6px 13px;min-height:37px}.mast .quiet span{font-size:1.05rem;line-height:1}
+.mast :focus-visible,.capacity :focus-visible{outline-color:#ffd691}
+nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-top:8px;max-width:72ch;font-size:1rem}
+.scenario{display:flex;align-items:center;gap:10px;padding-bottom:2px;font-weight:600}
+.scenario select{margin:0;min-width:194px;font-size:.95rem}
+.snapshot{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:560;margin-bottom:9px;color:var(--muted)}
+.snapshot:after{content:'';height:1px;flex:1;background:var(--rule)}
+.measure,.card{box-shadow:0 2px 4px #14333704;border-radius:14px}
+.measure:hover{border-color:var(--teal);box-shadow:0 3px 10px #1433370d}
+.measure[aria-pressed=true]{border-color:#0d4341;background:#0d4341}
+.measure strong{font-weight:650;font-size:1.7rem}.measure .line{margin-top:3px}
+.measure>span{font-weight:600;font-size:.925rem}
+.safety{background:transparent;color:#56655e;padding:0;font-size:.835rem;line-height:1.55}
+.safety strong{color:#73491d}.rail{display:grid;align-content:start;gap:14px;min-width:0}
+.capacity{background:#0c4142;color:#fff;padding:20px 23px}
+.capacity h3{font-size:1.45rem;margin:4px 0 12px}.capacity .mini{color:#b3edce;font-size:.69rem}
+.slots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slots button{padding:6px 14px;color:#f2fcf5;background:none;border-color:#6d9690;min-height:37px}
+.slots button[aria-pressed=true]{color:#163b37;background:#b5f4d1;border-color:#b5f4d1}
+.slots span{font-size:.88rem;margin-left:4px}
+#gap{font-weight:600;color:#e1fbec;margin:13px 0 3px;line-height:1.28;font-size:1.06rem;letter-spacing:-.01em}
+.capacity p{font-size:.89rem;line-height:1.4;color:#def0ed}.capacity .assume{margin-top:10px;color:#c8e2de;font-size:.8rem}
+.audit{padding:22px}.audit h3{font-size:1.24rem;margin:7px 0 12px}.audit progress{height:8px;margin:6px 0 11px}
+.audit p,.audit .line{font-size:.855rem}.audit p{margin-top:9px;line-height:1.46}
+#calibration{margin-top:14px;padding-top:14px}.blocks{gap:4px;margin:10px 0}.blocks i{height:13px}
+#calibration b{font-size:.92rem}.grid{align-items:start}.show-slots .plot{align-self:stretch}.show-slots #visual{margin-block:auto;padding-top:9px}
+.show-slots #chart{height:clamp(235px,25vw,315px)}
+#rescue,.again{display:inline-block;margin-top:12px;align-self:flex-start}.again{font-size:.92rem}.key{margin-top:8px}
+#response{font-weight:600}.caution,.host{font-size:.84rem}.participant{padding:11px 15px;border:1px solid #b7d9cd;background:#e8f5ed;border-radius:10px;font-size:.9rem;margin-bottom:15px}
+.prose{padding:clamp(18px,4vw,48px)}.prose p{line-height:1.67}.prose h3{font-size:1.25rem}
+.prose h2{font-size:1.47rem;margin:32px 0 10px}.prose h2:first-child{margin-top:0}
+.secondary{color:#b8e3d4}.mast .secondary{color:#b8e3d4;text-decoration:none;font-size:.9rem}
+.eyebrow{font-size:.8rem;color:#4c6568;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.report{max-width:1020px;margin:28px auto 30px}.report h1{margin:13px 0 8px}
+.report .intro{font-size:1.08rem;margin:10px 0 25px;line-height:1.55;max-width:68ch}
+.report .card{margin-top:14px}.report h2{font-size:1.45rem}.report .card>p{margin:12px 0;font-size:1rem;line-height:1.55;max-width:79ch}
+.report h3{font-size:1.13rem;margin:22px 0 9px}
+.report .foot{color:#4b6666;font-size:.88rem!important}.report p.foot:last-child{margin-bottom:0}
+.report .row{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row label{font-size:.89rem;font-weight:600}.row select{margin-left:10px}
+.report details{margin-top:20px}.report details+details{margin-top:0}
+.report details p{padding:0 0 13px;max-width:78ch;color:#324e51}.report details p+p{margin-top:0}
+.report table{font-variant-numeric:tabular-nums}.report th{background:#edf5f1;color:#314e4c}
+.report td:first-child{font-weight:600}.report select{max-width:100%}.report a{overflow-wrap:anywhere}
+.report td,.report th{font-size:.915rem;padding:14px 10px}.report button.primary{font-size:1rem}
+.report .primary{display:inline-block;margin-top:10px}
+.linkrow{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px}.kicker{letter-spacing:1.22px}
+@media(max-width:930px){.rail{grid-template-columns:1fr 1fr}.rail .audit:only-child,.capacity[hidden]+.audit{grid-column:1/-1}
+.heading{align-items:start;gap:12px}.heading>div{flex:1;min-width:min(390px,100%)}.heading h1{font-size:2.45rem}
+.scenario{align-self:end}.show-slots #chart{height:248px}
+}
+@media(max-width:760px){.mastrow{padding-top:12px;gap:5px}.mast nav{order:3;flex-basis:100%;gap:8px;justify-content:space-between}
+.mast nav a{font-size:.86rem}.rail{grid-template-columns:1fr}.measure>span{font-size:.83rem}
+.wrap{width:92%}.heading{padding-top:20px}.heading h1{font-size:2.18rem}.intro{font-size:.94rem;line-height:1.4}
+.snapshot{font-size:.77rem}.scenario{flex-basis:100%;width:100%;display:flex}.scenario select{margin:0;width:auto;flex:1;min-width:0}
+.safety{font-size:.8rem;margin:0 0 14px}.measure{padding:11px}.measure strong{font-size:1.43rem}
+.grid{gap:13px}.capacity,.audit,.card{padding:17px}
+#chart,.show-slots #chart{height:209px}
+.plothead{align-items:center}.big{font-size:.87rem}.big strong{font-size:2.2rem;display:block}
+.range{max-width:48%;font-size:.78rem;padding:8px}.range b{font-size:1rem}
+.mini{font-size:.66rem;letter-spacing:.06em}.plothead>div:first-child{max-width:51%}
+.lower{margin-top:15px;padding-top:12px}.lower a{margin-left:0}.report .row label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report select{margin-left:0}
+.report .data,.report .data tbody,.report .data tr{display:block;min-width:0}
+.report .data thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.report .data tr{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0}
+.report .data td{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:.87rem;text-align:right}
+.report .data td:not(:first-child):before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
+.report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
+}
+@media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to simulator controls</a>
-<header class="mast">
- <div class="wrap mastrow">
+<header class="mast"><div class="wrap mastrow">
   <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
-  <nav aria-label="Workspace"><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="#methods">Methods</a></nav>
-  <button class="quiet" id="reset">Reset</button>
- </div>
-</header>
+<nav aria-label="Main"><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="performance.html">Accuracy</a><a href="#methods">Guide</a></nav>
+<button class="quiet" id="reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
+</div></header>
 <main class="wrap" id="main" tabindex="-1">
  <div class="heading">
-  <div><div class="kicker"><b class="dot"></b> Fictional clinic &nbsp; / &nbsp; Simulator 0.8</div>
-  <h1>Tara Clinic</h1></div>
+  <div><div class="kicker"><b class="dot"></b> Tara Clinic &nbsp; / &nbsp; Fictional data</div>
+  <h1>Weekly clinic forecast</h1>
+  <p class="intro">Explore demand, staff hours or supply use for a single week, 1, 2 or 4 weeks ahead.</p></div>
   <label class="scenario">Scenario
    <select id="scenario"><option>Regular activity</option><option>Seasonal peak</option><option>Unexpected jump</option><option>Steady growth</option><option>Temporary closure</option></select>
   </label>
  </div>
- <div class="safety"><strong>Tara Clinic is fictional.</strong> Never use these numbers for care, staffing, purchases or scheduling. Choose a measure and lead time, then try Replay to check a prediction. <a href="privacy.html">Safety &amp; privacy</a></div>
- <div id="load" role="status">Preparing the simulation. JavaScript is required.</div>
+ <div class="safety"><strong>Simulation only.</strong> Never use for care, staffing, scheduling or purchases. <a href="privacy.html">Safety &amp; privacy</a></div>
+ 
+ <div id="load" role="status">Preparing the forecast. Allow JavaScript to use the interactive controls.</div>
  <div id="ready" hidden>
+  <div id="stamp" class="snapshot"></div>
   <div id="metricPicker" role="group" aria-label="Clinic measure"></div>
   <div class="toolbar">
    <h2 id="viewTitle" tabindex="-1"></h2>
@@ -176,10 +247,10 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
   </div>
   <p class="context" id="story"></p>
   <div id="analytics">
-   <div class="grid">
+   <div class="grid" id="displaygrid">
     <article class="card plot">
-     <div id="withheld" class="notes" hidden></div><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
-     <div class="range"><span>Target 90% range</span><b id="range"></b></div></div>
+     <div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Replay a past week →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
+     <div class="range"><span>Estimated range · 90% target</span><b id="range"></b></div></div>
      <div id="visual"><canvas id="chart" role="img" aria-describedby="chartDesc" aria-label="Weekly history and a single forecast"></canvas>
      <div class="tip" id="tooltip" hidden></div></div>
      <p id="chartDesc" class="sr"></p>
@@ -188,16 +259,24 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
      <div id="replayTools" hidden>
       <div class="lower"><label for="period" id="case"></label><input type="range" min="1" max="16" value="16" id="period">
        <button class="primary" id="reveal">Reveal outcome</button></div>
-      <p id="response" role="status"></p>
+      <p id="response" role="status"></p><a class="again" href="#outlook">Back to forecast →</a>
      </div>
     </article>
+    <div class="rail">
+    <section class="card capacity" id="capacity" hidden>
+      <div class="mini">Fictional appointments</div>
+      <h3>Will requests fit?</h3>
+      <div class="slots" role="group" aria-label="Example appointment slots"><button data-slot="240">240</button><button data-slot="280" aria-pressed="true">280</button><button data-slot="320">320</button><span>slots</span></div>
+      <div role="status" id="gap"></div><p id="spread"></p>
+      <p class="assume">One request per slot. Changing slots only changes this comparison.</p>
+    </section>
     <aside class="card audit">
      <div class="mini" id="auditLabel"></div>
      <h3 id="auditTitle"></h3>
      <div id="scores"></div>
      <p id="interpret"></p>
      <div id="calibration"></div>
-    </aside>
+    </aside></div>
    </div>
    <div class="details">
     <details id="history"><summary>Weekly values</summary><div id="table"></div></details>
@@ -205,27 +284,25 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
    </div>
   </div>
   <article id="methodPanel" class="card prose" hidden>
-   <h3>Read the result in three steps</h3>
-   <p>Choose a clinic measure and a lead time. The large number estimates one week at that distance. A four-week forecast describes the fourth week alone.</p>
-   <p>A forward estimate appears only when the model beats its simple comparison, covers at least 14 of 16 earlier outcomes and passes the other data checks. Open guided Replay to see only the history available at one past forecast date. Compare the model with a simple rule before revealing the actual fictional outcome. Try another date or another scenario.</p>
-   <p>Return to Forecast to compare average absolute misses. A lower number means smaller misses. Look at range coverage too. Wide ranges can cover more outcomes and still be less informative.</p>
-   <h3>Where the numbers come from</h3>
-   <p>Each measure has 156 made-up weekly observations ending December 26, 2026. Repeating a scenario reuses the same history. An unexpected jump affects the final observation, so you can see how an unforeseen event changes the last replay.</p>
-   <div id="technical"></div>
-   <h3>How is this different from Build your study?</h3>
-   <p>This simulator blends nine methods for four measures at one fictional clinic. The archived v0.7 workspace lets you choose a setting and test extra factors such as weather or closures. On these fictional histories, version 0.7 had a lower average error in 43 of 60 settings. <a href="performance.html#clinic">Read the comparison.</a> <a href="archive.html#study">Open the archived study builder →</a></p>
-   <h3>Limits and privacy</h3>
-   <p>This exercise uses simulated activity. Completed visits can miss unmet demand, worked hours measure past work and supply use can be constrained by shortages. Real clinic accuracy and planning benefits are unknown.</p>
-   <p>The simulation runs in your browser. It accepts preset choices only and uses no tracking or persistent browser storage. GitHub Pages logs IP addresses for security. Never submit patient, staff or confidential information.</p>
-   <a href="#outlook">Return to the forecast →</a>
+   <h3>Choose a question</h3>
+   <p>The four cards show the last observed week. Select a card, then choose how far ahead to look. A four-week forecast covers the fourth week alone. The scenario changes the fictional history, including any seasonal peak or closure.</p>
+   <h3>Compare demand with appointments</h3>
+   <p>Select visit requests and try a different number of example slots. The comparison assumes one request per slot. A range that spans the slot count means requests could fall on either side. Completed visits can miss unmet demand, hours worked can differ from hours needed and shortages can limit reported use.</p>
+   <h3>Check a prediction for yourself</h3>
+   <p>In <a href="#replay">Replay</a>, pick one of 16 past weeks. The chart stops where the prediction was made. Choose <strong>Reveal outcome</strong> to see what happened and which estimate came closer. No outcome from that target week was used to make its prediction.</p>
+   <h3>Why is a forecast sometimes withheld?</h3>
+   <p>Clinostat checks whether it beat a simple rule and whether its range covered at least 14 of 16 recent outcomes. The data must also pass date and quality checks. If a check fails, you can still review past weeks. <a href="performance.html">See the accuracy results.</a></p>
+   <details><summary>How the forecast works</summary><div><p>Tara Clinic has 156 made-up weekly observations ending December 26, 2026. The simulated date is December 27, 2026. Each scenario always generates the same example. Each measure is forecast from its own history.</p><p id="technical"></p></div></details>
+   <p><a href="factors.html">Test extra factors →</a> Find out whether historical information such as closures helped in a separate fictional exercise.</p>
+   <p><a class="primary" href="#outlook">Return to forecast →</a></p>
   </article>
   <div id="notify" class="sr" role="status"></div>
  </div>
- <p class="caution">Fictional data only. Never use these estimates for care, staffing, scheduling or purchases.</p>
+ 
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; Student research &nbsp; · &nbsp; <a href="performance.html#clinic">Model performance</a></span><button id="print" class="quiet">Print view</button></footer>
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Privacy</a></span><span class="host">GitHub Pages logs IP addresses.</span><button id="print" class="quiet">Print view</button></footer>
 <script>/*
- * Clinostat 0.8 | Fictional weekly series. Research simulation only.
+ * Clinostat | Fictional weekly series. Research simulation only.
  * A forecast made at i can use observations 0..i. A prediction's error
  * enters the fitting and calibration history only at i + horizon.
  */
@@ -376,7 +453,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     const firstOrigin = Math.max(25, start - 56 - 2 * horizon);
     for (let origin = firstOrigin; origin < n; origin++) {
       const members = predictMembers(y, origin, horizon);
-      // The same three comparators and early selection block as v0.7.
+      // Select a simple comparison on early weeks.
       if (origin === start) {
         const development = trace.filter(row => row.origin >= selectionStart && row.origin < selectionStart + BLOCK);
         const scores = [0, 1, 2].map(j =>
@@ -424,8 +501,6 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
 
   root.Clinostat08 = Object.freeze({run});
 })(typeof window === 'undefined' ? globalThis : window);
-
-
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
@@ -511,13 +586,14 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
   function draw() {
     if (!chartState || byId('ready').hidden) return;
     const {series, end, after, result} = chartState;
+    if(byId('analytics').hidden)return;
     cards.forEach((button, i) => {
       const {g, w, h} = surface(button.querySelector('canvas'));
       const recent = series[i].slice(end - 15, end + 1);
       const min = Math.min(...recent);
       const span = Math.max(1, Math.max(...recent) - min);
       path(g, recent.map((v,j) => [2 + (w-4)*j/15, h-4-(h-8)*(v-min)/span]),
-        i === state.m ? '#81e6bf' : '#168373', 2);
+        i === state.m ? '#9cf2c4' : '#168373', 2);
     });
     if (byId('analytics').hidden) return;
     const {g, w, h} = surface(byId('chart'));
@@ -526,6 +602,8 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     const past = series[state.m].slice(start, end+1);
     const visible = result ? [...past, result.lo, result.hi] : past;
     if (after) visible.push(result.actual);
+    const capacityLine=state.m===0 && result && !byId('capacity').hidden;
+    if(capacityLine)visible.push(slots);
     const step = Math.max(5, Math.ceil((Math.max(...visible)-Math.min(...visible))/16)*5);
     const min = Math.max(0, Math.floor(Math.min(...visible)/step)*step - step);
     const max = Math.ceil(Math.max(...visible)/step)*step + step;
@@ -560,6 +638,12 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     g.lineTo(40,h-33);
     g.fillStyle=gradient;
     g.fill();
+    if(capacityLine){
+      path(g,[[40,y(slots)],[w-6,y(slots)]],'#9c6125',1.6,true);
+      g.fillStyle='#774411';g.textAlign='left';g.font='bold 11px Segoe UI, sans-serif';
+      g.fillStyle='#fff5e4';g.fillRect(43,y(slots)-17,65,16);
+      g.fillStyle='#774411';g.fillText(slots+' slots',47,y(slots)-5);
+    }
     if (result) {
     const anchor = pts[pts.length-1];
     path(g, [[stop,9],[stop,h-33]], '#88aaa7',1,true);
@@ -584,10 +668,10 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     tip.hidden=true;
     tip.textContent='';
     byId('chart').onpointermove = e => {
-      const i = Math.max(0,Math.round((e.offsetX - 40)*(len - 1)/(stop - 40)));
+      const i = Math.min(len-1,Math.max(0,Math.round((e.offsetX - 40)*(len - 1)/(stop - 40))));
       tip.hidden=false;
-      tip.textContent = result && i >= len ? date(result.index,false)+' · Estimate '+number(result.pred)
-        : date(start+i,false)+' · '+number(past[Math.min(i,len-1)]);
+      tip.textContent = result && e.offsetX>(stop+right)/2 ? date(result.index,false)+' · Estimate '+number(result.pred)+(after?' · Observed '+number(result.actual):'')
+        : date(start+i,false)+' · '+number(past[i]);
       tip.style.left = Math.max(0,Math.min(w-tip.offsetWidth,e.offsetX-tip.offsetWidth/2))+'px';
     };
     byId('chart').onpointerleave = () => {tip.hidden=true;};
@@ -622,11 +706,11 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
       return;
     }
     write('auditLabel','Last 16 forecasts');
-    write('auditTitle','Average miss');
+    write('auditTitle','Average error · '+unit);
     scores([['Clinostat',r.mae],[r.baselineModel,r.baselineMae]]);
     const gap = r.mae-r.baselineMae;
     write('interpret', Math.abs(gap)<.05 ? 'Both methods were about equally close.' :
-      (gap<0 ? 'Clinostat' : 'The simple comparison')+' missed by '+number(Math.abs(gap))+' fewer '+unit+' on average.');
+      (gap<0 ? 'Clinostat' : 'The simple rule')+' had lower average error by '+number(Math.abs(gap))+' '+(number(Math.abs(gap))==='1'?unit.replace(/s$/,''):unit)+'.');
     const label=document.createElement('b');
     label.textContent=Math.round(16*r.coverage)+' of 16 inside the range';
     const plot=document.createElement('div');
@@ -683,8 +767,30 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     if (r.coverage<.85 && !r.warnings.length) issues.add('Too many outcomes fell outside the range.');
     return [...issues];
   }
+  let slots=280;
+  function showCapacity(result,replay){
+    const visible=!!result && !replay && state.m===0;
+    byId('capacity').hidden=!visible;
+    byId('displaygrid').classList.toggle('show-slots',visible);
+    write('gap','');write('spread','');
+    if(!visible)return;
+    const diff=Math.round(result.pred)-slots;
+    write('gap',diff===0?'Estimate roughly matches the slot count':'About '+number(Math.abs(diff))+(diff>0?' more ':' fewer ')+(Math.abs(diff)===1?'request':'requests')+' than slots');
+    write('spread',result.lo>slots?'Even the low end of the range is above capacity.':result.hi<slots?'Even the high end of the range is below capacity.':'The range includes '+slots+' slots. Demand could be above or below capacity.');
+    for(const b of document.querySelectorAll('[data-slot]'))b.setAttribute('aria-pressed',String(+b.dataset.slot===slots));
+  }
+  for(const b of document.querySelectorAll('[data-slot]'))b.onclick=()=>{slots=+b.dataset.slot;refresh();};
+  const presetLink=/^#replay-([0-4])-([0-3])-([124])$/;
+  function loadPreset(){
+    const pick=presetLink.exec(location.hash);
+    if(!pick)return;
+    state.profile=+pick[1];state.m=+pick[2];state.h=+pick[3];state.caseIndex=15;state.revealed=false;
+    byId('scenario').selectedIndex=state.profile;
+    byId('period').value=16;
+  }
+  loadPreset();
   function render() {
-    const page=['#replay','#methods'].includes(location.hash)?location.hash:'#outlook';
+    const page=presetLink.test(location.hash)?'#replay':['#replay','#methods'].includes(location.hash)?location.hash:'#outlook';
     const replay=page==='#replay';
     const methods=page==='#methods';
     for(const a of document.querySelectorAll('nav a')){
@@ -692,11 +798,13 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
       else a.removeAttribute('aria-current');
     }
     byId('methodPanel').hidden=!methods;
+    byId('stamp').hidden=methods;
+    byId('rescue').hidden=true;
     for(const id of ['analytics','horizons','metricPicker','story']) byId(id).hidden=methods;
     byId('scenario').parentElement.hidden=methods;
     byId('load').hidden=true;
     byId('ready').hidden=false;
-    if(methods){ write('viewTitle','Inside the simulation'); chartState=null;return; }
+    if(methods){ write('viewTitle','How to use Clinostat'); chartState=null;return; }
     const {profile,m,h,caseIndex}=state;
     const series=histories[profile];
     const key=[profile,m,h].join('-');
@@ -706,15 +814,18 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     const result = replay ? r.cases[caseIndex] : withheld.length ? null : {pred:r.forecast,index:last+h,lo:r.lo,hi:r.hi};
     const end = replay ? result.index-h : last;
     byId('withheld').hidden=!!result;
-    write('withheld',result ? '' : 'Forecast withheld. '+withheld.join(' ')+' Use Replay to examine earlier weeks.');
+    write('withheld',result ? '' : 'Forecast withheld. '+withheld.join(' '));
     byId('plothead').hidden=!result;
     byId('key').hidden=!result;
     byId('chart').setAttribute('aria-label',result ? 'Weekly history and forecast' : 'Observed history only');
+    showCapacity(result,replay);
+    byId('rescue').hidden=!!result;
+    write('stamp','Observed week ending '+date(end)+' · Select a measure');
     const after = replay && state.revealed;
     const [name,unit,description]=measures[m];
-    write('viewTitle', name+(replay?' · Guided replay':' outlook'));
+    write('viewTitle', name+(replay?' · Guided replay':' forecast'));
     const setting = replay ? 'Guided replay' : byId('scenario').selectedOptions[0].textContent;
-    write('story',setting+' · '+h+' week'+(h===1?'':'s')+' ahead · History through '+date(end)+'. '+description+(replay?'':' '+descriptions[profile]));
+    write('story',(replay?'Choose a past week and reveal its outcome. ':description+' ')+(replay?description:descriptions[profile]));
     cards.forEach((button,i)=>{
       button.setAttribute('aria-pressed',String(i===m));
       button.querySelector('strong').textContent=number(series[i][end]);
@@ -724,6 +835,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     byId('replayTools').hidden=!replay;
     byId('browse').hidden=replay;
     byId('actualKey').hidden=!after;
+    byId('browse').querySelector('a').hidden=!result;
     write('target',result ? 'Week ending '+date(result.index) : '');
     write('point',result ? number(result.pred) : '');
     write('range',result ? number(result.lo)+' – '+number(result.hi) : '');
@@ -756,6 +868,7 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
   byId('print').onclick=()=>window.print();
   for(const b of document.querySelectorAll('[data-h]'))b.onclick=()=>{state.h=+b.dataset.h;refresh();};
   byId('reset').onclick=()=>{
+    slots=280;
     Object.assign(state,{m:0,h:2,caseIndex:15,profile:0});
     byId('scenario').selectedIndex=0;
     byId('period').value=16;
@@ -764,12 +877,10 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
     location.hash='outlook';
     refresh();
   };
-  window.addEventListener('hashchange',()=>{refresh();byId('viewTitle').focus({preventScroll:true});window.scrollTo(0,0);});
+  window.addEventListener('hashchange',()=>{loadPreset();refresh();byId('viewTitle').focus({preventScroll:true});window.scrollTo(0,0);});
   window.addEventListener('resize',draw);
   window.addEventListener('beforeprint',draw);
   window.addEventListener('afterprint',draw);
   refresh();
-})();
-</script>
-</body>
-</html>
+})();</script>
+</body></html>

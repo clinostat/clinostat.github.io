@@ -1,18 +1,251 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>Safety and privacy · Clinostat</title><link rel="stylesheet" href="pilot.css"></head>
-<body><header><a class="brand" href="index.html">Clinostat</a><a href="studio.html">Simulator</a><a href="performance.html">Results</a></header>
-<main><p class="tag">Student research · 0.8</p><h1>Safety and privacy</h1>
-<aside>Fictional testing only. Never use these estimates for care, triage, staffing, scheduling, purchases or real operational decisions. For urgent help, contact local emergency services.</aside>
-<h2>What happens in the simulator?</h2>
-<p>Tara Clinic is fictional. You choose presets. Calculations run in the browser. Clinostat adds no analytics, tracking cookies, uploads or persistent storage of simulator choices. Reset returns the simulation to its default settings. Printing creates a copy on your device or printer.</p>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Safety and privacy · Clinostat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cSZ9Ybt9ze23CDr7ubtenyZtc83FUzZX46ZGfrwwDv0='; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+:root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
+button,select{min-height:42px;border:1px solid var(--rule);border-radius:9px;background:white;font-size:var(--small);font-weight:600;padding:9px 15px}
+button:hover,select:hover{border-color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b76422;outline-offset:4px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;top:10px;left:12px;padding:12px;background:white;z-index:5}
+.wrap{width:min(1190px,91%);margin:auto}
+.mast{background:#fff;border-bottom:1px solid var(--rule)}
+.mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mastrow{min-height:68px}
+.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
+.mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
+.mark i:nth-child(2){height:31px}
+.mark i:nth-child(3){height:23px;background:#30ab89}
+.mark i:last-child{height:11px;background:#30ab89}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+.quiet{background:transparent;color:var(--teal)}
+.primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
+.primary:hover{background:#004f47}
+.heading{padding:25px 0 14px;align-items:end}
+.kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
+h1{font:normal clamp(2.15rem,4.1vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin-top:6px}
+h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+h3{font-size:1.42rem}
+.scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
+.scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
+#metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
+.measure{padding:13px 18px;text-align:left;font-weight:500;color:var(--muted)}
+.measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
+.measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
+.measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
+.measure canvas{width:46%;min-width:0;height:38px}
+.measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
+.measure[aria-pressed=true] strong{color:#fff}
+.toolbar{margin:22px 0 4px}
+.seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
+.seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
+.seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
+.seg button:hover{color:var(--teal)}
+.context,.caution{color:var(--muted);font-size:.91rem}
+.context{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);gap:18px}
+.card{padding:clamp(18px,2vw,28px)}
+.plot{display:flex;flex-direction:column}
+.plothead{align-items:start}
+.big{font-size:1rem;color:var(--muted)}
+.big strong{font-size:clamp(2.35rem,4vw,3.25rem);color:var(--ink);letter-spacing:-.05em;line-height:1.25;font-weight:610}
+.range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
+.range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
+#visual{position:relative;margin:16px 0 7px}
+#chart{height:clamp(215px,27vh,330px);display:block;width:100%}
+.tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
+.key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
+.key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
+.key span:nth-child(2):before{border-top:3px dashed var(--blue)}
+.key span:nth-child(3):before{border-top:10px solid #c7d9ff}
+.key span:nth-child(4):before{border-color:var(--warm)}
+.lower{border-top:1px solid var(--rule);margin-top:22px;padding-top:15px;justify-content:start;gap:10px}
+.lower a{margin-left:auto}
+.lower select{padding:5px 8px;font-size:.83rem}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:95px;min-height:42px}
+#response{margin-top:12px;font-size:.95rem}
+.audit h3{margin:11px 0 20px}
+.audit p,.audit .line,.details{font-size:.91rem}
+.audit p{color:var(--muted);margin-top:13px}
+.audit .line{gap:6px}
+.audit progress{display:block;height:9px;margin:8px 0 16px;width:100%;border:none;border-radius:5px;overflow:hidden;background:#edf1f0;appearance:none}
+progress::-webkit-progress-bar{background:#edf1f0}
+progress::-webkit-progress-value{background:var(--bar,var(--teal));border-radius:5px}
+progress::-moz-progress-bar{background:var(--bar,var(--teal))}
+.audit progress:last-child{--bar:#91a2ae}
+#calibration{padding-top:19px;border-top:1px solid var(--rule);margin-top:22px}
+.blocks{margin:14px 0;display:flex;gap:4px}
+.blocks i{flex:1;height:21px;border-radius:3px;background:var(--teal)}
+.blocks .miss{background:repeating-linear-gradient(135deg,#fcdec3 0 3px,#ad5523 3px 5px)}
+.notes{padding:12px 15px;background:#fff5e8;color:#753e20!important;border-radius:9px}
+.details{margin:23px 0}
+details{border-top:1px solid var(--rule);padding:0 2px}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{padding:17px 0;font-weight:600;color:var(--teal)}
+details>div{padding:0 0 18px;overflow:auto}
+details p+p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+td,th{padding:12px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+caption{text-align:left;margin-bottom:10px}
+.prose p{margin:14px 0;max-width:76ch;color:#344f51}
+.prose h3:not(:first-child){margin-top:30px}
+.caution{margin-top:18px}
+footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:var(--small)}
+@media(max-width:930px){
+ .grid{grid-template-columns:1fr}
+ #metricPicker{grid-template-columns:repeat(2,1fr)}
+ .heading{padding-top:24px}
+}
+@media(max-width:650px){
+ .mastrow{padding-top:12px;gap:5px}
+ nav{order:3;flex-basis:100%;justify-content:space-between}
+ .brand{font-size:1.36rem}
+ .scenario,.scenario select{display:block;width:100%;margin:4px 0 0}
+ .heading{padding-bottom:16px;gap:10px}
+ #metricPicker{gap:8px}
+ .measure{padding:11px;font-size:.82rem;border-radius:12px}
+ .measure strong{font-size:1.45rem}
+ .measure canvas{height:30px}
+ .toolbar{margin:22px 0 12px;gap:12px}
+ .seg{width:100%}
+ .seg button{flex:1;padding:5px;font-size:.84rem}
+ .range{padding:8px 10px}
+ .range b{font-size:1.1rem}
+ .mini{letter-spacing:1px;font-size:.69rem}
+ .plothead{gap:7px}
+ #chart{height:210px}
+ .lower a{margin-left:0}
+ .lower{justify-content:space-between}
+ #reveal{width:100%}
+ .key{font-size:.78rem;gap:5px 10px}
+ .key span:before{width:12px}
+ footer.wrap{gap:8px}
+}
+@media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:normal}
+#withheld{font-size:.98rem;line-height:1.6}
+@media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
+:root{--ink:#10383a;--rule:#d6e2de;--paper:#f6f8f4;--muted:#496364}
+.mast{background:#0a3437;border-bottom:0}.mast .brand,.mast nav a:hover,.mast nav a[aria-current]{color:white}
+.mast .brand{font-size:1.45rem}.mast .mark i{background:#99e6bf}.mast .mark i:nth-child(3){background:#50c29a}
+.mast nav a{color:#c7dcd7;font-size:.93rem;letter-spacing:.005em}.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:#9fe9bf}
+.mast .quiet{color:#eefff9;border:1px solid #578082;padding:6px 13px;min-height:37px}.mast .quiet span{font-size:1.05rem;line-height:1}
+.mast :focus-visible,.capacity :focus-visible{outline-color:#ffd691}
+nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-top:8px;max-width:72ch;font-size:1rem}
+.scenario{display:flex;align-items:center;gap:10px;padding-bottom:2px;font-weight:600}
+.scenario select{margin:0;min-width:194px;font-size:.95rem}
+.snapshot{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:560;margin-bottom:9px;color:var(--muted)}
+.snapshot:after{content:'';height:1px;flex:1;background:var(--rule)}
+.measure,.card{box-shadow:0 2px 4px #14333704;border-radius:14px}
+.measure:hover{border-color:var(--teal);box-shadow:0 3px 10px #1433370d}
+.measure[aria-pressed=true]{border-color:#0d4341;background:#0d4341}
+.measure strong{font-weight:650;font-size:1.7rem}.measure .line{margin-top:3px}
+.measure>span{font-weight:600;font-size:.925rem}
+.safety{background:transparent;color:#56655e;padding:0;font-size:.835rem;line-height:1.55}
+.safety strong{color:#73491d}.rail{display:grid;align-content:start;gap:14px;min-width:0}
+.capacity{background:#0c4142;color:#fff;padding:20px 23px}
+.capacity h3{font-size:1.45rem;margin:4px 0 12px}.capacity .mini{color:#b3edce;font-size:.69rem}
+.slots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slots button{padding:6px 14px;color:#f2fcf5;background:none;border-color:#6d9690;min-height:37px}
+.slots button[aria-pressed=true]{color:#163b37;background:#b5f4d1;border-color:#b5f4d1}
+.slots span{font-size:.88rem;margin-left:4px}
+#gap{font-weight:600;color:#e1fbec;margin:13px 0 3px;line-height:1.28;font-size:1.06rem;letter-spacing:-.01em}
+.capacity p{font-size:.89rem;line-height:1.4;color:#def0ed}.capacity .assume{margin-top:10px;color:#c8e2de;font-size:.8rem}
+.audit{padding:22px}.audit h3{font-size:1.24rem;margin:7px 0 12px}.audit progress{height:8px;margin:6px 0 11px}
+.audit p,.audit .line{font-size:.855rem}.audit p{margin-top:9px;line-height:1.46}
+#calibration{margin-top:14px;padding-top:14px}.blocks{gap:4px;margin:10px 0}.blocks i{height:13px}
+#calibration b{font-size:.92rem}.grid{align-items:start}.show-slots .plot{align-self:stretch}.show-slots #visual{margin-block:auto;padding-top:9px}
+.show-slots #chart{height:clamp(235px,25vw,315px)}
+#rescue,.again{display:inline-block;margin-top:12px;align-self:flex-start}.again{font-size:.92rem}.key{margin-top:8px}
+#response{font-weight:600}.caution,.host{font-size:.84rem}.participant{padding:11px 15px;border:1px solid #b7d9cd;background:#e8f5ed;border-radius:10px;font-size:.9rem;margin-bottom:15px}
+.prose{padding:clamp(18px,4vw,48px)}.prose p{line-height:1.67}.prose h3{font-size:1.25rem}
+.prose h2{font-size:1.47rem;margin:32px 0 10px}.prose h2:first-child{margin-top:0}
+.secondary{color:#b8e3d4}.mast .secondary{color:#b8e3d4;text-decoration:none;font-size:.9rem}
+.eyebrow{font-size:.8rem;color:#4c6568;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.report{max-width:1020px;margin:28px auto 30px}.report h1{margin:13px 0 8px}
+.report .intro{font-size:1.08rem;margin:10px 0 25px;line-height:1.55;max-width:68ch}
+.report .card{margin-top:14px}.report h2{font-size:1.45rem}.report .card>p{margin:12px 0;font-size:1rem;line-height:1.55;max-width:79ch}
+.report h3{font-size:1.13rem;margin:22px 0 9px}
+.report .foot{color:#4b6666;font-size:.88rem!important}.report p.foot:last-child{margin-bottom:0}
+.report .row{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row label{font-size:.89rem;font-weight:600}.row select{margin-left:10px}
+.report details{margin-top:20px}.report details+details{margin-top:0}
+.report details p{padding:0 0 13px;max-width:78ch;color:#324e51}.report details p+p{margin-top:0}
+.report table{font-variant-numeric:tabular-nums}.report th{background:#edf5f1;color:#314e4c}
+.report td:first-child{font-weight:600}.report select{max-width:100%}.report a{overflow-wrap:anywhere}
+.report td,.report th{font-size:.915rem;padding:14px 10px}.report button.primary{font-size:1rem}
+.report .primary{display:inline-block;margin-top:10px}
+.linkrow{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px}.kicker{letter-spacing:1.22px}
+@media(max-width:930px){.rail{grid-template-columns:1fr 1fr}.rail .audit:only-child,.capacity[hidden]+.audit{grid-column:1/-1}
+.heading{align-items:start;gap:12px}.heading>div{flex:1;min-width:min(390px,100%)}.heading h1{font-size:2.45rem}
+.scenario{align-self:end}.show-slots #chart{height:248px}
+}
+@media(max-width:760px){.mastrow{padding-top:12px;gap:5px}.mast nav{order:3;flex-basis:100%;gap:8px;justify-content:space-between}
+.mast nav a{font-size:.86rem}.rail{grid-template-columns:1fr}.measure>span{font-size:.83rem}
+.wrap{width:92%}.heading{padding-top:20px}.heading h1{font-size:2.18rem}.intro{font-size:.94rem;line-height:1.4}
+.snapshot{font-size:.77rem}.scenario{flex-basis:100%;width:100%;display:flex}.scenario select{margin:0;width:auto;flex:1;min-width:0}
+.safety{font-size:.8rem;margin:0 0 14px}.measure{padding:11px}.measure strong{font-size:1.43rem}
+.grid{gap:13px}.capacity,.audit,.card{padding:17px}
+#chart,.show-slots #chart{height:209px}
+.plothead{align-items:center}.big{font-size:.87rem}.big strong{font-size:2.2rem;display:block}
+.range{max-width:48%;font-size:.78rem;padding:8px}.range b{font-size:1rem}
+.mini{font-size:.66rem;letter-spacing:.06em}.plothead>div:first-child{max-width:51%}
+.lower{margin-top:15px;padding-top:12px}.lower a{margin-left:0}.report .row label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report select{margin-left:0}
+.report .data,.report .data tbody,.report .data tr{display:block;min-width:0}
+.report .data thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.report .data tr{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0}
+.report .data td{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:.87rem;text-align:right}
+.report .data td:not(:first-child):before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
+.report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
+}
+@media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}
+.choices,#inputs,.actionrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.choices label{display:block;min-width:0;font-weight:600;color:#385657;font-size:.91rem}
+.choices label:first-child{flex:2;min-width:min(100%,248px)}.choices label+label{flex:1;min-width:146px}
+.choices select{display:block;width:100%;margin-top:6px;border-color:#b8cdc4}
+#facts{font-weight:500;background:#e5f2ed;color:#16493f;margin:20px 0 15px;border-radius:9px;padding:16px 19px}
+.report fieldset{margin:24px 0 14px;padding:0;border:0;min-width:0}
+.report legend{font-weight:600;margin-bottom:12px}
+#inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr));gap:9px}
+#inputs label{display:flex;gap:10px;padding:12px;border:1px solid var(--rule);border-radius:9px;align-items:center;cursor:pointer;font-size:.93rem}
+#inputs label:has(:checked){background:#e3f4eb;border-color:#508378}
+#inputs label:has(:disabled){color:#5a6765;cursor:auto;background:#f4f5f3}
+#inputs input{accent-color:var(--teal);width:19px;height:19px;margin:0}
+.actionrow button.primary{margin:0}.actionrow button:disabled{background:#576b68;cursor:default}
+#message:empty{display:none}#verdict{scroll-margin:15px}.cautionText{color:#904018}
+.report .data{margin-top:18px}.report details .data{margin:0}.report details a{display:inline}
+@media(max-width:580px){.choices label:first-child{flex-basis:100%}.choices select{padding-inline:8px}.report table{max-width:100%}#facts{font-size:.92rem;padding:13px}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><div class="wrap mastrow">  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+<nav aria-label="Main"><a href="index.html#outlook">Forecast</a><a href="index.html#replay">Replay</a><a href="performance.html">Accuracy</a><a href="index.html#methods">Guide</a></nav>
+<a class="secondary" href="privacy.html">Privacy</a></div></header>
+<main id="main" tabindex="-1" class="wrap report">
+<div class="eyebrow">Clinostat &nbsp; / &nbsp; Student research</div><h1>Safety and privacy</h1><p class="intro">Tara Clinic is fictional. Use these examples for learning only. Never use the results for care, triage, staffing, scheduling, purchases or other real decisions.</p><section class="card prose"><h2>What happens in the simulator?</h2>
+<p>Tara Clinic is fictional. You choose presets. Calculations run in the browser. Clinostat adds no analytics, tracking cookies, uploads or persistent storage of simulator choices. The factor test also uses only fictional examples. There is no import or upload. Reset returns the current tool to its default settings. Printing creates a copy on your device or printer.</p>
 <p>GitHub Pages logs and stores visitor IP addresses for security. Google hosts the separate public pilot and processes requests. Your network and browser may also retain activity. Reset cannot erase those records. Avoid shared devices. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub’s notice</a> and <a href="https://policies.google.com/privacy" rel="noreferrer">Google’s privacy policy</a>.</p>
 <h2>Voluntary product feedback</h2>
 <p>Anyone with the separate pilot link can participate. In the pilot, review your answers before choosing Send feedback. Google Apps Script sends submitted answers to the project organizer’s inbox. Email may be retained. The form creates no spreadsheet. Skip any question. A work address is required only if you agree to one optional follow-up and have permission to share it. Expressing interest creates no obligation.</p>
 <p>Keep comments about the product. Leave out names, patient or staff information, organizational details, actual numbers, screenshots, files and credentials. Filters can miss sensitive text. After sending, clearing your screen cannot recall an email. The organizer uses feedback to improve the project. Contact the organizer through your original invitation for questions or a removal request, without repeating sensitive material.</p>
 <h2>What do the numbers mean?</h2>
-<p>The simulator uses 156 fictional weeks ending December 26, 2026, evaluated as of December 27 in the simulation. Nine methods are weighted using earlier errors. Each test uses only observations through its own forecast date. Up to 26 resolved misses inform a range targeting 90% coverage. Historical replay shows 16 test weeks. The simulation withholds a future estimate if accuracy, date, data or coverage checks fail. Earlier predictions remain available for review.</p>
-<p>Tara Clinic is a made-up example and has no connection with any healthcare provider. The archived v0.7 study builder uses separate fictional examples and can export results to your device. The website disables data imports. The <a href="performance.html">hospital studies</a> use separate models and historical public data. Reporting delays, gaps, unequal access, repeated testing and revisions affect the results. No evaluation establishes real clinic accuracy, fairness, safety or clinical benefit. No HIPAA certification or clinical authorization is claimed.</p>
+<p>The simulator uses 156 fictional weeks ending December 26, 2026, evaluated as of December 27 in the simulation. Nine methods are weighted using earlier errors. Each test uses only observations through its own forecast date. Up to 26 previous errors inform a range targeting 90% coverage. Replay shows 16 test weeks. The slot comparison assumes one appointment per request. It does not model cancellations, urgency or staffing. The simulation withholds a future estimate if accuracy, date, data or coverage checks fail. Earlier predictions remain available for review.</p>
+<p>The separate <a href="performance.html#benchmark">hospital studies</a> use separate models and historical public data. Reporting delays, gaps, unequal access, repeated testing and revisions affect the results. No evaluation establishes real clinic accuracy, fairness, safety or clinical benefit. No HIPAA certification or clinical authorization is claimed.</p>
 <h2>If something goes wrong</h2>
 <p>Stop if asked for confidential information, uploads, personal credentials or medical records. If an accidental disclosure may have occurred, follow your organization’s privacy procedure and contact its privacy lead. Never resend the information to Clinostat. Report interface problems to the project organizer without including sensitive details.</p>
-<p>Internal software and AI-assisted review cannot replace independent clinical, security, accessibility, privacy or legal assessment.</p></main></body></html>
+<p>Internal software and AI-assisted review cannot replace independent clinical, security, accessibility, privacy or legal assessment.</p></section>
+</main>
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
+</body></html>

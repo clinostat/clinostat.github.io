@@ -1,12 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Clinostat · Forecasting as a public good</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SBJGEEGFS6gR5DEvd6yMW7JecdgLcJagkuG6FwPTUWM='; script-src 'sha256-W88+P95ZFc6uNrzEpEAPuPWQf+gr8cNTqkmUcbm+yL0='; base-uri 'none'; form-action 'none'; object-src 'none'">
-<style>*{box-sizing:border-box}
+<title>Clinostat · Weekly clinic forecasts</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-EhAB+sG9Ock1bh8PhK5/YfunBCF8/rtlN3ETdkNjA5I='; script-src 'sha256-Hlr2c7WBX7CwLfYOLghpYRvLLLNfypRZg/bzbojg+54='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -22,7 +19,7 @@ a:hover{text-decoration-thickness:2px}
 .wrap{width:min(1190px,91%);margin:auto}
 .mast{background:#fff;border-bottom:1px solid var(--rule)}
 .mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.mastrow{min-height:76px}
+.mastrow{min-height:68px}
 .brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
 .mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
 .mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
@@ -35,33 +32,33 @@ nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal
 .quiet{background:transparent;color:var(--teal)}
 .primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
 .primary:hover{background:#004f47}
-.heading{padding:34px 0 24px;align-items:end}
+.heading{padding:25px 0 14px;align-items:end}
 .kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
 .dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
-h1{font-size:clamp(2.3rem,4.5vw,3.4rem);margin-top:5px}
+h1{font:normal clamp(2.15rem,4.1vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin-top:6px}
 h2{font-size:clamp(1.55rem,2.5vw,2rem)}
 h3{font-size:1.42rem}
 .scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
 .scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
 #metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
-.measure{padding:17px 19px;text-align:left;font-weight:500;color:var(--muted)}
+.measure{padding:13px 18px;text-align:left;font-weight:500;color:var(--muted)}
 .measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
 .measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
 .measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
 .measure canvas{width:46%;min-width:0;height:38px}
 .measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
 .measure[aria-pressed=true] strong{color:#fff}
-.toolbar{margin:32px 0 7px}
+.toolbar{margin:22px 0 4px}
 .seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
 .seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
 .seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
 .seg button:hover{color:var(--teal)}
 .context,.caution{color:var(--muted);font-size:.91rem}
-.context{margin-bottom:18px}
-.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);gap:18px}
+.context{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);gap:18px}
 .card{padding:clamp(18px,2vw,28px)}
 .plot{display:flex;flex-direction:column}
 .plothead{align-items:start}
@@ -70,7 +67,7 @@ h3{font-size:1.42rem}
 .range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
 .range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
 #visual{position:relative;margin:16px 0 7px}
-#chart{height:238px;display:block;width:100%}
+#chart{height:clamp(215px,27vh,330px);display:block;width:100%}
 .tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
 .key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
 .key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
@@ -141,282 +138,749 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
  footer.wrap{gap:8px}
 }
 @media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
-.safety{font-size:.91rem;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#e3efea}
-.safety a{white-space:nowrap}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:normal}
 #withheld{font-size:.98rem;line-height:1.6}
 @media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
-
-.site{background:#f9faf6}
-.site .mast{background:#f9faf6;border:0}
-.about{font-size:.95rem;text-decoration:none}
-.about span{font-size:1.2rem;margin-left:6px}
-.hero{background:#0b3235;color:white;overflow:hidden}
-.heroGrid{display:grid;grid-template-columns: 1fr 1.1fr;gap:7%;align-items:center;min-height:520px;padding-block:64px}
-.hero .kicker{color:#9ae2c5}
-.hero h1{font:normal clamp(3.1rem,5.5vw,5.65rem)/1.03 Georgia,serif;letter-spacing:-.052em;max-width:12ch;margin:26px 0 21px;text-wrap:initial}
-.hero em{color:#b7f5db;white-space:nowrap}
-.heroGrid>div>p{font-size:1.07rem;line-height:1.68;color:#d7e7e2;max-width:49ch}
-.hero .primary{background:#c2f4d7;color:#103837;margin-top:31px;padding:14px 20px}
-.hero .primary:hover{background:white}
-figure{margin:0;min-width:0}
-figcaption,.ends,#readout{display:flex;justify-content:space-between;gap:5px 15px;flex-wrap:wrap;align-items:baseline}
-figcaption{font-size:1.14rem;font-weight:600}
-figcaption span:last-child,.ends{font-size:.8rem;color:#b6d2cd;font-weight:400}
-#canvasBox{margin-top:18px}
-#waves{display:block;width:100%;height:228px;touch-action:pan-y}
-#cursor{width:100%;margin:-7px 0 -6px;accent-color:#f8cb7a}
-#readout{margin:15px 0 0;padding-top:11px;border-top:1px solid #386062;font-size:.95rem;font-variant-numeric:tabular-nums}
-#readout strong{color:#ffda89}
-.hero details{font-size:.83rem;color:#d0e5e1;border:none}
-.hero summary{color:#a7dbc9;font-weight:500;padding:10px 0}
-.site section{padding:58px 0;border-bottom:1px solid var(--rule)}
-.site section:last-child{border:0}
-.site section h2{font:normal clamp(2.1rem,3.7vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
-.site section p{max-width:86ch;color:#3a5354;line-height:1.68}
-.site section .lead{font-size:1.07rem;margin-bottom:26px;max-width:74ch}
-.site section .footnote{font-size:.91rem;margin:17px 0;max-width:110ch}
-.site section details{margin-top:14px}
-.site section details p{padding-bottom:1.1em}
-.site section details+details{margin:0}
-.scrollbox{overflow:auto;border-radius:12px;border:1px solid var(--rule)}
-.site table{background:white;font-size:.93rem}
-.site td,.site th{text-align:right;vertical-align:middle;padding:18px 14px}
-.site tr:last-child td{border-bottom:none}
-.site th{font-size:.83rem;background:#eef3ee}
-.site td:first-child,.site th:first-child{text-align:left}
-.site td:first-child{font-weight:600}
-.site td:nth-child(5){font-weight:700}
-.good{color:#006958}
-.poor{color:#9f4013}
-.compare{padding:28px;background:#fff;border:1px solid var(--rule);border-radius:18px;display:grid;grid-template-columns:1fr 1.35fr;gap:6%}
-.compare>div{min-width:0}
-.compare label{font-size:.86rem;font-weight:500;display:block}
-.compare select{display:block;width:100%;margin:4px 0 17px;padding:11px}
-.compare .audit{padding-top:13px}
-.compare .line{overflow-wrap:anywhere}
-.compare .footnote{margin-bottom:0!important}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0}
-.columns h3{margin:12px 0;font-size:1.26rem}
-.columns>div{border-top:3px solid #239c82}
-.columns p{font-size:.97rem}
-@media(max-width:930px){
- .heroGrid{gap:4%;padding-block:46px}
- .hero h1{font-size:clamp(2.72rem,5.8vw,3.5rem)}
- .heroGrid>div>p{font-size:1rem}
- .site td,.site th{padding:10px}
+:root{--ink:#10383a;--rule:#d6e2de;--paper:#f6f8f4;--muted:#496364}
+.mast{background:#0a3437;border-bottom:0}.mast .brand,.mast nav a:hover,.mast nav a[aria-current]{color:white}
+.mast .brand{font-size:1.45rem}.mast .mark i{background:#99e6bf}.mast .mark i:nth-child(3){background:#50c29a}
+.mast nav a{color:#c7dcd7;font-size:.93rem;letter-spacing:.005em}.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:#9fe9bf}
+.mast .quiet{color:#eefff9;border:1px solid #578082;padding:6px 13px;min-height:37px}.mast .quiet span{font-size:1.05rem;line-height:1}
+.mast :focus-visible,.capacity :focus-visible{outline-color:#ffd691}
+nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-top:8px;max-width:72ch;font-size:1rem}
+.scenario{display:flex;align-items:center;gap:10px;padding-bottom:2px;font-weight:600}
+.scenario select{margin:0;min-width:194px;font-size:.95rem}
+.snapshot{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:560;margin-bottom:9px;color:var(--muted)}
+.snapshot:after{content:'';height:1px;flex:1;background:var(--rule)}
+.measure,.card{box-shadow:0 2px 4px #14333704;border-radius:14px}
+.measure:hover{border-color:var(--teal);box-shadow:0 3px 10px #1433370d}
+.measure[aria-pressed=true]{border-color:#0d4341;background:#0d4341}
+.measure strong{font-weight:650;font-size:1.7rem}.measure .line{margin-top:3px}
+.measure>span{font-weight:600;font-size:.925rem}
+.safety{background:transparent;color:#56655e;padding:0;font-size:.835rem;line-height:1.55}
+.safety strong{color:#73491d}.rail{display:grid;align-content:start;gap:14px;min-width:0}
+.capacity{background:#0c4142;color:#fff;padding:20px 23px}
+.capacity h3{font-size:1.45rem;margin:4px 0 12px}.capacity .mini{color:#b3edce;font-size:.69rem}
+.slots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slots button{padding:6px 14px;color:#f2fcf5;background:none;border-color:#6d9690;min-height:37px}
+.slots button[aria-pressed=true]{color:#163b37;background:#b5f4d1;border-color:#b5f4d1}
+.slots span{font-size:.88rem;margin-left:4px}
+#gap{font-weight:600;color:#e1fbec;margin:13px 0 3px;line-height:1.28;font-size:1.06rem;letter-spacing:-.01em}
+.capacity p{font-size:.89rem;line-height:1.4;color:#def0ed}.capacity .assume{margin-top:10px;color:#c8e2de;font-size:.8rem}
+.audit{padding:22px}.audit h3{font-size:1.24rem;margin:7px 0 12px}.audit progress{height:8px;margin:6px 0 11px}
+.audit p,.audit .line{font-size:.855rem}.audit p{margin-top:9px;line-height:1.46}
+#calibration{margin-top:14px;padding-top:14px}.blocks{gap:4px;margin:10px 0}.blocks i{height:13px}
+#calibration b{font-size:.92rem}.grid{align-items:start}.show-slots .plot{align-self:stretch}.show-slots #visual{margin-block:auto;padding-top:9px}
+.show-slots #chart{height:clamp(235px,25vw,315px)}
+#rescue,.again{display:inline-block;margin-top:12px;align-self:flex-start}.again{font-size:.92rem}.key{margin-top:8px}
+#response{font-weight:600}.caution,.host{font-size:.84rem}.participant{padding:11px 15px;border:1px solid #b7d9cd;background:#e8f5ed;border-radius:10px;font-size:.9rem;margin-bottom:15px}
+.prose{padding:clamp(18px,4vw,48px)}.prose p{line-height:1.67}.prose h3{font-size:1.25rem}
+.prose h2{font-size:1.47rem;margin:32px 0 10px}.prose h2:first-child{margin-top:0}
+.secondary{color:#b8e3d4}.mast .secondary{color:#b8e3d4;text-decoration:none;font-size:.9rem}
+.eyebrow{font-size:.8rem;color:#4c6568;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.report{max-width:1020px;margin:28px auto 30px}.report h1{margin:13px 0 8px}
+.report .intro{font-size:1.08rem;margin:10px 0 25px;line-height:1.55;max-width:68ch}
+.report .card{margin-top:14px}.report h2{font-size:1.45rem}.report .card>p{margin:12px 0;font-size:1rem;line-height:1.55;max-width:79ch}
+.report h3{font-size:1.13rem;margin:22px 0 9px}
+.report .foot{color:#4b6666;font-size:.88rem!important}.report p.foot:last-child{margin-bottom:0}
+.report .row{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row label{font-size:.89rem;font-weight:600}.row select{margin-left:10px}
+.report details{margin-top:20px}.report details+details{margin-top:0}
+.report details p{padding:0 0 13px;max-width:78ch;color:#324e51}.report details p+p{margin-top:0}
+.report table{font-variant-numeric:tabular-nums}.report th{background:#edf5f1;color:#314e4c}
+.report td:first-child{font-weight:600}.report select{max-width:100%}.report a{overflow-wrap:anywhere}
+.report td,.report th{font-size:.915rem;padding:14px 10px}.report button.primary{font-size:1rem}
+.report .primary{display:inline-block;margin-top:10px}
+.linkrow{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px}.kicker{letter-spacing:1.22px}
+@media(max-width:930px){.rail{grid-template-columns:1fr 1fr}.rail .audit:only-child,.capacity[hidden]+.audit{grid-column:1/-1}
+.heading{align-items:start;gap:12px}.heading>div{flex:1;min-width:min(390px,100%)}.heading h1{font-size:2.45rem}
+.scenario{align-self:end}.show-slots #chart{height:248px}
 }
-@media(max-width:760px){
- .heroGrid,.columns,.compare{grid-template-columns:1fr;gap:22px}
- .heroGrid{padding-block:36px}
- .hero h1{font-size:clamp(2.5rem,10.6vw,3.8rem);margin:20px 0}
- .site section{padding:35px 0}
- .compare{padding:17px;gap:7px}
- .site table{min-width:735px}
- .site .scrollbox:before{content:'Scroll across to see all scores →';font-size:.8rem;display:block;padding:10px;color:var(--muted)}
- #waves{height:182px}
- .hero .primary{margin-top:21px}
- .hero figure{margin-top:14px}
- .columns{gap:16px}
+@media(max-width:760px){.mastrow{padding-top:12px;gap:5px}.mast nav{order:3;flex-basis:100%;gap:8px;justify-content:space-between}
+.mast nav a{font-size:.86rem}.rail{grid-template-columns:1fr}.measure>span{font-size:.83rem}
+.wrap{width:92%}.heading{padding-top:20px}.heading h1{font-size:2.18rem}.intro{font-size:.94rem;line-height:1.4}
+.snapshot{font-size:.77rem}.scenario{flex-basis:100%;width:100%;display:flex}.scenario select{margin:0;width:auto;flex:1;min-width:0}
+.safety{font-size:.8rem;margin:0 0 14px}.measure{padding:11px}.measure strong{font-size:1.43rem}
+.grid{gap:13px}.capacity,.audit,.card{padding:17px}
+#chart,.show-slots #chart{height:209px}
+.plothead{align-items:center}.big{font-size:.87rem}.big strong{font-size:2.2rem;display:block}
+.range{max-width:48%;font-size:.78rem;padding:8px}.range b{font-size:1rem}
+.mini{font-size:.66rem;letter-spacing:.06em}.plothead>div:first-child{max-width:51%}
+.lower{margin-top:15px;padding-top:12px}.lower a{margin-left:0}.report .row label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report select{margin-left:0}
+.report .data,.report .data tbody,.report .data tr{display:block;min-width:0}
+.report .data thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.report .data tr{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0}
+.report .data td{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:.87rem;text-align:right}
+.report .data td:not(:first-child):before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
+.report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
 }
-@media print{.hero{print-color-adjust:exact}.heroGrid{display:block}.site .scrollbox,.site table{min-width:0}.site td,.site th{padding:4px;font-size:10px}.site section{break-inside:avoid}.site .scrollbox:before{display:none}}
-
-.period{display:flex;align-items:center;gap:14px 30px;margin:18px 0 22px}
-.period label{display:block;font-size:.9rem;font-weight:600}
-.period select{display:block;max-width:100%;margin-top:6px}
-.period #periodNote{font-size:.92rem;max-width:56ch}
-@media(max-width:860px){
- .period{display:block}
- .period #periodNote{margin-top:10px}
- .site .scrollbox{border:none;border-radius:0}
- .site .scrollbox:before{display:none}
- .site table,.site tbody,.site tr{display:block;min-width:0;background:none}
- .site thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .site tr{margin:0 0 12px;border:1px solid var(--rule);border-radius:13px;overflow:hidden}
- .site td{display:flex;justify-content:space-between;background:white;gap:6px;padding:8px 13px}
- .site td:first-child{background:#e6f1eb;padding:12px 13px}
- .site td:not(:first-child):before{content:attr(data-label);color:var(--muted);text-align:left;font-weight:400}
- .site td:last-child{flex-wrap:wrap}
-}
-@media(max-width:365px){.site nav a{font-size:.82rem}.site nav{gap:10px}.site .hero h1{font-size:2.3rem}}
-
-.jump{display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap}
-.jump a:not(.primary),.hero .limit a{color:#b7f5db}
-.heroGrid>div>.limit{margin-top:18px;font-size:.85rem;line-height:1.55;color:#c8e1db}
-#about p+p{margin-top:16px}
-@media(max-width:760px){.hero h1{margin-block:15px}.heroGrid>div>.limit{margin-top:12px}}
-
-.site .jump{margin-top:22px}
-.hero .jump{margin-top:0}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(22px,6vw,88px);margin:27px 0}
-.paths>div{border-top:2px solid #218574;display:flex;flex-direction:column;align-items:flex-start;padding:20px 0}
-.paths h3,#clinic{font-size:1.32rem;margin:0 0 .6rem;letter-spacing:-.02em}
-.paths h3 small{display:inline-block;font-size:.83rem;color:var(--teal);font-weight:600;padding-left:.4em;letter-spacing:0}
-.paths p{flex:1;margin:0 0 16px;max-width:50ch!important}
-.paths a{display:inline-block;padding:8px 0}
-.creator{display:grid;grid-template-columns:1fr 2.3fr;gap:25px;align-items:start}
-.creator .kicker{max-width:30ch;line-height:1.7;margin-top:6px}
-.creator blockquote{margin:0;font:normal clamp(1.55rem,2.6vw,2.4rem)/1.37 Georgia,serif;letter-spacing:-.021em;color:#164e45;max-width:42ch}
-.reportintro{padding-top:44px;border-bottom:1px solid var(--rule)}
-.reportintro h1{font:normal clamp(2.4rem,5vw,4.3rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:18px 0}
-.reportintro .safety{margin:22px 0 26px}
-#clinic{margin:36px 0 10px}
-.help{margin:0 0 22px}
-.site .compare .audit p.good{color:#006354}
-.site .compare .audit p.poor{color:#963e17}
-.site .compare .audit p:first-of-type{font-weight:600}
-.site .compare .audit p+p{margin-top:10px;font-size:.92rem}
-.site .compare .line span{min-width:0}
-.site footer a,.site .wrap a{overflow-wrap:anywhere}
-.site .hero :focus-visible{outline-color:#ffdc85}
-@media(max-width:760px){
- .paths,.creator{grid-template-columns:1fr;gap:12px}
- .paths>div{padding:16px 0 10px}
- .paths{margin:18px 0}
- .creator .kicker{max-width:none}
- .reportintro{padding-top:26px}
- .site .mastrow nav{order:3;flex-basis:100%;justify-content:space-between;gap:6px}
- .site .mastrow{padding-top:12px;gap:5px}
- .site .compare .line{gap:6px}
-}
-@media(max-width:365px){.site .mastrow nav a{font-size:.8rem}.site .mastrow .about{font-size:.86rem}}
-
-.site .creator h2.kicker{font:700 .78rem/1.65 'Segoe UI',sans-serif;letter-spacing:.1em;margin:5px 0}.creator blockquote+p{margin-top:18px}.site section #clinic+p{margin-bottom:14px}.site section details+h3{margin-top:32px}
-</style>
+@media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}</style>
 </head>
-<body class="site">
-<a class="skip" href="#top">Skip to main content</a>
-<header class="mast">
- <div class="wrap mastrow">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
-  <nav aria-label="Research"><a href="performance.html">Performance</a><a href="archive.html#study">Study builder (0.7)</a><a href="#about">About</a></nav>
-  <a class="about" href="studio.html">Simulator <span>↗</span></a>
+<body>
+<a class="skip" href="#main">Skip to simulator controls</a>
+<header class="mast"><div class="wrap mastrow">
+  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+<nav aria-label="Main"><a href="#outlook">Forecast</a><a href="#replay">Replay</a><a href="performance.html">Accuracy</a><a href="#methods">Guide</a></nav>
+<button class="quiet" id="reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+ <div class="heading">
+  <div><div class="kicker"><b class="dot"></b> Tara Clinic &nbsp; / &nbsp; Fictional data</div>
+  <h1>Weekly clinic forecast</h1>
+  <p class="intro">Explore demand, staff hours or supply use for a single week, 1, 2 or 4 weeks ahead.</p></div>
+  <label class="scenario">Scenario
+   <select id="scenario"><option>Regular activity</option><option>Seasonal peak</option><option>Unexpected jump</option><option>Steady growth</option><option>Temporary closure</option></select>
+  </label>
  </div>
-</header>
-<main id="top">
- <div class="hero"><div class="wrap heroGrid">
-  <div>
-   <div class="kicker">Student research &nbsp; / &nbsp; Version 0.8</div>
-   <h1>Forecasting as a <em>public good.</em></h1>
-   <p>Can we see a busy week coming? Explore forecasts for a fictional clinic, then see how Clinostat performed on public hospital data.</p>
-   <div class="jump"><a class="primary" href="studio.html">Try the simulator &nbsp; →</a><a href="#results">See results ↓</a></div>
-   <p class="limit">Research only. Never use for care or resource decisions. GitHub Pages logs IP addresses. <a href="privacy.html">Safety &amp; privacy</a></p>
-  </div>
-  <figure>
-   <figcaption><span>Reported flu admissions</span><span>Per 100,000 people</span></figcaption>
-   <div id="canvasBox"><canvas id="waves" role="img" aria-label="Weekly distribution of observed admission rates in the study sample. Select a week below for values."></canvas></div>
-   <input id="cursor" type="range" min="0" max="52" value="48" aria-label="Week ending" aria-describedby="readout">
-   <div class="ends"><span>Dec 2025</span><span>Dec 2026</span></div>
-   <div id="readout" role="status"></div>
-   <details><summary>How to read the lines</summary><p>Gold traces the median observed rate. Each green line is another percentile, from the 5th through the 95th in steps of five. The states with usable reports change each week. These are revised observations from the five-week study sample. The chart shows what happened. Each jurisdiction counts equally. Move the slider or use its arrow keys.</p></details>
-  </figure>
- </div></div>
- <div class="wrap">
-  <section id="results">
-   <div class="kicker">Historical results &nbsp; / &nbsp; 2025–26</div>
-   <h2>How close were the forecasts?</h2>
-   <p class="lead">Across 7,454 historical comparisons, version 0.8 had slightly lower average error than 0.7 on each of five hospital forecasting tasks. Two occupancy estimates got worse among the highest 10% of observed values.</p>
-   <p>These weeks helped shape the models. The results describe state-level reports and cannot tell us how accurate a forecast would be at an individual clinic.</p>
-   <div class="jump"><a class="primary" href="performance.html">Explore model performance →</a><a href="performance.html#benchmark">Compare flu forecasts</a></div>
-  </section>
-  <section id="tools">
-   <div class="kicker">Fictional data only</div>
-   <h2>Two ways to explore a forecast</h2>
-   <div class="paths">
-    <div><h3>Try Tara Clinic <small>v0.8</small></h3><p>Choose a scenario and look one, two or four weeks ahead. Replay a past week and reveal the outcome to see how close the forecast came.</p><a href="studio.html">Open the simulator →</a></div>
-    <div><h3>Build a study <small>v0.7 archive</small></h3><p>Choose a hospital, clinic or community setting. Test how extra information, such as closures or weather, changes a forecast on fictional data.</p><a href="archive.html#study">Open the study builder →</a></div>
+ <div class="safety"><strong>Simulation only.</strong> Never use for care, staffing, scheduling or purchases. <a href="privacy.html">Safety &amp; privacy</a></div>
+ 
+ <div id="load" role="status">Preparing the forecast. Allow JavaScript to use the interactive controls.</div>
+ <div id="ready" hidden>
+  <div id="stamp" class="snapshot"></div>
+  <div id="metricPicker" role="group" aria-label="Clinic measure"></div>
+  <div class="toolbar">
+   <h2 id="viewTitle" tabindex="-1"></h2>
+   <div class="seg" id="horizons" role="group" aria-label="Weeks ahead">
+    <button data-h="1">1 week</button><button data-h="2">2 weeks</button><button data-h="4">4 weeks</button>
    </div>
-   <p class="footnote">In a test on the same fictional histories, the earlier model was closer on average in 43 of 60 settings. <a href="performance.html#clinic">See how we compared them.</a> Neither tool accepts uploads or supports real decisions.</p>
-  </section>
-  <section id="about" class="creator">
-   <h2 class="kicker">A note from the student behind Clinostat</h2>
-   <div><blockquote>By the time a waiting room fills up, it’s easy to tell the clinic is busy. What could we have known a week earlier? I’m a student exploring that question with Clinostat, and I want you to be able to check my work.</blockquote><p><a href="studio.html#replay">Replay a week at Tara Clinic →</a></p></div>
-  </section>
+  </div>
+  <p class="context" id="story"></p>
+  <div id="analytics">
+   <div class="grid" id="displaygrid">
+    <article class="card plot">
+     <div id="withheld" class="notes" hidden></div><a class="rescue" id="rescue" href="#replay" hidden>Replay a past week →</a><div class="plothead" id="plothead"><div><div class="mini" id="target"></div><div class="big"><strong id="point"></strong> <span id="unit"></span></div></div>
+     <div class="range"><span>Estimated range · 90% target</span><b id="range"></b></div></div>
+     <div id="visual"><canvas id="chart" role="img" aria-describedby="chartDesc" aria-label="Weekly history and a single forecast"></canvas>
+     <div class="tip" id="tooltip" hidden></div></div>
+     <p id="chartDesc" class="sr"></p>
+     <div class="key" id="key"><span>Observed</span><span>Forecast</span><span>Target range</span><span id="actualKey">Outcome</span></div>
+     <div class="lower" id="browse"><label for="lookback">History</label><select id="lookback"><option value="12">12 weeks</option><option value="26" selected>26 weeks</option><option value="52">52 weeks</option></select><a href="#replay">Replay a forecast →</a></div>
+     <div id="replayTools" hidden>
+      <div class="lower"><label for="period" id="case"></label><input type="range" min="1" max="16" value="16" id="period">
+       <button class="primary" id="reveal">Reveal outcome</button></div>
+      <p id="response" role="status"></p><a class="again" href="#outlook">Back to forecast →</a>
+     </div>
+    </article>
+    <div class="rail">
+    <section class="card capacity" id="capacity" hidden>
+      <div class="mini">Fictional appointments</div>
+      <h3>Will requests fit?</h3>
+      <div class="slots" role="group" aria-label="Example appointment slots"><button data-slot="240">240</button><button data-slot="280" aria-pressed="true">280</button><button data-slot="320">320</button><span>slots</span></div>
+      <div role="status" id="gap"></div><p id="spread"></p>
+      <p class="assume">One request per slot. Changing slots only changes this comparison.</p>
+    </section>
+    <aside class="card audit">
+     <div class="mini" id="auditLabel"></div>
+     <h3 id="auditTitle"></h3>
+     <div id="scores"></div>
+     <p id="interpret"></p>
+     <div id="calibration"></div>
+    </aside></div>
+   </div>
+   <div class="details">
+    <details id="history"><summary>Weekly values</summary><div id="table"></div></details>
+    <details id="explain"><summary>How this forecast was calculated</summary><div id="model"></div></details>
+   </div>
+  </div>
+  <article id="methodPanel" class="card prose" hidden>
+   <h3>Choose a question</h3>
+   <p>The four cards show the last observed week. Select a card, then choose how far ahead to look. A four-week forecast covers the fourth week alone. The scenario changes the fictional history, including any seasonal peak or closure.</p>
+   <h3>Compare demand with appointments</h3>
+   <p>Select visit requests and try a different number of example slots. The comparison assumes one request per slot. A range that spans the slot count means requests could fall on either side. Completed visits can miss unmet demand, hours worked can differ from hours needed and shortages can limit reported use.</p>
+   <h3>Check a prediction for yourself</h3>
+   <p>In <a href="#replay">Replay</a>, pick one of 16 past weeks. The chart stops where the prediction was made. Choose <strong>Reveal outcome</strong> to see what happened and which estimate came closer. No outcome from that target week was used to make its prediction.</p>
+   <h3>Why is a forecast sometimes withheld?</h3>
+   <p>Clinostat checks whether it beat a simple rule and whether its range covered at least 14 of 16 recent outcomes. The data must also pass date and quality checks. If a check fails, you can still review past weeks. <a href="performance.html">See the accuracy results.</a></p>
+   <details><summary>How the forecast works</summary><div><p>Tara Clinic has 156 made-up weekly observations ending December 26, 2026. The simulated date is December 27, 2026. Each scenario always generates the same example. Each measure is forecast from its own history.</p><p id="technical"></p></div></details>
+   <p><a href="factors.html">Test extra factors →</a> Find out whether historical information such as closures helped in a separate fictional exercise.</p>
+   <p><a class="primary" href="#outlook">Return to forecast →</a></p>
+  </article>
+  <div id="notify" class="sr" role="status"></div>
  </div>
+ 
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; 0.8 &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a> &nbsp; · &nbsp; <a href="archive.html">v0.7 archive</a></span><a href="#top">Back to top ↑</a></footer>
-<script>(() => {
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Privacy</a></span><span class="host">GitHub Pages logs IP addresses.</span><button id="print" class="quiet">Print view</button></footer>
+<script>/*
+ * Clinostat | Fictional weekly series. Research simulation only.
+ * A forecast made at i can use observations 0..i. A prediction's error
+ * enters the fitting and calibration history only at i + horizon.
+ */
+(function (root) {
   'use strict';
-  const weeks = [["2025-12-13",34,1.062,1.173,1.396,1.757,2.03,2.076,2.21,2.249,2.292,2.434,2.646,2.748,3.153,3.309,3.908,4.555,4.761,5.257,5.81],["2025-12-20",35,1.799,2.313,2.89,3.686,3.985,4.665,4.805,5.055,5.353,5.739,6.344,6.694,6.815,7.812,9.017,9.413,9.585,11.182,12.317],["2025-12-27",32,3.715,6.503,6.662,7.741,8.775,9.519,9.642,10.242,10.625,11.822,11.941,12.541,12.913,13.668,13.921,14.762,15.498,16.228,17.936],["2026-01-03",34,4.495,7.521,7.805,9.406,10.396,11.604,11.823,12.967,13.652,14.165,16.243,16.708,17.937,18.169,18.933,19.467,19.992,20.993,22.844],["2026-01-10",30,3.509,4.489,5.862,6.119,6.674,7.103,7.526,8.854,9.393,9.536,10.153,11.731,12.012,12.071,12.224,12.393,12.855,14.455,16.252],["2026-01-17",27,2.625,3.209,3.949,4.393,4.882,5.241,5.537,5.845,6.376,6.53,6.761,7.047,7.17,7.279,7.739,8.304,9.737,11.278,12.457],["2026-01-24",29,2.761,3.051,3.228,3.882,4.317,4.439,4.551,4.897,5.329,5.679,5.881,6.085,6.23,6.614,7.23,7.253,8.153,9.117,9.532],["2026-01-31",36,2.119,2.38,2.801,3.137,3.422,3.501,3.668,3.784,4.284,4.419,4.769,4.911,5.114,5.73,6.474,6.818,6.905,6.991,7.722],["2026-02-07",36,1.499,1.732,2.134,2.213,2.883,3.163,3.222,4.186,4.287,4.488,4.661,4.84,4.913,5.157,5.496,6.43,6.861,7.108,7.296],["2026-02-14",36,1.224,1.695,2.121,2.408,2.694,3.399,3.507,3.766,3.953,4.255,4.354,4.435,4.54,4.972,5.46,6.002,6.924,7.918,8.665],["2026-02-21",37,1.141,1.875,2.171,2.709,2.762,3.157,3.371,3.597,4.017,4.244,4.435,4.617,4.664,4.79,5.296,5.845,6.063,6.686,7.493],["2026-02-28",31,1.056,1.227,1.834,2.109,2.209,2.271,2.332,2.387,2.594,3.06,3.386,3.473,3.708,3.803,4.203,4.393,4.772,5.299,5.916],["2026-03-07",35,1.049,1.4,1.666,1.744,1.811,1.866,2.109,2.35,2.439,2.491,2.74,2.795,2.942,2.987,3.234,3.482,4.026,4.259,4.85],["2026-03-14",34,0.902,1.173,1.258,1.307,1.376,1.481,1.756,1.847,1.883,2.088,2.248,2.402,2.529,2.7,3.068,3.421,3.503,3.595,5.207],["2026-03-21",34,0.664,0.9,0.988,1.003,1.13,1.373,1.55,1.641,1.779,1.883,1.974,2.037,2.113,2.142,2.231,2.288,2.66,2.846,3.303],["2026-03-28",34,0.258,0.368,0.423,0.539,0.579,0.603,0.616,0.673,0.809,0.843,0.885,1.043,1.096,1.123,1.303,1.399,1.452,1.669,1.762],["2026-04-04",31,0.188,0.295,0.311,0.49,0.541,0.569,0.576,0.665,0.688,0.748,0.8,0.81,0.868,0.925,0.996,1.079,1.151,1.191,1.322],["2026-04-11",27,0.211,0.26,0.346,0.427,0.447,0.463,0.482,0.532,0.567,0.621,0.646,0.667,0.673,0.695,0.733,0.782,0.894,1.026,1.203],["2026-04-18",28,0.159,0.207,0.239,0.342,0.426,0.45,0.476,0.493,0.503,0.52,0.54,0.565,0.61,0.649,0.69,0.75,0.802,1.024,1.504],["2026-04-25",33,0.221,0.252,0.311,0.33,0.345,0.366,0.379,0.382,0.466,0.49,0.52,0.544,0.566,0.635,0.712,0.785,0.868,0.899,0.913],["2026-05-02",31,0.103,0.199,0.219,0.227,0.259,0.285,0.339,0.364,0.375,0.388,0.402,0.421,0.44,0.47,0.512,0.541,0.607,0.71,1.141],["2026-05-09",25,0.124,0.138,0.163,0.182,0.19,0.213,0.215,0.222,0.253,0.276,0.321,0.355,0.372,0.38,0.388,0.478,0.643,0.691,0.746],["2026-05-16",30,0.118,0.134,0.14,0.149,0.191,0.209,0.225,0.247,0.283,0.298,0.35,0.399,0.43,0.468,0.492,0.559,0.758,0.881,0.994],["2026-05-23",29,0.02,0.054,0.09,0.111,0.118,0.141,0.169,0.19,0.197,0.214,0.232,0.265,0.316,0.374,0.408,0.46,0.612,0.753,1.12],["2026-05-30",28,0,0.038,0.065,0.099,0.111,0.115,0.126,0.127,0.14,0.155,0.178,0.211,0.22,0.3,0.35,0.357,0.425,0.606,0.753],["2026-06-06",29,0,0,0.045,0.055,0.067,0.085,0.097,0.105,0.127,0.149,0.162,0.206,0.227,0.252,0.257,0.283,0.289,0.386,0.572],["2026-06-13",31,0.021,0.049,0.053,0.067,0.073,0.082,0.09,0.095,0.125,0.138,0.142,0.146,0.195,0.271,0.307,0.332,0.396,0.44,0.622],["2026-06-20",26,0,0,0,0.017,0.047,0.052,0.055,0.058,0.091,0.096,0.106,0.113,0.149,0.178,0.227,0.251,0.333,0.411,0.507],["2026-06-27",28,0,0,0.03,0.053,0.056,0.059,0.063,0.079,0.085,0.098,0.112,0.132,0.143,0.181,0.221,0.32,0.398,0.492,0.592],["2026-07-04",33,0,0.027,0.039,0.05,0.052,0.058,0.063,0.07,0.072,0.088,0.101,0.128,0.14,0.143,0.194,0.223,0.26,0.365,0.455],["2026-07-11",29,0,0,0.005,0.028,0.03,0.047,0.055,0.064,0.067,0.069,0.071,0.073,0.078,0.095,0.126,0.163,0.241,0.278,0.34],["2026-07-18",24,0.003,0.019,0.029,0.035,0.048,0.055,0.057,0.06,0.069,0.076,0.084,0.09,0.098,0.117,0.135,0.144,0.179,0.224,0.282],["2026-07-25",29,0,0,0.036,0.042,0.05,0.054,0.055,0.06,0.071,0.075,0.099,0.112,0.117,0.123,0.128,0.174,0.188,0.253,0.357],["2026-08-01",32,0,0,0.009,0.025,0.032,0.035,0.045,0.052,0.062,0.067,0.073,0.095,0.109,0.128,0.136,0.198,0.234,0.251,0.424],["2026-08-08",30,0,0,0.006,0.025,0.034,0.056,0.064,0.085,0.09,0.092,0.102,0.11,0.115,0.172,0.201,0.214,0.247,0.296,0.36],["2026-08-15",23,0.014,0.022,0.04,0.05,0.059,0.067,0.073,0.08,0.084,0.086,0.114,0.129,0.143,0.146,0.169,0.216,0.234,0.294,0.478],["2026-08-22",29,0,0,0.058,0.068,0.076,0.086,0.107,0.11,0.116,0.126,0.137,0.144,0.159,0.176,0.19,0.217,0.266,0.333,0.668],["2026-08-29",26,0.052,0.056,0.068,0.109,0.123,0.13,0.134,0.136,0.143,0.15,0.166,0.19,0.198,0.208,0.228,0.276,0.325,0.408,0.45],["2026-09-05",30,0.021,0.056,0.07,0.095,0.109,0.127,0.164,0.171,0.18,0.191,0.197,0.207,0.242,0.324,0.37,0.428,0.434,0.545,0.602],["2026-09-12",26,0.074,0.091,0.109,0.135,0.14,0.162,0.193,0.214,0.248,0.255,0.26,0.27,0.319,0.373,0.44,0.453,0.54,0.661,0.84],["2026-09-19",23,0.059,0.091,0.113,0.16,0.194,0.223,0.239,0.281,0.309,0.316,0.324,0.361,0.378,0.394,0.476,0.599,0.672,0.696,1.008],["2026-09-26",30,0.182,0.242,0.275,0.347,0.377,0.414,0.427,0.43,0.453,0.488,0.533,0.558,0.569,0.637,0.744,0.783,0.989,1.34,1.637],["2026-10-03",29,0.321,0.391,0.436,0.478,0.488,0.548,0.614,0.632,0.649,0.685,0.739,0.761,0.803,0.854,0.865,0.95,1.024,1.341,2.007],["2026-10-10",25,0.375,0.429,0.442,0.546,0.587,0.599,0.635,0.708,0.751,0.836,0.856,0.883,0.939,0.952,0.996,1.083,1.32,1.744,2.562],["2026-10-17",24,0.391,0.549,0.652,0.702,0.742,0.76,0.792,0.86,0.936,0.977,1.008,1.093,1.194,1.24,1.317,1.42,1.765,2.051,2.937],["2026-10-24",23,0.665,0.757,0.823,0.853,0.89,0.932,1.041,1.175,1.232,1.348,1.381,1.399,1.412,1.469,1.583,1.685,1.848,1.93,2.026],["2026-10-31",30,0.874,0.899,1.093,1.222,1.266,1.351,1.518,1.55,1.647,1.874,1.983,2.116,2.272,2.658,2.688,2.761,3.015,3.227,3.905],["2026-11-07",25,0.962,1.166,1.481,1.667,1.921,2.019,2.134,2.196,2.341,2.472,2.682,2.773,2.981,3.325,3.416,3.527,3.683,3.965,4.456],["2026-11-14",27,1.005,1.279,1.508,1.648,2.043,2.149,2.176,2.28,2.503,2.616,2.77,3.114,3.641,3.877,3.965,4.01,4.301,6.215,6.929],["2026-11-21",27,2.231,2.561,2.763,2.893,2.955,2.992,3.117,3.169,3.266,3.825,3.883,4.139,4.55,4.639,4.973,5.382,6.242,7.146,7.364],["2026-11-28",26,2.371,2.659,3.101,3.333,3.525,4.098,4.353,4.582,4.718,4.795,4.972,5.138,5.688,6.222,6.379,6.553,7.05,7.473,7.813],["2026-12-05",28,3.444,3.587,3.945,4.576,4.716,5.384,5.793,6.14,6.205,6.467,6.948,7.135,7.699,7.831,7.901,8.069,9.75,10.623,11.182],["2026-12-12",21,3.265,3.569,3.701,5.197,5.68,5.851,5.948,6.08,6.107,6.199,6.328,6.458,6.833,6.871,7.01,7.155,7.409,7.9,8.665]]
-;
-  const destination={'#benchmark':'benchmark','#method':'method'}[location.hash];
-  if(destination) location.replace('performance.html#'+destination);
-  const el = id => document.getElementById(id);
-  const canvas = el('waves');
-  const cursor = el('cursor');
-  const rate = n => Number(n).toFixed(2);
-  const monthDay = s => new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{
-    month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
-  });
-  function paint() {
-    const {width:w,height:h} = canvas.getBoundingClientRect();
-    const dpr=Math.min(3,window.devicePixelRatio||1);
-    canvas.width=Math.round(w*dpr);
-    canvas.height=Math.round(h*dpr);
-    const ctx=canvas.getContext('2d');
-    ctx.scale(dpr,dpr);
-    const idx=Number(cursor.value);
-    const x=i=>8+(w-16)*i/(weeks.length-1);
-    const max=Math.ceil(Math.max(...weeks.map(r=>r[20]))/5)*5;
-    const y=v=>h-8-(h-22)*v/max;
-    ctx.font='12px Segoe UI,sans-serif';
-    for(let tick=0;tick<=max;tick+=5) {
-      ctx.beginPath();
-      ctx.strokeStyle='#2a5050';
-      ctx.moveTo(8,y(tick));
-      ctx.lineTo(w-8,y(tick));
-      ctx.stroke();
-      ctx.fillStyle='#a9c4bd';
-      if(tick>0)ctx.fillText(tick,w*.65,y(tick)-4);
-    }
-    const series = c => {
-      ctx.beginPath();
-      weeks.forEach((row,i)=>ctx.lineTo(x(i),y(row[c])));
-    };
-    const fill=ctx.createLinearGradient(0,0,0,h);
-    fill.addColorStop(0,'#65fccc55');
-    fill.addColorStop(1,'#45d5b019');
-    series(20);
-    ctx.lineTo(w-8,y(0));
-    ctx.lineTo(8,y(0));
-    ctx.fillStyle=fill;
-    ctx.fill();
-    for(let c=2;c<=20;c++){
-      series(c);
-      ctx.strokeStyle=c===20?'#73dbb9':'#65dcb088';
-      ctx.lineWidth=1;
-      ctx.stroke();
-    }
-    series(11);
-    ctx.lineWidth=2.5;
-    ctx.strokeStyle='#ffcf78';
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x(idx),3);
-    ctx.lineTo(x(idx),h);
-    ctx.setLineDash([3,4]);
-    ctx.lineWidth=1;
-    ctx.strokeStyle='#fff';
-    ctx.stroke();
-    ctx.setLineDash([]);
-    const row=weeks[idx];
-    ctx.fillStyle='#ffd884';
-    ctx.beginPath();
-    ctx.arc(x(idx),y(row[11]),5.5,0,Math.PI*2);
-    ctx.fill();
-    cursor.setAttribute('aria-valuetext',monthDay(row[0]));
-    const rateLabel=document.createElement('strong');
-    rateLabel.textContent='Median '+rate(row[11]);
-    el('readout').replaceChildren(monthDay(row[0]),rateLabel,row[1]+' jurisdictions');
-  }
-  cursor.oninput=paint;
-  canvas.onclick=e=>{
-    cursor.value=Math.round((e.offsetX-8)/(canvas.clientWidth-16)*(weeks.length-1));
-    paint();
-  };
-  window.addEventListener('resize',paint);
-  paint();
 
-})();
-</script>
-</body>
-</html>
+  const BLOCK = 16;
+  const LIMIT = 100000000;
+  const names = [
+    'Last observation', 'Four-week average', 'Year-ago week',
+    'Recent median', 'Damped trend', 'Annual trend adjustment',
+    'Quarterly pattern', 'Regularized autoregression', 'Seasonal trend regression'
+  ];
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const clamp = value => Math.max(0, Math.min(value, LIMIT));
+  const absoluteError = (actual, predicted) => Math.abs(actual - predicted);
+
+  function median(values) {
+    const ordered = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(ordered.length / 2);
+    return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
+  }
+
+  // Ridge regression using a centered, standardized design and a Cholesky solve.
+  // Constant columns contribute zero, including on a history that is all zeros.
+  function regression(rows, targets, query, penalty) {
+    const n = targets.length;
+    const d = query.length;
+    const center = mean(targets);
+    const columns = query.map((value, j) => {
+      const source = rows.map(row => row[j]);
+      const mu = mean(source);
+      const sd = Math.sqrt(mean(source.map(x => (x - mu) ** 2)));
+      const z = x => sd < 1e-8 ? 0 : (x - mu) / sd;
+      return {x:source.map(z), point:Math.max(-5, Math.min(5, z(value)))};
+    });
+    const lower = Array.from({length:d}, () => new Float64Array(d));
+    const coefficient = new Float64Array(d);
+    for (let j = 0; j < d; j++) {
+      for (let k = 0; k <= j; k++) {
+        let dot = j === k ? penalty : 0;
+        for (let i = 0; i < n; i++) dot += columns[j].x[i] * columns[k].x[i];
+        for (let i = 0; i < k; i++) dot -= lower[j][i] * lower[k][i];
+        lower[j][k] = k === j ? Math.sqrt(dot) : dot / lower[k][k];
+      }
+      let rhs = 0;
+      for (let i = 0; i < n; i++) rhs += columns[j].x[i] * (targets[i] - center);
+      for (let k = 0; k < j; k++) rhs -= lower[j][k] * coefficient[k];
+      coefficient[j] = rhs / lower[j][j];
+    }
+    let result = center;
+    for (let j = d - 1; j >= 0; j--) {
+      for (let k = j + 1; k < d; k++) coefficient[j] -= lower[k][j] * coefficient[k];
+      coefficient[j] /= lower[j][j];
+      result += coefficient[j] * columns[j].point;
+    }
+    return result;
+  }
+
+  function predictMembers(y, origin, horizon) {
+    const target = origin + horizon;
+    const last = y[origin];
+    const four = mean(y.slice(origin - 3, origin + 1));
+    const local = median(y.slice(origin - 4, origin + 1));
+    const previous = median(y.slice(origin - 9, origin - 4));
+    const damped = last + .55 * horizon * (local - previous) / 5;
+    const seasonal = target >= 52 ? y[target - 52] : last;
+    const adjustment = origin >= 57
+      ? median(y.slice(origin - 5, origin + 1).map((v, i) => v - y[origin - 57 + i]))
+      : 0;
+    const quarterly = median([13, 26, 39, 52].filter(lag => target >= lag).map(lag => y[target - lag]));
+
+    const calendar = t => {
+      const angle = 2 * Math.PI * t / 52.18;
+      return [t, Math.cos(angle), Math.sin(angle), Math.cos(2 * angle), Math.sin(2 * angle)];
+    };
+    const features = i => [
+      y[i], y[i - 1], y[i - 2], y[i - 4],
+      mean(y.slice(i - 3, i + 1)), y[i + horizon - 13],
+      ...calendar(i + horizon)
+    ];
+    const autoRows = [], autoTargets = [], trendRows = [], trendTargets = [];
+    for (let i = Math.max(0, origin - 103); i <= origin; i++) {
+      trendRows.push(calendar(i));
+      trendTargets.push(y[i]);
+      if (i >= 13 && i + horizon <= origin) {
+        autoRows.push(features(i));
+        autoTargets.push(y[i + horizon]);
+      }
+    }
+    const autoregression = regression(autoRows, autoTargets, features(origin), 4);
+    const trend = regression(trendRows, trendTargets, calendar(target), 1);
+    return [
+      last, four, seasonal, local, damped, seasonal + adjustment, quarterly,
+      autoregression, trend
+    ].map(clamp);
+  }
+
+  // Each expert is scored on at most 32 resolved forecasts at this horizon.
+  // A 12-week half-life balances recent errors against the older record.
+  function combine(predictions, resolved) {
+    const losses = predictions.map((_, j) => {
+      let total = 0, denominator = 0;
+      for (let i = 0; i < resolved.length; i++) {
+        const row = resolved[i];
+        const decay = 2 ** ((i + 1 - resolved.length) / 12);
+        total += decay * absoluteError(row.actual, row.members[j]);
+        denominator += decay;
+      }
+      return total / denominator;
+    });
+    const floor = Math.max(1e-8, .03 * median(losses));
+    const lowest = Math.min(...losses);
+    const scores = losses.map(loss => ((lowest + floor) / (loss + floor)) ** 5);
+    const total = scores.reduce((sum, score) => sum + score, 0);
+    const weights = scores.map(score => score / total);
+    const pred = predictions.every(x => x === predictions[0])
+      ? predictions[0]
+      : clamp(predictions.reduce((sum, x, j) => sum + x * weights[j], 0));
+    return {pred, weights};
+  }
+
+  function bounds(pred, history) {
+    // Empirical 90% interval. Weekly dependence and shifts limit coverage.
+    const errors = history.map(row => absoluteError(row.actual, row.pred)).sort((a, b) => a - b);
+    const rank = Math.ceil(.9 * (errors.length + 1));
+    const radius = errors[rank - 1];
+    return {lo:clamp(pred - radius), hi:clamp(pred + radius)};
+  }
+
+  function run(values, horizon) {
+    if (!Array.isArray(values) || values.length < 96 || values.length > 520) {
+      throw new RangeError('Expected 96 to 520 consecutive weekly observations.');
+    }
+    if (![1, 2, 4].includes(horizon)) throw new RangeError('Choose a 1, 2 or 4 week horizon.');
+    const y = Array.from(values);
+    if (y.some(v => !Number.isFinite(v) || v < 0 || v > LIMIT)) {
+      throw new RangeError('Use complete weekly values between zero and 100 million.');
+    }
+    const n = y.length;
+    const start = n - BLOCK - horizon;
+    const selectionStart = n - 3 * (BLOCK + horizon);
+    const trace = [];
+    const cases = [];
+    let baselineIndex, current;
+    // Cover calibration's 26 resolved errors and the 32 resolved expert
+    // losses used in the oldest such forecast, including both horizon gaps.
+    const firstOrigin = Math.max(25, start - 56 - 2 * horizon);
+    for (let origin = firstOrigin; origin < n; origin++) {
+      const members = predictMembers(y, origin, horizon);
+      // Select a simple comparison on early weeks.
+      if (origin === start) {
+        const development = trace.filter(row => row.origin >= selectionStart && row.origin < selectionStart + BLOCK);
+        const scores = [0, 1, 2].map(j =>
+          mean(development.map(row => absoluteError(y[row.index], row.members[j])))
+        );
+        baselineIndex = scores.indexOf(Math.min(...scores));
+      }
+      const resolved = trace.filter(row => row.index <= origin).slice(-32);
+      for (const row of resolved) row.actual = y[row.index];
+      const row = {origin, index:origin + horizon, members};
+      if (resolved.length >= 10) Object.assign(row, combine(members, resolved));
+      if (origin >= start) {
+        const calibration = resolved.filter(r => r.pred !== undefined).slice(-26);
+        const range = bounds(row.pred, calibration);
+        const point = {index:row.index, pred:row.pred, baseline:members[baselineIndex], ...range};
+        if (origin < start + BLOCK) cases.push({...point, actual:y[row.index]});
+        if (origin === n - 1) current = {...point, weights:row.weights};
+      }
+      trace.push(row);
+    }
+    const mae = mean(cases.map(c => absoluteError(c.actual, c.pred)));
+    const baselineMae = mean(cases.map(c => absoluteError(c.actual, c.baseline)));
+    const coverage = mean(cases.map(c => Number(c.actual >= c.lo && c.actual <= c.hi)));
+    const width = mean(cases.map(c => c.hi - c.lo));
+    const intervalScore = mean(cases.map(c =>
+      c.hi - c.lo + 20 * Math.max(0, c.lo - c.actual, c.actual - c.hi)
+    ));
+    const warnings = [];
+    if (mae >= baselineMae) warnings.push('The simple comparison matched or beat the model on average.');
+    if (coverage < .85) warnings.push('The range missed at least three of the 16 outcomes.');
+    if (y.slice(-8).every(x => x === 0)) warnings.push('The last eight weeks are all zero. Check whether activity was recorded.');
+    if (width === 0) warnings.push('Recent errors gave a zero-width range. Unseen changes remain possible.');
+    if (cases.some(c => ![c.pred, c.lo, c.hi].every(Number.isFinite)) ||
+        ![current.pred, current.lo, current.hi, mae, baselineMae, coverage, intervalScore].every(Number.isFinite)) {
+      throw new Error('The forecast failed a numerical check.');
+    }
+    return {
+      forecast:current.pred, lo:current.lo, hi:current.hi,
+      model:'Adaptive blend of nine weekly models', baselineModel:names[baselineIndex],
+      mae, baselineMae, coverage, cases, warnings, width, intervalScore,
+      weights:names.map((name, i) => ({name, weight:current.weights[i]}))
+        .sort((a, b) => b.weight - a.weight)
+    };
+  }
+
+  root.Clinostat08 = Object.freeze({run});
+})(typeof window === 'undefined' ? globalThis : window);
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => { byId(id).textContent = value; };
+  const number = n => n.toLocaleString('en-US', {maximumFractionDigits:1});
+  const week = 604800000;
+  const last = 155;
+  const asOf = Date.UTC(2026, 11, 26);
+  const date = (index, full = true) => new Date(asOf + (index - last) * week)
+    .toLocaleDateString('en-US', {month:'short', day:'numeric', year:full ? 'numeric' : undefined, timeZone:'UTC'});
+  const measures = [
+    ['Visit requests','requests','Requests recorded, including those that could not be scheduled.'],
+    ['Completed visits','visits','Appointments that took place. Unmet needs may be invisible.'],
+    ['Staff hours','hours','Hours worked across the team. Required staffing may differ.'],
+    ['Supplies used','units','Units of one routine item consumed. Shortages can suppress use.']
+  ];
+  const descriptions = [
+    'Routine variation with a yearly cycle.',
+    'Activity rises near the end of each year.',
+    'One unexpected jump in the last week of history.',
+    'A sustained increase over the final 30 weeks.',
+    'A temporary closure cuts activity for three weeks before reopening.'
+  ];
+  function generate(profile) {
+    // Shared demand drives the four fictional measurements. Each has its own noise.
+    let seed = 426187;
+    function noise() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296 - .5;
+    }
+    const series = measures.map(() => []);
+    let residual = 0;
+    for (let i = 0; i <= last; i++) {
+      const annual = (i - last) * 2 * Math.PI / 52;
+      residual = residual * .62 + noise() * 22;
+      const demand = 229 + i * .23 + 22 * Math.cos(annual + .7)
+        + 12 * Math.sin(annual * 4) + residual + noise() * 19;
+      const multiplier = [1, 1 + .31 * Math.max(0, Math.cos(annual)) ** 6,
+        i === last ? 1.42 : 1, 1 + Math.max(0, i - 125) * .011,
+        i >= 150 && i <= 152 ? .38 : 1][profile];
+      const requests = Math.round(demand * multiplier);
+      const visits = Math.round(requests * (.83 + noise() * .08));
+      const hours = Math.round(178 + visits * .91 + noise() * 36);
+      const units = Math.round(28 + visits * 1.46 + noise() * 56);
+      [requests, visits, hours, units].forEach((v, m) => series[m].push(v));
+    }
+    return series;
+  }
+  const state = {profile:0, m:0, h:2, revealed:false, caseIndex:15};
+  const histories = descriptions.map((_, i) => generate(i));
+  const cache = new Map();
+  const methodText = 'Nine forecasting rules compete on up to 32 earlier outcomes. Recent misses count more, with the weight halving every 12 weeks. A rule earns more influence when its misses shrink. The range uses up to 26 recent absolute misses at the same lead time. Weekly patterns can change, so coverage can fall short of 90%.';
+  write('technical', methodText);
+  let chartState;
+  const cards = measures.map(([label], i) => {
+    const button = document.createElement('button');
+    button.className = 'measure';
+    button.innerHTML = '<span></span><div class="line"><strong></strong><canvas aria-hidden="true"></canvas></div>';
+    button.querySelector('span').textContent = label;
+    button.onclick = () => {state.m = i; refresh();};
+    byId('metricPicker').append(button);
+    return button;
+  });
+  function surface(canvas) {
+    const {width:w, height:h} = canvas.getBoundingClientRect();
+    const scale = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const g = canvas.getContext('2d');
+    g.scale(scale, scale);
+    return {g, w, h};
+  }
+  function path(g, pts, color, width, dashed = false) {
+    g.beginPath();
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.lineJoin = g.lineCap = 'round';
+    g.setLineDash(dashed ? [5, 6] : []);
+    pts.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.stroke();
+    g.setLineDash([]);
+  }
+  function draw() {
+    if (!chartState || byId('ready').hidden) return;
+    const {series, end, after, result} = chartState;
+    if(byId('analytics').hidden)return;
+    cards.forEach((button, i) => {
+      const {g, w, h} = surface(button.querySelector('canvas'));
+      const recent = series[i].slice(end - 15, end + 1);
+      const min = Math.min(...recent);
+      const span = Math.max(1, Math.max(...recent) - min);
+      path(g, recent.map((v,j) => [2 + (w-4)*j/15, h-4-(h-8)*(v-min)/span]),
+        i === state.m ? '#9cf2c4' : '#168373', 2);
+    });
+    if (byId('analytics').hidden) return;
+    const {g, w, h} = surface(byId('chart'));
+    const len = Number(byId('lookback').value);
+    const start = end + 1 - len;
+    const past = series[state.m].slice(start, end+1);
+    const visible = result ? [...past, result.lo, result.hi] : past;
+    if (after) visible.push(result.actual);
+    const capacityLine=state.m===0 && result && !byId('capacity').hidden;
+    if(capacityLine)visible.push(slots);
+    const step = Math.max(5, Math.ceil((Math.max(...visible)-Math.min(...visible))/16)*5);
+    const min = Math.max(0, Math.floor(Math.min(...visible)/step)*step - step);
+    const max = Math.ceil(Math.max(...visible)/step)*step + step;
+    const right = w - 16;
+    const stop = result ? right - Math.min(103, w * .20) : right;
+    const x = i => 40 + (stop-40)*i/(len-1);
+    const y = v => 9 + (h-42)*(max-v)/(max-min);
+    g.fillStyle='#576d70';
+    g.font='12px Segoe UI, sans-serif';
+    g.textAlign='right';
+    for (let v = min; v <= max; v += step) {
+      path(g, [[39,y(v)], [w-2,y(v)]], '#e4eae8', 1);
+      g.fillText(number(v), 32, y(v)+4);
+    }
+    g.textAlign='left';
+    g.fillText(date(start,false), 37,h-7);
+    if(w>395){
+      g.textAlign='center';
+      const middle = Math.floor(len/2);
+      g.fillText(date(start+middle,false),x(middle),h-7);
+    }
+    g.textAlign='right';
+    g.fillText(date(end,false),stop,h-7);
+    g.fillStyle='#335cca';
+    if (result) g.fillText('+'+state.h+' wk',w-1,h-7);
+    const pts = past.map((v,i) => [x(i), y(v)]);
+    path(g, pts, '#007568', 2.7);
+    const gradient = g.createLinearGradient(0,9,0,h-33);
+    gradient.addColorStop(0,'#37b59c38');
+    gradient.addColorStop(1,'#37b59c02');
+    g.lineTo(stop,h-33);
+    g.lineTo(40,h-33);
+    g.fillStyle=gradient;
+    g.fill();
+    if(capacityLine){
+      path(g,[[40,y(slots)],[w-6,y(slots)]],'#9c6125',1.6,true);
+      g.fillStyle='#774411';g.textAlign='left';g.font='bold 11px Segoe UI, sans-serif';
+      g.fillStyle='#fff5e4';g.fillRect(43,y(slots)-17,65,16);
+      g.fillStyle='#774411';g.fillText(slots+' slots',47,y(slots)-5);
+    }
+    if (result) {
+    const anchor = pts[pts.length-1];
+    path(g, [[stop,9],[stop,h-33]], '#88aaa7',1,true);
+    g.fillStyle='#dce6ff';
+    g.fillRect(right-10,y(result.hi),20, y(result.lo)-y(result.hi));
+    path(g, [[right,y(result.hi)],[right,y(result.lo)]], '#8da7ef', 2);
+    path(g, [anchor,[right,y(result.pred)]], '#335cca', 2.6, true);
+    function dot(a,b,c) {
+      g.beginPath();
+      g.arc(a,b,5,0,Math.PI*2);
+      g.fillStyle=c;
+      g.fill();
+      g.strokeStyle='white';
+      g.lineWidth=1.5;
+      g.stroke();
+    }
+    dot(...anchor,'#007568');
+    dot(right,y(result.pred),'#335cca');
+    if (after) dot(right+7,y(result.actual),'#a44a21');
+    }
+    const tip = byId('tooltip');
+    tip.hidden=true;
+    tip.textContent='';
+    byId('chart').onpointermove = e => {
+      const i = Math.min(len-1,Math.max(0,Math.round((e.offsetX - 40)*(len - 1)/(stop - 40))));
+      tip.hidden=false;
+      tip.textContent = result && e.offsetX>(stop+right)/2 ? date(result.index,false)+' · Estimate '+number(result.pred)+(after?' · Observed '+number(result.actual):'')
+        : date(start+i,false)+' · '+number(past[i]);
+      tip.style.left = Math.max(0,Math.min(w-tip.offsetWidth,e.offsetX-tip.offsetWidth/2))+'px';
+    };
+    byId('chart').onpointerleave = () => {tip.hidden=true;};
+  }
+  function scores(pairs) {
+    const el = byId('scores');
+    el.replaceChildren();
+    for(const [name,value] of pairs) {
+      const line = document.createElement('div');
+      line.className='line';
+      const b = document.createElement('b');
+      b.textContent=number(value);
+      line.append(name,b);
+      const bar=document.createElement('progress');
+      bar.max=Math.max(.01,...pairs.map(p=>p[1]));
+      bar.value=value;
+      bar.setAttribute('aria-hidden','true');
+      el.append(line,bar);
+    }
+  }
+  function audit(r, replay, c, unit) {
+    const cal=byId('calibration');
+    cal.replaceChildren();
+    if (replay) {
+      write('auditLabel','As of '+date(c.index-state.h));
+      write('auditTitle', state.revealed ? 'Absolute miss' : 'Two estimates');
+      const value = x => state.revealed ? Math.abs(x-c.actual) : x;
+      scores([['Clinostat',value(c.pred)],[r.baselineModel,value(c.baseline)]]);
+      write('interpret',state.revealed ? 'Distance from the outcome in '+unit+'. Smaller is better.' : 'Which estimate would you expect to be closer? Compare both with the recent history.');
+      cal.textContent = state.revealed ? 'The outcome fell '+(c.actual>=c.lo && c.actual<=c.hi?'inside':'outside')+' the forecast range. One outcome gives only a partial picture.'
+        : 'The chart stops at the forecast date. Reveal the result to see the outcome and both errors.';
+      return;
+    }
+    write('auditLabel','Last 16 forecasts');
+    write('auditTitle','Average error · '+unit);
+    scores([['Clinostat',r.mae],[r.baselineModel,r.baselineMae]]);
+    const gap = r.mae-r.baselineMae;
+    write('interpret', Math.abs(gap)<.05 ? 'Both methods were about equally close.' :
+      (gap<0 ? 'Clinostat' : 'The simple rule')+' had lower average error by '+number(Math.abs(gap))+' '+(number(Math.abs(gap))==='1'?unit.replace(/s$/,''):unit)+'.');
+    const label=document.createElement('b');
+    label.textContent=Math.round(16*r.coverage)+' of 16 inside the range';
+    const plot=document.createElement('div');
+    plot.className='blocks';
+    plot.setAttribute('aria-hidden','true');
+    for (const o of r.cases) {
+      const block=document.createElement('i');
+      if(o.actual<o.lo || o.actual>o.hi) block.className='miss';
+      plot.append(block);
+    }
+    const desc=document.createElement('p');
+    desc.textContent=r.coverage<.85 ? 'Coverage fell short. The last 16 cases suggest more uncertainty than the ranges show.' : 'The goal is 9 in 10 over many weeks. Sixteen tests are too few to establish reliability.';
+    if (r.coverage<.85) desc.className='notes';
+    cal.append(label,plot,desc);
+  }
+  function details(r, replay, result, end, series) {
+    const m=state.m;
+    const items=[];
+    for(let i=end; i>=end-Number(byId('lookback').value)+1; i--) {
+      items.push([date(i), 'Observed', series[m][i]]);
+    }
+    if (result) items.unshift([date(result.index),'Forecast',number(result.pred)]);
+    if(replay && state.revealed)items.unshift([date(result.index),'Outcome',result.actual]);
+    const table=document.createElement('table');
+    table.innerHTML='<caption>Weekly '+measures[m][1]+' · Latest first</caption><thead><tr><th>Week ending</th><th>Type</th><th>Value</th></tr></thead>';
+    const body=table.createTBody();
+    for(const row of items){
+      const tr=body.insertRow();
+      for(const v of row) tr.insertCell().textContent=v;
+    }
+    byId('table').replaceChildren(table);
+    byId('model').replaceChildren();
+    const notes=[methodText,'The simple rule ('+r.baselineModel+') was chosen using an earlier set of weeks.'];
+    if(!replay) {
+      notes.push('Current weights, rounded to whole percentages. '+r.weights.map(v=>v.name+' '+Math.round(100*v.weight)+'%').join(' · '),
+        'Average range width was '+number(r.width)+' '+measures[m][1]+' across the 16 test weeks.');
+    }
+    for(const note of notes){
+      const p=document.createElement('p');
+      p.textContent=note;
+      byId('model').append(p);
+    }
+  }
+  function releaseChecks(r,values,horizon,observedThrough,simulationDate) {
+    if (!histories.some(series=>series.includes(values))) return ['Only built-in fictional data are eligible.'];
+    const issues = new Set(r.warnings);
+    const age = (simulationDate-observedThrough)/86400000;
+    if (!Number.isFinite(age) || age<0 || age>14) issues.add('The history is outside the allowed date window.');
+    if (!(observedThrough+horizon*week>simulationDate)) issues.add('The target date has already passed.');
+    if (![r.forecast,r.mae,r.baselineMae,r.coverage,r.lo,r.hi].every(Number.isFinite)
+        || !(0<=r.lo && r.lo<=r.forecast && r.forecast<=r.hi && r.hi>r.lo)
+        || r.cases.length!==16 || r.coverage<0 || r.coverage>1) issues.add('A numerical check failed.');
+    if (!(r.mae<r.baselineMae) && !r.warnings.length) issues.add('The simpler rule was at least as accurate.');
+    if (r.coverage<.85 && !r.warnings.length) issues.add('Too many outcomes fell outside the range.');
+    return [...issues];
+  }
+  let slots=280;
+  function showCapacity(result,replay){
+    const visible=!!result && !replay && state.m===0;
+    byId('capacity').hidden=!visible;
+    byId('displaygrid').classList.toggle('show-slots',visible);
+    write('gap','');write('spread','');
+    if(!visible)return;
+    const diff=Math.round(result.pred)-slots;
+    write('gap',diff===0?'Estimate roughly matches the slot count':'About '+number(Math.abs(diff))+(diff>0?' more ':' fewer ')+(Math.abs(diff)===1?'request':'requests')+' than slots');
+    write('spread',result.lo>slots?'Even the low end of the range is above capacity.':result.hi<slots?'Even the high end of the range is below capacity.':'The range includes '+slots+' slots. Demand could be above or below capacity.');
+    for(const b of document.querySelectorAll('[data-slot]'))b.setAttribute('aria-pressed',String(+b.dataset.slot===slots));
+  }
+  for(const b of document.querySelectorAll('[data-slot]'))b.onclick=()=>{slots=+b.dataset.slot;refresh();};
+  const presetLink=/^#replay-([0-4])-([0-3])-([124])$/;
+  function loadPreset(){
+    const pick=presetLink.exec(location.hash);
+    if(!pick)return;
+    state.profile=+pick[1];state.m=+pick[2];state.h=+pick[3];state.caseIndex=15;state.revealed=false;
+    byId('scenario').selectedIndex=state.profile;
+    byId('period').value=16;
+  }
+  loadPreset();
+  function render() {
+    const page=presetLink.test(location.hash)?'#replay':['#replay','#methods'].includes(location.hash)?location.hash:'#outlook';
+    const replay=page==='#replay';
+    const methods=page==='#methods';
+    for(const a of document.querySelectorAll('nav a')){
+      if(a.hash===page)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    byId('methodPanel').hidden=!methods;
+    byId('stamp').hidden=methods;
+    byId('rescue').hidden=true;
+    for(const id of ['analytics','horizons','metricPicker','story']) byId(id).hidden=methods;
+    byId('scenario').parentElement.hidden=methods;
+    byId('load').hidden=true;
+    byId('ready').hidden=false;
+    if(methods){ write('viewTitle','How to use Clinostat'); chartState=null;return; }
+    const {profile,m,h,caseIndex}=state;
+    const series=histories[profile];
+    const key=[profile,m,h].join('-');
+    if(!cache.has(key)) cache.set(key,Clinostat08.run(series[m],h));
+    const r=cache.get(key);
+    const withheld = replay ? [] : releaseChecks(r,series[m],h,asOf,Date.UTC(2026,11,27));
+    const result = replay ? r.cases[caseIndex] : withheld.length ? null : {pred:r.forecast,index:last+h,lo:r.lo,hi:r.hi};
+    const end = replay ? result.index-h : last;
+    byId('withheld').hidden=!!result;
+    write('withheld',result ? '' : 'Forecast withheld. '+withheld.join(' '));
+    byId('plothead').hidden=!result;
+    byId('key').hidden=!result;
+    byId('chart').setAttribute('aria-label',result ? 'Weekly history and forecast' : 'Observed history only');
+    showCapacity(result,replay);
+    byId('rescue').hidden=!!result;
+    write('stamp','Observed week ending '+date(end)+' · Select a measure');
+    const after = replay && state.revealed;
+    const [name,unit,description]=measures[m];
+    write('viewTitle', name+(replay?' · Guided replay':' forecast'));
+    const setting = replay ? 'Guided replay' : byId('scenario').selectedOptions[0].textContent;
+    write('story',(replay?'Choose a past week and reveal its outcome. ':description+' ')+(replay?description:descriptions[profile]));
+    cards.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===m));
+      button.querySelector('strong').textContent=number(series[i][end]);
+      button.setAttribute('aria-label', measures[i][0]+', '+series[i][end]+' for '+date(end));
+    });
+    for(const b of document.querySelectorAll('[data-h]')) b.setAttribute('aria-pressed',String(+b.dataset.h===h));
+    byId('replayTools').hidden=!replay;
+    byId('browse').hidden=replay;
+    byId('actualKey').hidden=!after;
+    byId('browse').querySelector('a').hidden=!result;
+    write('target',result ? 'Week ending '+date(result.index) : '');
+    write('point',result ? number(result.pred) : '');
+    write('range',result ? number(result.lo)+' – '+number(result.hi) : '');
+    write('unit',result ? unit : '');
+    write('case','Week '+(caseIndex+1)+' of 16');
+    write('reveal', after?'Hide outcome':'Reveal outcome');
+    write('response', after?'Observed '+result.actual+' '+unit+' for '+date(result.index)+'.':'');
+    write('chartDesc',!result ? byId('withheld').textContent : 'Last observation '+series[m][end]+'. Forecast '+number(result.pred)+' '+unit+' for '+date(result.index)+'. All values are available under weekly values.');
+    write('notify',name+' · '+byId('chartDesc').textContent);
+    chartState={series,end,after,result};
+    audit(r,replay,result,unit);
+    details(r,replay,result,end,series);
+    draw();
+  }
+  function refresh(keep=false) {
+    if(!keep)state.revealed=false;
+    try{ render(); }
+    catch(error){
+      byId('ready').hidden=true;
+      byId('load').hidden=false;
+      write('load','Forecast unavailable. Reset the simulation or reload this page.');
+      console.error(error);
+    }
+  }
+  byId('scenario').onchange=e=>{state.profile=e.target.selectedIndex;refresh();};
+  byId('lookback').onchange=()=>refresh(true);
+  byId('period').oninput=e=>{state.caseIndex=+e.target.value-1;refresh();};
+  byId('reveal').onclick=()=>{state.revealed=!state.revealed;refresh(true);};
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();byId('main').focus();};
+  byId('print').onclick=()=>window.print();
+  for(const b of document.querySelectorAll('[data-h]'))b.onclick=()=>{state.h=+b.dataset.h;refresh();};
+  byId('reset').onclick=()=>{
+    slots=280;
+    Object.assign(state,{m:0,h:2,caseIndex:15,profile:0});
+    byId('scenario').selectedIndex=0;
+    byId('period').value=16;
+    byId('lookback').value=26;
+    for(const panel of document.querySelectorAll('details'))panel.open=false;
+    location.hash='outlook';
+    refresh();
+  };
+  window.addEventListener('hashchange',()=>{loadPreset();refresh();byId('viewTitle').focus({preventScroll:true});window.scrollTo(0,0);});
+  window.addEventListener('resize',draw);
+  window.addEventListener('beforeprint',draw);
+  window.addEventListener('afterprint',draw);
+  refresh();
+})();</script>
+</body></html>

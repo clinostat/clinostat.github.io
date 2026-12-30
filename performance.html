@@ -1,12 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Model performance · Clinostat 0.8</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SBJGEEGFS6gR5DEvd6yMW7JecdgLcJagkuG6FwPTUWM='; script-src 'sha256-qQvZWhzwepe/rukRnaPkzZIdeBvOemWujGQ9I7V0uNY='; base-uri 'none'; form-action 'none'; object-src 'none'">
-<style>*{box-sizing:border-box}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Forecast accuracy · Clinostat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cSZ9Ybt9ze23CDr7ubtenyZtc83FUzZX46ZGfrwwDv0='; script-src 'sha256-xcMOcEDsxmcl1a1EmN1T4VmAC/jTSXnALMqWUs48khc='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
 :root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -22,7 +16,7 @@ a:hover{text-decoration-thickness:2px}
 .wrap{width:min(1190px,91%);margin:auto}
 .mast{background:#fff;border-bottom:1px solid var(--rule)}
 .mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.mastrow{min-height:76px}
+.mastrow{min-height:68px}
 .brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
 .mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
 .mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
@@ -35,33 +29,33 @@ nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal
 .quiet{background:transparent;color:var(--teal)}
 .primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
 .primary:hover{background:#004f47}
-.heading{padding:34px 0 24px;align-items:end}
+.heading{padding:25px 0 14px;align-items:end}
 .kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
 .dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
-h1{font-size:clamp(2.3rem,4.5vw,3.4rem);margin-top:5px}
+h1{font:normal clamp(2.15rem,4.1vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin-top:6px}
 h2{font-size:clamp(1.55rem,2.5vw,2rem)}
 h3{font-size:1.42rem}
 .scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
 .scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
 #metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
-.measure{padding:17px 19px;text-align:left;font-weight:500;color:var(--muted)}
+.measure{padding:13px 18px;text-align:left;font-weight:500;color:var(--muted)}
 .measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
 .measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
 .measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
 .measure canvas{width:46%;min-width:0;height:38px}
 .measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
 .measure[aria-pressed=true] strong{color:#fff}
-.toolbar{margin:32px 0 7px}
+.toolbar{margin:22px 0 4px}
 .seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
 .seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
 .seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
 .seg button:hover{color:var(--teal)}
 .context,.caution{color:var(--muted);font-size:.91rem}
-.context{margin-bottom:18px}
-.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr);gap:18px}
+.context{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);gap:18px}
 .card{padding:clamp(18px,2vw,28px)}
 .plot{display:flex;flex-direction:column}
 .plothead{align-items:start}
@@ -70,7 +64,7 @@ h3{font-size:1.42rem}
 .range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
 .range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
 #visual{position:relative;margin:16px 0 7px}
-#chart{height:238px;display:block;width:100%}
+#chart{height:clamp(215px,27vh,330px);display:block;width:100%}
 .tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
 .key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
 .key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
@@ -141,305 +135,160 @@ footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule)
  footer.wrap{gap:8px}
 }
 @media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
-.safety{font-size:.91rem;line-height:1.6;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#e3efea}
-.safety a{white-space:nowrap}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:normal}
 #withheld{font-size:.98rem;line-height:1.6}
 @media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
-
-.site{background:#f9faf6}
-.site .mast{background:#f9faf6;border:0}
-.about{font-size:.95rem;text-decoration:none}
-.about span{font-size:1.2rem;margin-left:6px}
-.hero{background:#0b3235;color:white;overflow:hidden}
-.heroGrid{display:grid;grid-template-columns: 1fr 1.1fr;gap:7%;align-items:center;min-height:520px;padding-block:64px}
-.hero .kicker{color:#9ae2c5}
-.hero h1{font:normal clamp(3.1rem,5.5vw,5.65rem)/1.03 Georgia,serif;letter-spacing:-.052em;max-width:12ch;margin:26px 0 21px;text-wrap:initial}
-.hero em{color:#b7f5db;white-space:nowrap}
-.heroGrid>div>p{font-size:1.07rem;line-height:1.68;color:#d7e7e2;max-width:49ch}
-.hero .primary{background:#c2f4d7;color:#103837;margin-top:31px;padding:14px 20px}
-.hero .primary:hover{background:white}
-figure{margin:0;min-width:0}
-figcaption,.ends,#readout{display:flex;justify-content:space-between;gap:5px 15px;flex-wrap:wrap;align-items:baseline}
-figcaption{font-size:1.14rem;font-weight:600}
-figcaption span:last-child,.ends{font-size:.8rem;color:#b6d2cd;font-weight:400}
-#canvasBox{margin-top:18px}
-#waves{display:block;width:100%;height:228px;touch-action:pan-y}
-#cursor{width:100%;margin:-7px 0 -6px;accent-color:#f8cb7a}
-#readout{margin:15px 0 0;padding-top:11px;border-top:1px solid #386062;font-size:.95rem;font-variant-numeric:tabular-nums}
-#readout strong{color:#ffda89}
-.hero details{font-size:.83rem;color:#d0e5e1;border:none}
-.hero summary{color:#a7dbc9;font-weight:500;padding:10px 0}
-.site section{padding:58px 0;border-bottom:1px solid var(--rule)}
-.site section:last-child{border:0}
-.site section h2{font:normal clamp(2.1rem,3.7vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
-.site section p{max-width:86ch;color:#3a5354;line-height:1.68}
-.site section .lead{font-size:1.07rem;margin-bottom:26px;max-width:74ch}
-.site section .footnote{font-size:.91rem;margin:17px 0;max-width:110ch}
-.site section details{margin-top:14px}
-.site section details p{padding-bottom:1.1em}
-.site section details+details{margin:0}
-.scrollbox{overflow:auto;border-radius:12px;border:1px solid var(--rule)}
-.site table{background:white;font-size:.93rem}
-.site td,.site th{text-align:right;vertical-align:middle;padding:18px 14px}
-.site tr:last-child td{border-bottom:none}
-.site th{font-size:.83rem;background:#eef3ee}
-.site td:first-child,.site th:first-child{text-align:left}
-.site td:first-child{font-weight:600}
-.site td:nth-child(5){font-weight:700}
-.good{color:#006958}
-.poor{color:#9f4013}
-.compare{padding:28px;background:#fff;border:1px solid var(--rule);border-radius:18px;display:grid;grid-template-columns:1fr 1.35fr;gap:6%}
-.compare>div{min-width:0}
-.compare label{font-size:.86rem;font-weight:500;display:block}
-.compare select{display:block;width:100%;margin:4px 0 17px;padding:11px}
-.compare .audit{padding-top:13px}
-.compare .line{overflow-wrap:anywhere}
-.compare .footnote{margin-bottom:0!important}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0}
-.columns h3{margin:12px 0;font-size:1.26rem}
-.columns>div{border-top:3px solid #239c82}
-.columns p{font-size:.97rem}
-@media(max-width:930px){
- .heroGrid{gap:4%;padding-block:46px}
- .hero h1{font-size:clamp(2.72rem,5.8vw,3.5rem)}
- .heroGrid>div>p{font-size:1rem}
- .site td,.site th{padding:10px}
+:root{--ink:#10383a;--rule:#d6e2de;--paper:#f6f8f4;--muted:#496364}
+.mast{background:#0a3437;border-bottom:0}.mast .brand,.mast nav a:hover,.mast nav a[aria-current]{color:white}
+.mast .brand{font-size:1.45rem}.mast .mark i{background:#99e6bf}.mast .mark i:nth-child(3){background:#50c29a}
+.mast nav a{color:#c7dcd7;font-size:.93rem;letter-spacing:.005em}.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:#9fe9bf}
+.mast .quiet{color:#eefff9;border:1px solid #578082;padding:6px 13px;min-height:37px}.mast .quiet span{font-size:1.05rem;line-height:1}
+.mast :focus-visible,.capacity :focus-visible{outline-color:#ffd691}
+nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-top:8px;max-width:72ch;font-size:1rem}
+.scenario{display:flex;align-items:center;gap:10px;padding-bottom:2px;font-weight:600}
+.scenario select{margin:0;min-width:194px;font-size:.95rem}
+.snapshot{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:560;margin-bottom:9px;color:var(--muted)}
+.snapshot:after{content:'';height:1px;flex:1;background:var(--rule)}
+.measure,.card{box-shadow:0 2px 4px #14333704;border-radius:14px}
+.measure:hover{border-color:var(--teal);box-shadow:0 3px 10px #1433370d}
+.measure[aria-pressed=true]{border-color:#0d4341;background:#0d4341}
+.measure strong{font-weight:650;font-size:1.7rem}.measure .line{margin-top:3px}
+.measure>span{font-weight:600;font-size:.925rem}
+.safety{background:transparent;color:#56655e;padding:0;font-size:.835rem;line-height:1.55}
+.safety strong{color:#73491d}.rail{display:grid;align-content:start;gap:14px;min-width:0}
+.capacity{background:#0c4142;color:#fff;padding:20px 23px}
+.capacity h3{font-size:1.45rem;margin:4px 0 12px}.capacity .mini{color:#b3edce;font-size:.69rem}
+.slots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slots button{padding:6px 14px;color:#f2fcf5;background:none;border-color:#6d9690;min-height:37px}
+.slots button[aria-pressed=true]{color:#163b37;background:#b5f4d1;border-color:#b5f4d1}
+.slots span{font-size:.88rem;margin-left:4px}
+#gap{font-weight:600;color:#e1fbec;margin:13px 0 3px;line-height:1.28;font-size:1.06rem;letter-spacing:-.01em}
+.capacity p{font-size:.89rem;line-height:1.4;color:#def0ed}.capacity .assume{margin-top:10px;color:#c8e2de;font-size:.8rem}
+.audit{padding:22px}.audit h3{font-size:1.24rem;margin:7px 0 12px}.audit progress{height:8px;margin:6px 0 11px}
+.audit p,.audit .line{font-size:.855rem}.audit p{margin-top:9px;line-height:1.46}
+#calibration{margin-top:14px;padding-top:14px}.blocks{gap:4px;margin:10px 0}.blocks i{height:13px}
+#calibration b{font-size:.92rem}.grid{align-items:start}.show-slots .plot{align-self:stretch}.show-slots #visual{margin-block:auto;padding-top:9px}
+.show-slots #chart{height:clamp(235px,25vw,315px)}
+#rescue,.again{display:inline-block;margin-top:12px;align-self:flex-start}.again{font-size:.92rem}.key{margin-top:8px}
+#response{font-weight:600}.caution,.host{font-size:.84rem}.participant{padding:11px 15px;border:1px solid #b7d9cd;background:#e8f5ed;border-radius:10px;font-size:.9rem;margin-bottom:15px}
+.prose{padding:clamp(18px,4vw,48px)}.prose p{line-height:1.67}.prose h3{font-size:1.25rem}
+.prose h2{font-size:1.47rem;margin:32px 0 10px}.prose h2:first-child{margin-top:0}
+.secondary{color:#b8e3d4}.mast .secondary{color:#b8e3d4;text-decoration:none;font-size:.9rem}
+.eyebrow{font-size:.8rem;color:#4c6568;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.report{max-width:1020px;margin:28px auto 30px}.report h1{margin:13px 0 8px}
+.report .intro{font-size:1.08rem;margin:10px 0 25px;line-height:1.55;max-width:68ch}
+.report .card{margin-top:14px}.report h2{font-size:1.45rem}.report .card>p{margin:12px 0;font-size:1rem;line-height:1.55;max-width:79ch}
+.report h3{font-size:1.13rem;margin:22px 0 9px}
+.report .foot{color:#4b6666;font-size:.88rem!important}.report p.foot:last-child{margin-bottom:0}
+.report .row{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row label{font-size:.89rem;font-weight:600}.row select{margin-left:10px}
+.report details{margin-top:20px}.report details+details{margin-top:0}
+.report details p{padding:0 0 13px;max-width:78ch;color:#324e51}.report details p+p{margin-top:0}
+.report table{font-variant-numeric:tabular-nums}.report th{background:#edf5f1;color:#314e4c}
+.report td:first-child{font-weight:600}.report select{max-width:100%}.report a{overflow-wrap:anywhere}
+.report td,.report th{font-size:.915rem;padding:14px 10px}.report button.primary{font-size:1rem}
+.report .primary{display:inline-block;margin-top:10px}
+.linkrow{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px}.kicker{letter-spacing:1.22px}
+@media(max-width:930px){.rail{grid-template-columns:1fr 1fr}.rail .audit:only-child,.capacity[hidden]+.audit{grid-column:1/-1}
+.heading{align-items:start;gap:12px}.heading>div{flex:1;min-width:min(390px,100%)}.heading h1{font-size:2.45rem}
+.scenario{align-self:end}.show-slots #chart{height:248px}
 }
-@media(max-width:760px){
- .heroGrid,.columns,.compare{grid-template-columns:1fr;gap:22px}
- .heroGrid{padding-block:36px}
- .hero h1{font-size:clamp(2.5rem,10.6vw,3.8rem);margin:20px 0}
- .site section{padding:35px 0}
- .compare{padding:17px;gap:7px}
- .site table{min-width:735px}
- .site .scrollbox:before{content:'Scroll across to see all scores →';font-size:.8rem;display:block;padding:10px;color:var(--muted)}
- #waves{height:182px}
- .hero .primary{margin-top:21px}
- .hero figure{margin-top:14px}
- .columns{gap:16px}
+@media(max-width:760px){.mastrow{padding-top:12px;gap:5px}.mast nav{order:3;flex-basis:100%;gap:8px;justify-content:space-between}
+.mast nav a{font-size:.86rem}.rail{grid-template-columns:1fr}.measure>span{font-size:.83rem}
+.wrap{width:92%}.heading{padding-top:20px}.heading h1{font-size:2.18rem}.intro{font-size:.94rem;line-height:1.4}
+.snapshot{font-size:.77rem}.scenario{flex-basis:100%;width:100%;display:flex}.scenario select{margin:0;width:auto;flex:1;min-width:0}
+.safety{font-size:.8rem;margin:0 0 14px}.measure{padding:11px}.measure strong{font-size:1.43rem}
+.grid{gap:13px}.capacity,.audit,.card{padding:17px}
+#chart,.show-slots #chart{height:209px}
+.plothead{align-items:center}.big{font-size:.87rem}.big strong{font-size:2.2rem;display:block}
+.range{max-width:48%;font-size:.78rem;padding:8px}.range b{font-size:1rem}
+.mini{font-size:.66rem;letter-spacing:.06em}.plothead>div:first-child{max-width:51%}
+.lower{margin-top:15px;padding-top:12px}.lower a{margin-left:0}.report .row label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report select{margin-left:0}
+.report .data,.report .data tbody,.report .data tr{display:block;min-width:0}
+.report .data thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.report .data tr{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0}
+.report .data td{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:.87rem;text-align:right}
+.report .data td:not(:first-child):before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
+.report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
 }
-@media print{.hero{print-color-adjust:exact}.heroGrid{display:block}.site .scrollbox,.site table{min-width:0}.site td,.site th{padding:4px;font-size:10px}.site section{break-inside:avoid}.site .scrollbox:before{display:none}}
-
-.period{display:flex;align-items:center;gap:14px 30px;margin:18px 0 22px}
-.period label{display:block;font-size:.9rem;font-weight:600}
-.period select{display:block;max-width:100%;margin-top:6px}
-.period #periodNote{font-size:.92rem;max-width:56ch}
-@media(max-width:860px){
- .period{display:block}
- .period #periodNote{margin-top:10px}
- .site .scrollbox{border:none;border-radius:0}
- .site .scrollbox:before{display:none}
- .site table,.site tbody,.site tr{display:block;min-width:0;background:none}
- .site thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .site tr{margin:0 0 12px;border:1px solid var(--rule);border-radius:13px;overflow:hidden}
- .site td{display:flex;justify-content:space-between;background:white;gap:6px;padding:8px 13px}
- .site td:first-child{background:#e6f1eb;padding:12px 13px}
- .site td:not(:first-child):before{content:attr(data-label);color:var(--muted);text-align:left;font-weight:400}
- .site td:last-child{flex-wrap:wrap}
-}
-@media(max-width:365px){.site nav a{font-size:.82rem}.site nav{gap:10px}.site .hero h1{font-size:2.3rem}}
-
-.jump{display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap}
-.jump a:not(.primary),.hero .limit a{color:#b7f5db}
-.heroGrid>div>.limit{margin-top:18px;font-size:.85rem;line-height:1.55;color:#c8e1db}
-#about p+p{margin-top:16px}
-@media(max-width:760px){.hero h1{margin-block:15px}.heroGrid>div>.limit{margin-top:12px}}
-
-.site .jump{margin-top:22px}
-.hero .jump{margin-top:0}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(22px,6vw,88px);margin:27px 0}
-.paths>div{border-top:2px solid #218574;display:flex;flex-direction:column;align-items:flex-start;padding:20px 0}
-.paths h3,#clinic{font-size:1.32rem;margin:0 0 .6rem;letter-spacing:-.02em}
-.paths h3 small{display:inline-block;font-size:.83rem;color:var(--teal);font-weight:600;padding-left:.4em;letter-spacing:0}
-.paths p{flex:1;margin:0 0 16px;max-width:50ch!important}
-.paths a{display:inline-block;padding:8px 0}
-.creator{display:grid;grid-template-columns:1fr 2.3fr;gap:25px;align-items:start}
-.creator .kicker{max-width:30ch;line-height:1.7;margin-top:6px}
-.creator blockquote{margin:0;font:normal clamp(1.55rem,2.6vw,2.4rem)/1.37 Georgia,serif;letter-spacing:-.021em;color:#164e45;max-width:42ch}
-.reportintro{padding-top:44px;border-bottom:1px solid var(--rule)}
-.reportintro h1{font:normal clamp(2.4rem,5vw,4.3rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:18px 0}
-.reportintro .safety{margin:22px 0 26px}
-#clinic{margin:36px 0 10px}
-.help{margin:0 0 22px}
-.site .compare .audit p.good{color:#006354}
-.site .compare .audit p.poor{color:#963e17}
-.site .compare .audit p:first-of-type{font-weight:600}
-.site .compare .audit p+p{margin-top:10px;font-size:.92rem}
-.site .compare .line span{min-width:0}
-.site footer a,.site .wrap a{overflow-wrap:anywhere}
-.site .hero :focus-visible{outline-color:#ffdc85}
-@media(max-width:760px){
- .paths,.creator{grid-template-columns:1fr;gap:12px}
- .paths>div{padding:16px 0 10px}
- .paths{margin:18px 0}
- .creator .kicker{max-width:none}
- .reportintro{padding-top:26px}
- .site .mastrow nav{order:3;flex-basis:100%;justify-content:space-between;gap:6px}
- .site .mastrow{padding-top:12px;gap:5px}
- .site .compare .line{gap:6px}
-}
-@media(max-width:365px){.site .mastrow nav a{font-size:.8rem}.site .mastrow .about{font-size:.86rem}}
-
-.site .creator h2.kicker{font:700 .78rem/1.65 'Segoe UI',sans-serif;letter-spacing:.1em;margin:5px 0}.creator blockquote+p{margin-top:18px}.site section #clinic+p{margin-bottom:14px}.site section details+h3{margin-top:32px}
-</style>
-</head>
-<body class="site">
-<a class="skip" href="#top">Skip to main content</a>
-<header class="mast">
- <div class="wrap mastrow">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
-  <nav aria-label="Research"><a href="#results">Results</a><a href="#benchmark">Compare</a><a href="#method">Methods</a></nav>
-  <a class="about" href="studio.html">Simulator <span>↗</span></a>
- </div>
-</header>
-<main id="top"><div class="wrap">
- <div class="reportintro"><div class="kicker"><a href="index.html">Clinostat</a> &nbsp; / &nbsp; Research 0.8</div>
- <h1>Model performance</h1>
- <p>Here’s how often our estimates came close, where they fell short and what we still need to test.</p>
- <p class="safety">Historical research only. Never use these results for care, staffing, scheduling or purchases. <a href="privacy.html">Safety &amp; privacy</a></p></div>
-  <section id="results">
-   <div class="kicker">Historical evaluation &nbsp; / &nbsp; 2025–26</div>
-   <h2>Hospital forecast errors</h2>
-   <p class="lead">Each case is one location and week for the task shown. Error is the average distance between the estimate and the reported value. Smaller is better. These state-level tests reuse weeks from model development. <a href="#clinic">See the separate fictional clinic tests.</a></p>
-   <noscript><p>JavaScript is needed for interactive tables. <a href="results.csv">Download study results (CSV)</a>.</p></noscript><div class="period"><label>Evaluation period <select id="period"><option value="all">Full historical sample</option><option value="late">From July 4, 2026</option><option value="peak">Highest 10% of observed values</option></select></label><p id="periodNote" role="status"></p></div><div class="scrollbox" role="region" aria-label="Forecast error comparison" tabindex="0">
-   <table><thead><tr><th>Measure</th><th>Cases</th><th>Simple rule</th><th>v0.7</th><th>v0.8</th><th>Change in error vs v0.7</th><th>Coverage of 90% range</th></tr></thead>
-   <tbody></tbody></table>
-   </div>
-   <p class="footnote">Occupancy uses percentage points. Flu uses weekly admissions per 100,000 people. The simple rule uses the most recent value for flu and the nowcast, and a four-week mean for the other rows. The one-week occupancy estimate describes a Wednesday that had passed by Friday’s assumed release. A nowcast gives no advance warning.</p>
-   <details><summary>What counts as an improvement?</summary>
-    <p>The change compares average error with version 0.7. Lower means a smaller miss. Coverage shows how often actual values fell inside the model’s range. Narrow ranges can miss too often. Wide ranges can include almost everything while offering little precision.</p>
-    <p>Clinostat 0.8 combines regional and national growth with the previous boosted flu model. For occupancy, it blends calendar-aware regression with the existing ensemble. We tuned these choices on reused history, including the period shown. We also widened the flu ranges after seeing earlier misses. These estimates need a fresh season of evaluation.</p><p>With all the weeks included, resampling groups of consecutive weeks gave a range of improvements that crossed zero for every measure. Five-week flu error improved in 17 of 53 weeks, with many ties. The overall gain may be sensitive to the season.</p>
-   </details>
-  </section>
-  <section id="benchmark">
-   <div class="kicker">Archived forecasts &nbsp; / &nbsp; CDC FluSight archive</div>
-   <h2>Compare the same flu weeks</h2>
-   <p class="lead">In the autumn sample, Clinostat had lower average error than 24 of 37 models at four weeks and 17 of 40 at five weeks among models with all matching forecasts. The best observed entries were Georgia Tech at four weeks and NU-EMBERS at five. Clinostat’s error was 18.3% and 43.5% higher, respectively. </p>
-   <p class="help" id="compareHelp">Choose a forecast from the CDC FluSight archive. The first group covers all eligible locations and weeks. For the second group, only some match, so Clinostat’s score can change too. The forecast horizon counts weeks from Clinostat’s last observation.</p>
-   <div class="compare">
-    <div><label>Forecast horizon<select id="lead"><option value="4">4 weeks</option><option value="5">5 weeks</option></select></label>
-    <label>Compare with another model<select id="peer" aria-describedby="compareHelp"></select></label>
-    <p class="footnote" id="sample"></p></div>
-    <div class="audit" id="comparison" role="status"><noscript>Enable JavaScript for the comparison controls or open the <a href="benchmark.csv">archived scores (CSV)</a>.</noscript></div>
-   </div>
-   <p class="footnote">The hub deadline came five days after Clinostat’s assumed data release. Lead times here count from Clinostat’s last observation. The hub labels these horizons two and three. This check scores point estimates using mean absolute error. CDC’s official evaluation uses a different score that includes uncertainty.</p>
-   <p class="footnote">On the same 182 four-week cases, Clinostat missed by 1.173 admissions per 100,000 on average. The CDC ensemble missed by 1.135 at an earlier deadline and 1.041 at the later one. The gap was smaller with the earlier deadline.</p>
-   <details><summary>Why results can change from one season to the next</summary>
-    <p>States in the same week can experience the same surge. Hundreds of state observations may span only a few distinct weeks. Comparing many methods and choosing a winner afterward can overstate the advantage. The strongest entry on these weeks may fall behind in a new season.</p>
-    <p>Clinostat’s earlier four-model comparison included development data. Only one later week was common to all four. This comparison focuses on the later autumn period and reports missing submissions for each model.</p>
-   </details>
-  </section>
-  <section id="method">
-   <div class="kicker">Research design</div>
-   <h2>How the tests work</h2>
-   <div class="columns">
-    <div><h3>Follow the calendar</h3><p>Use initial reports to build the forecast. As each week arrives, train only on outcomes already available. Score against a frozen set of revised observations. Check reporting gaps before counting a case.</p></div>
-    <div><h3>Compare with a simple rule</h3><p>Compare each candidate with a recent observation or a four-week average. A recent average can be hard to beat when a series is stable. Test small changes against both that rule and the previous version.</p></div>
-    <div><h3>Check uncertainty</h3><p>A forecast can get the average closer while underestimating the chance of a large miss. Check range width, coverage and the size of errors outside the range, especially during abrupt changes.</p></div>
-   </div>
-   <h3 id="clinic">Tara Clinic and the study builder</h3>
-<p><strong>On Tara Clinic’s own examples, v0.7 was closer in 43 of 60 settings.</strong> Version 0.8 was closer in 17. We ran both engines on the simulator’s fictional histories. The older model used no extra variables. Its study builder normally generates different examples.</p>
-   <p class="footnote">We compared average absolute errors over 16 replay weeks for each combination of five scenarios, four measures and three forecast horizons. All settings counted, even when a future estimate was withheld. Weeks overlap and scenarios share patterns. These are illustrative comparisons.</p>
-   <details><summary>Which measures improved at Tara Clinic?</summary>
-   <p>Across the 15 settings for each measure, version 0.8 lowered average error by 2.02% for visit requests. Error rose 3.55% for completed visits, 5.37% for staff hours and 2.81% for supply use. A few large errors can change an average even when a model wins fewer settings.</p>
-   <p><a download="Tara-Clinic-replays.csv" href="data:text/csv;base64,cHJlc2V0LG1lYXN1cmUsd2Vla3NfYWhlYWQsbWF0Y2hlZF90YXJnZXRzLG1hZTA3LG1hZTA4LGNvdmVyYWdlMDcsY292ZXJhZ2UwOCx2MDhfbG93ZXIsZGlzcGxheTA4DQpSZWd1bGFyIGFjdGl2aXR5LFZpc2l0IHJlcXVlc3RzLDEsMTYsOC4xNjA4Mzg3MDc3MDA5MDgsOS43MzU3NDAwODYzNTMzMDMsMC45Mzc1LDAuODc1LDAsMA0KUmVndWxhciBhY3Rpdml0eSxWaXNpdCByZXF1ZXN0cywyLDE2LDEwLjY3NzEyNzUyMTU0OTY0MywxMS44NTkxMTE0MjAyMDI3MiwxLDAuODc1LDAsMQ0KUmVndWxhciBhY3Rpdml0eSxWaXNpdCByZXF1ZXN0cyw0LDE2LDExLjExNjg4NTgzOTQwODc0NSwxNC4xNjYzNDIwMjczMjc2NDgsMSwwLjkzNzUsMCwwDQpSZWd1bGFyIGFjdGl2aXR5LENvbXBsZXRlZCB2aXNpdHMsMSwxNiwxMi4wNzk3NjUzNjQxNzY4MDYsMTIuMTQxNDA3Mjg0NDA4NDE0LDEsMC45Mzc1LDAsMQ0KUmVndWxhciBhY3Rpdml0eSxDb21wbGV0ZWQgdmlzaXRzLDIsMTYsOS45MDkyMTYzOTgwMjA2NzcsMTEuMjYyMDM1NDkwNjY5NjAyLDEsMC44MTI1LDAsMA0KUmVndWxhciBhY3Rpdml0eSxDb21wbGV0ZWQgdmlzaXRzLDQsMTYsMTIuMDU2NjMwNjUxOTAzNzA4LDEyLjgyODA1ODQyMDA2MzAzLDEsMC45Mzc1LDAsMQ0KUmVndWxhciBhY3Rpdml0eSxTdGFmZiBob3VycywxLDE2LDEzLjAyNzg5NzM1NDA0OTgxLDE0LjAwNjM1MDM3MDA4MzYzOCwxLDAuODc1LDAsMQ0KUmVndWxhciBhY3Rpdml0eSxTdGFmZiBob3VycywyLDE2LDEyLjYyMDY5OTM3Mjk3MDU0OSwxMi43MzAwMjE3ODI4Mzc1NiwxLDEsMCwxDQpSZWd1bGFyIGFjdGl2aXR5LFN0YWZmIGhvdXJzLDQsMTYsMTQuNjEzMTEyMjk0NTQ5MTksMTUuOTg0NjE4NDQwMTQ1MzY1LDEsMSwwLDENClJlZ3VsYXIgYWN0aXZpdHksU3VwcGxpZXMgdXNlZCwxLDE2LDIwLjkyNTM5MjY0MTE2Njk4NywyMi4yMzIyMzc5OTY0ODU0LDEsMC44NzUsMCwxDQpSZWd1bGFyIGFjdGl2aXR5LFN1cHBsaWVzIHVzZWQsMiwxNiwyMC45ODEzNDA1MzQzMjU0LDE5LjY0NjUyNjg3MzE4OTA5NiwxLDAuOTM3NSwxLDENClJlZ3VsYXIgYWN0aXZpdHksU3VwcGxpZXMgdXNlZCw0LDE2LDIwLjk4MzY3MTg4NTI2NzA4LDI0LjUyODQ5Njk1MjU4MDEyNCwxLDAuODc1LDAsMQ0KU2Vhc29uYWwgcGVhayxWaXNpdCByZXF1ZXN0cywxLDE2LDguNzIzMzUzNTYyNDg3ODY2LDEwLjMxMTczODg1NjM4MzU0OSwxLDAuODc1LDAsMQ0KU2Vhc29uYWwgcGVhayxWaXNpdCByZXF1ZXN0cywyLDE2LDkuMjQ1NDg3NTQ3OTA5OTM5LDE0LjY1NDEzMTI3MzY5NzE0MywxLDAuNzUsMCwwDQpTZWFzb25hbCBwZWFrLFZpc2l0IHJlcXVlc3RzLDQsMTYsOS45MzAyNzU3MTU5ODE1MiwxMy40ODkzMDA5OTAzNjM5NTgsMSwwLjkzNzUsMCwwDQpTZWFzb25hbCBwZWFrLENvbXBsZXRlZCB2aXNpdHMsMSwxNiwxNC4wNzUzODkwNTk0NDk0NjUsMTIuOTE0Mzk3NzczNzE2NzgsMC45Mzc1LDAuODc1LDEsMQ0KU2Vhc29uYWwgcGVhayxDb21wbGV0ZWQgdmlzaXRzLDIsMTYsMTAuNTQ1OTAwMTY3OTgwNzk5LDEyLjExNzkxMzkzOTA3NTU0NCwxLDAuODc1LDAsMQ0KU2Vhc29uYWwgcGVhayxDb21wbGV0ZWQgdmlzaXRzLDQsMTYsOS43MjUzNDY2NjQ5NzcyMzgsMTIuNDQxMjM0OTA3MDczNDg4LDEsMSwwLDENClNlYXNvbmFsIHBlYWssU3RhZmYgaG91cnMsMSwxNiwxNC4xNDQ3MzYxOTkxMDI5OTcsMTMuODE2MDA5OTk0NjE4ODY3LDEsMC44MTI1LDEsMA0KU2Vhc29uYWwgcGVhayxTdGFmZiBob3VycywyLDE2LDEyLjE5MjM3MTQ3MDc0MzIwOCwxMy4wODU0ODgzNDUyMTgzNDgsMSwwLjkzNzUsMCwxDQpTZWFzb25hbCBwZWFrLFN0YWZmIGhvdXJzLDQsMTYsMTMuMjY4MDE2NzA5MjA4MjA0LDE0LjUxMTAyMDAxNzk1NjIxNiwxLDAuOTM3NSwwLDENClNlYXNvbmFsIHBlYWssU3VwcGxpZXMgdXNlZCwxLDE2LDIwLjE2MjI2ODk2MjM4MzU5MiwyMi45MTEwMDQ0MzQ2NzgyMTIsMSwwLjc1LDAsMA0KU2Vhc29uYWwgcGVhayxTdXBwbGllcyB1c2VkLDIsMTYsMjEuMTgyMzI5MDk5NTE1OTU0LDIyLjQxMDI4NzkwMjg0MTI0NCwxLDAuOTM3NSwwLDENClNlYXNvbmFsIHBlYWssU3VwcGxpZXMgdXNlZCw0LDE2LDIxLjA5Mzc0MzQ1MjgzNDg0LDI1LjQyMzE5NjA5NTEzNDEwNiwxLDAuODc1LDAsMQ0KVW5leHBlY3RlZCBqdW1wLFZpc2l0IHJlcXVlc3RzLDEsMTYsMTMuOTc3MzIxMjk2NTYxNzAxLDE1Ljg0Mjg1NDAzNTk4MDUyMywwLjg3NSwwLjgxMjUsMCwwDQpVbmV4cGVjdGVkIGp1bXAsVmlzaXQgcmVxdWVzdHMsMiwxNiwxNy4yMjQyNDUwMzI4MzkzNzcsMTguNzQ3MjE0MjM4NzMyNzQsMC45Mzc1LDAuODEyNSwwLDANClVuZXhwZWN0ZWQganVtcCxWaXNpdCByZXF1ZXN0cyw0LDE2LDE2LjgzOTMyNTY3MDM5MDU2NSwxOS4zOTc5MTE2MTE0MzI1ODcsMC45Mzc1LDAuODc1LDAsMQ0KVW5leHBlY3RlZCBqdW1wLENvbXBsZXRlZCB2aXNpdHMsMSwxNiwxNy4xNDQyMDUxMjc4OTA0NzMsMTcuMDIzNDk3NjUyMDcyMzg2LDAuOTM3NSwwLjg3NSwxLDENClVuZXhwZWN0ZWQganVtcCxDb21wbGV0ZWQgdmlzaXRzLDIsMTYsMTUuNTI4Mjc2Mzc0MzA5NDU4LDE2LjY5MDUwODUzMTQwNzQ2NywwLjkzNzUsMC43NSwwLDANClVuZXhwZWN0ZWQganVtcCxDb21wbGV0ZWQgdmlzaXRzLDQsMTYsMTYuMDkzMzY3NzQ3NTE0NzgzLDE3LjE2MTgyOTEzMjQyMzYzLDAuOTM3NSwwLjg3NSwwLDENClVuZXhwZWN0ZWQganVtcCxTdGFmZiBob3VycywxLDE2LDE0Ljk1NDE3OTY3MzEyMDc3MywxNS42OTEyMzY1MTY0NzU2MjcsMC45Mzc1LDAuODEyNSwwLDANClVuZXhwZWN0ZWQganVtcCxTdGFmZiBob3VycywyLDE2LDE1LjY4MzE5OTM3Mjk3MDU0OSwxNS4zMDMwMzYxOTA3NjA1NzIsMC45Mzc1LDAuOTM3NSwxLDENClVuZXhwZWN0ZWQganVtcCxTdGFmZiBob3Vycyw0LDE2LDE2Ljg4OTQzMTYyODgwNzA0LDE3LjgwNjg3MzEzOTY2MjI1NSwwLjkzNzUsMC45Mzc1LDAsMQ0KVW5leHBlY3RlZCBqdW1wLFN1cHBsaWVzIHVzZWQsMSwxNiwyNy40MjEyODc2MDgyNjU2MywyOC42MDQzMzY3MzI1NzkyMTcsMC45Mzc1LDAuODEyNSwwLDANClVuZXhwZWN0ZWQganVtcCxTdXBwbGllcyB1c2VkLDIsMTYsMjcuMDkxNTczMTA0MTA4NzA4LDI3Ljc5NzA2NDcwNjcyOTUxNSwwLjkzNzUsMC44NzUsMCwxDQpVbmV4cGVjdGVkIGp1bXAsU3VwcGxpZXMgdXNlZCw0LDE2LDI2LjgwODcxOTAyMjYxMDE3LDMwLjM1MzIwMjM1MzQwMDg5MiwwLjkzNzUsMC44MTI1LDAsMA0KU3RlYWR5IGdyb3d0aCxWaXNpdCByZXF1ZXN0cywxLDE2LDEwLjgzODEzNTkyNzkxMzE3NSwxMi4xMTQxMDA2NTcyOTM3NTgsMSwwLjg3NSwwLDENClN0ZWFkeSBncm93dGgsVmlzaXQgcmVxdWVzdHMsMiwxNiwxNC41NDc2Mjk1MDE4MTkyNzYsMTUuNjcyMzczNDI0NTIyMzEzLDEsMC45Mzc1LDAsMQ0KU3RlYWR5IGdyb3d0aCxWaXNpdCByZXF1ZXN0cyw0LDE2LDE4LjUzMzM1ODE5MDgwNTYzMiwyMy4xNDE5OTA4MTc2ODM3MywxLDEsMCwxDQpTdGVhZHkgZ3Jvd3RoLENvbXBsZXRlZCB2aXNpdHMsMSwxNiwxNi4xMjUyNzA2MDYyNTc3OTMsMTYuMzE5OTA4MDkxOTE0NSwxLDAuODc1LDAsMQ0KU3RlYWR5IGdyb3d0aCxDb21wbGV0ZWQgdmlzaXRzLDIsMTYsMTUuMTg2NDk5NDEzODE5NDE2LDE1LjE0NTQ1NzU5MjI5MDQ2NCwxLDAuOTM3NSwxLDENClN0ZWFkeSBncm93dGgsQ29tcGxldGVkIHZpc2l0cyw0LDE2LDE3LjQ2MDg5OTU4MTg4OTA2NiwyMi4xOTA2NDAwNTc5MDcyMzUsMSwwLjkzNzUsMCwxDQpTdGVhZHkgZ3Jvd3RoLFN0YWZmIGhvdXJzLDEsMTYsMTguNzM3NzQ1OTE3NDA4MDgsMTcuMzI1NTY5MzAyMzkyNjk3LDAuOTM3NSwwLjkzNzUsMSwxDQpTdGVhZHkgZ3Jvd3RoLFN0YWZmIGhvdXJzLDIsMTYsMTcuMTkyNTQ0Mjc2ODc3MzI4LDE2LjgwMzQzMzcxMzg5NDA5OCwxLDAuOTM3NSwxLDENClN0ZWFkeSBncm93dGgsU3RhZmYgaG91cnMsNCwxNiwyNC40NjQ0NzQ0MzU3NDU4NCwyNi42MDc1ODMzMjcwNTUyNjYsMC45Mzc1LDAuOTM3NSwwLDENClN0ZWFkeSBncm93dGgsU3VwcGxpZXMgdXNlZCwxLDE2LDI1LjM5NDUwNjIwMjA3MDE0NywyNS43NjY2ODAxMDE1MzU5OTMsMSwwLjc1LDAsMA0KU3RlYWR5IGdyb3d0aCxTdXBwbGllcyB1c2VkLDIsMTYsMjcuMDIzOTQwMjg5NDc2MjI2LDIzLjgyMzA2NjgzNzM0NDE3NSwxLDAuOTM3NSwxLDENClN0ZWFkeSBncm93dGgsU3VwcGxpZXMgdXNlZCw0LDE2LDM1LjEwMTUyODc4NDU4MzQ0LDM3LjQzMzcxMDI1NDY5MjkzLDEsMC45Mzc1LDAsMQ0KVGVtcG9yYXJ5IGNsb3N1cmUsVmlzaXQgcmVxdWVzdHMsMSwxNiw0NS44MDU3MzA1NTgyOTYwOSwzNi4zMTM0MDM1NjIzOTk4NTYsMC42ODc1LDAuNzUsMSwwDQpUZW1wb3JhcnkgY2xvc3VyZSxWaXNpdCByZXF1ZXN0cywyLDE2LDc3LjEwNjI3MjU5ODYyOTE1LDUxLjIxOTQ0MjAzODQzNjYwNCwwLjY4NzUsMC43NSwxLDANClRlbXBvcmFyeSBjbG9zdXJlLFZpc2l0IHJlcXVlc3RzLDQsMTYsNDYuNTM0NDEyODI4NTg4Nzg1LDQ2LjEzODIzNzE1MjEwMTEsMC43NSwwLjgxMjUsMSwwDQpUZW1wb3JhcnkgY2xvc3VyZSxDb21wbGV0ZWQgdmlzaXRzLDEsMTYsMzAuMDk4Nzk1Njk1OTEwNjc3LDM1LjcyNDc3OTgxMjYyMzQ4LDAuODEyNSwwLjc1LDAsMA0KVGVtcG9yYXJ5IGNsb3N1cmUsQ29tcGxldGVkIHZpc2l0cywyLDE2LDQ5Ljc0MTQzNzQxNzE2ODM3LDQzLjY2MDY0MDE4MjU2NDA1LDAuNjg3NSwwLjY4NzUsMSwwDQpUZW1wb3JhcnkgY2xvc3VyZSxDb21wbGV0ZWQgdmlzaXRzLDQsMTYsNDEuOTI4ODQ3NjkxOTExNDg2LDQwLjI5NDkyNTI5MjM5ODYzLDAuNzUsMC43NSwxLDANClRlbXBvcmFyeSBjbG9zdXJlLFN0YWZmIGhvdXJzLDEsMTYsMjkuODQ1NTczOTAyNzA2MTU3LDM4LjYyMzkyMzM0NzA5NTY1NSwwLjgxMjUsMC44MTI1LDAsMA0KVGVtcG9yYXJ5IGNsb3N1cmUsU3RhZmYgaG91cnMsMiwxNiw0Mi4yNjc3Mzg2NjYxMDI5Niw0MC42MzA4NTkyMjk3NDA5NSwwLjc1LDAuODEyNSwxLDANClRlbXBvcmFyeSBjbG9zdXJlLFN0YWZmIGhvdXJzLDQsMTYsMzcuNzU4ODM3MTA0NTE5NDY1LDQwLjcyMTY1NzkxNDM0MzU1LDAuODEyNSwwLjc1LDAsMA0KVGVtcG9yYXJ5IGNsb3N1cmUsU3VwcGxpZXMgdXNlZCwxLDE2LDUxLjM0ODYwMDYwMzg0NzQ5LDYxLjczMjM3NDE5NzM3Njg4LDAuODEyNSwwLjc1LDAsMA0KVGVtcG9yYXJ5IGNsb3N1cmUsU3VwcGxpZXMgdXNlZCwyLDE2LDcyLjMyOTk2ODYxNTE2NTc0LDcwLjQxMTQ2MzE0MTE2ODEsMC42ODc1LDAuODEyNSwxLDANClRlbXBvcmFyeSBjbG9zdXJlLFN1cHBsaWVzIHVzZWQsNCwxNiw3OC4xNjE5MTIzMTM2NzQ2Niw2Ni44NjI2NjY0MTE3NDQxOSwwLjY4NzUsMC42ODc1LDEsMA==">Download all 60 comparisons (CSV)</a>. MAE is mean absolute error in the units of each measure. Coverage is the fraction of actual values inside the target range. A 1 in the last two columns indicates lower error for version 0.8 and a displayed forward estimate, respectively.</p>
-   </details>
-   <h3>What happened in the broader test?</h3>
-   <p>Version 0.8 reduced pooled average error by 14.96% versus version 0.7 on 4,608 reserved synthetic forecasts. It lost 134 of 288 runs. Error rose 14.0% for sparse demand. Its 90% range contained 87.6% of outcomes overall in this sample, and only 71.4% when variability jumped. Both clinic tests are separate from the public hospital studies.</p><p class="footnote">That test used eight other families of fictional histories, each 112 weeks long. The pooled error gives larger series more influence. The results cannot establish which tool is better for a particular clinic. <a href="studio.html">Try the simulator</a> or <a href="archive.html#study">open the archived study builder</a>.</p>
-   <details><summary>Source data and further reading</summary>
-    <p>The frozen series ends December 12, 2026. The snapshot flagged stale data and reporting anomalies. We filter for 80–100% reporting, bound occupancy to 0–100% and exclude unavailable cases. Historical observations come from <a href="https://data.cdc.gov/d/rhwp-grxi">initial hospital reports</a> and <a href="https://data.cdc.gov/d/ua7e-t2fy">revised CDC data</a>. The comparison uses the <a href="https://github.com/cdcepi/FluSight-forecast-hub">FluSight archive</a>. Read the <a href="https://www.cdc.gov/flu-forecasting/evaluation/2025-2026-report.html">CDC evaluation</a> for official scores and rules.</p>
-   </details>
-  </section>
-  <section id="files"><h2>Study files</h2><p><a href="results.csv">Hospital study results (CSV)</a> · <a href="benchmark.csv">Flu comparisons (CSV)</a> · <a href="archive.html">Earlier studies and state charts</a></p>
-   <p class="footnote">The comparison file also includes alternative timing checks. The controls above use the rows marked “standard”.</p></section>
- </div>
+@media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}
+.choices,#inputs,.actionrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.choices label{display:block;min-width:0;font-weight:600;color:#385657;font-size:.91rem}
+.choices label:first-child{flex:2;min-width:min(100%,248px)}.choices label+label{flex:1;min-width:146px}
+.choices select{display:block;width:100%;margin-top:6px;border-color:#b8cdc4}
+#facts{font-weight:500;background:#e5f2ed;color:#16493f;margin:20px 0 15px;border-radius:9px;padding:16px 19px}
+.report fieldset{margin:24px 0 14px;padding:0;border:0;min-width:0}
+.report legend{font-weight:600;margin-bottom:12px}
+#inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr));gap:9px}
+#inputs label{display:flex;gap:10px;padding:12px;border:1px solid var(--rule);border-radius:9px;align-items:center;cursor:pointer;font-size:.93rem}
+#inputs label:has(:checked){background:#e3f4eb;border-color:#508378}
+#inputs label:has(:disabled){color:#5a6765;cursor:auto;background:#f4f5f3}
+#inputs input{accent-color:var(--teal);width:19px;height:19px;margin:0}
+.actionrow button.primary{margin:0}.actionrow button:disabled{background:#576b68;cursor:default}
+#message:empty{display:none}#verdict{scroll-margin:15px}.cautionText{color:#904018}
+.report .data{margin-top:18px}.report details .data{margin:0}.report details a{display:inline}
+@media(max-width:580px){.choices label:first-child{flex-basis:100%}.choices select{padding-inline:8px}.report table{max-width:100%}#facts{font-size:.92rem;padding:13px}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><div class="wrap mastrow">  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+<nav aria-label="Main"><a href="index.html#outlook">Forecast</a><a href="index.html#replay">Replay</a><a aria-current="page" href="performance.html">Accuracy</a><a href="index.html#methods">Guide</a></nav>
+<a class="secondary" href="privacy.html">Privacy</a></div></header>
+<main id="main" tabindex="-1" class="wrap report">
+<div class="eyebrow" id="clinic">Tara Clinic &nbsp; / &nbsp; Fictional data</div>
+<h1>How close are the forecasts?</h1>
+<p class="intro">Pick the measure and how far ahead to look. See how far the estimate was from the outcome on average and how often the range included it.</p>
+<div class="safety"><strong>Simulation only.</strong> These tests cannot tell us how accurate a forecast will be at your clinic. Never use for care or operational decisions.</div>
+<section class="card">
+<div class="choices"><label>Measure<select id="measure"><option>Visit requests</option><option>Completed visits</option><option>Staff hours</option><option>Supplies used</option></select></label><label>Weeks ahead<select id="h"><option value="1">1 week</option><option value="2" selected>2 weeks</option><option value="4">4 weeks</option></select></label></div>
+<div id="facts" role="status"></div>
+<noscript>Enable JavaScript to explore the scores or <a href="results.csv">download the accuracy table</a>.</noscript>
+<table class="data"><thead><tr><th>Scenario</th><th>Average error</th><th>Simple rule error</th><th>Inside range</th><th>Next estimate</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="foot">Each row covers 16 past weeks. “Withheld” means the next estimate failed a quality check. We still show its historical errors. Select a scenario to replay one of its weeks.</p>
+</section>
+<section class="card">
+<h2>What to look for</h2>
+<p><strong>Average error</strong> is the mean absolute distance between each estimate and the observed value. Smaller is better. A simple rule, such as using the previous week’s count, can outperform a more complex forecast.</p>
+<p><strong>Inside range</strong> counts how often the actual value fell between the lower and upper estimates. The long-run target is 90%. Narrow ranges can miss large changes. Very wide ranges can cover most outcomes while saying little.</p>
+<p><strong>Sudden changes matter.</strong> After the temporary closure, every measure failed at least one check at all three horizons. Replay the closure to see what changed.</p>
+<details><summary>How the fictional tests work</summary><div>
+<p>The simulator uses 156 made-up weeks ending December 26, 2026. It forecasts each measure from its own history. A blend of nine methods gives more weight to methods that made smaller recent errors. The comparison rule was selected on earlier weeks. The appointment slot setting never enters the forecast.</p>
+<p>Five scenarios, four measures and three time horizons give 60 settings. Testing the last 16 outcomes per setting gives 960 predictions. Weeks overlap, and scenarios share patterns. These tests are not independent. Across all settings 829 of 960 outcomes fell in the estimated range. The simulator withheld 26 of the 60 next estimates.</p>
+<p>We require lower average error than the simple rule, at least 14 out of 16 observations inside the range, and valid dates, history and values. The 16 cases are used to decide what is shown. They cannot establish future reliability.</p>
+<p>On a separate test of 4,608 generated outcomes, 87.6% fell in range. That fell to 71.4% when variability suddenly increased. We also tested setting a forecast to zero after many quiet weeks. It increased errors after reopening, so we left it out.</p>
+<p><a href="results.csv" download>Download all 60 settings (CSV)</a> · <a href="factors.html">Test whether extra factors help</a></p>
+</div></details>
+<details id="benchmark"><summary>Separate research on public hospital data</summary><div>
+<p>A separate historical study used initial and revised state reports from the US Centers for Disease Control and Prevention. These estimates use different models and address state-level questions. They do not validate Tara Clinic.</p>
+<p>Across 7,454 historical cases, average absolute errors were 1.60 percentage points for same-period inpatient occupancy and 1.83 and 2.20 points for inpatient and ICU occupancy at two weeks. Four- and five-week flu admissions errors were 1.28 and 1.36 admissions per 100,000. The same-period estimate was available only after the date it described.</p>
+<p>In an autumn comparison on matched flu reports, the best entries with complete data had smaller errors than Clinostat at both horizons. Submission deadlines differed. This check used point errors, while CDC scoring also accounts for uncertainty. We reused historical weeks in development. Gaps, reporting delays and revisions limit what we can infer.</p>
+<p><a href="https://data.cdc.gov/d/rhwp-grxi" rel="noreferrer">Initial reports</a> · <a href="https://data.cdc.gov/d/ua7e-t2fy" rel="noreferrer">Revised reports</a> · <a href="https://github.com/cdcepi/FluSight-forecast-hub" rel="noreferrer">FluSight data</a></p>
+</div></details>
+</section>
+<div class="linkrow"><a href="index.html">Return to forecast →</a><a href="privacy.html">Limits and data handling</a></div>
 </main>
-<footer class="wrap"><span>Clinostat &nbsp; / &nbsp; 0.8 &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a> &nbsp; · &nbsp; <a href="archive.html">v0.7 archive</a></span><a href="#top">Back to top ↑</a></footer>
-<script>(() => {
-  const rows = [{"name":"ACCIDDA-Chromantis","local":1.06661415730486,"other":1.07259994132578,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"ACCIDDA-insightcast","local":1.21050475274628,"other":1.63119976867623,"cases":155,"states":33,"dates":6,"h":4,"wins":5},{"name":"bayvaxbio-CountCast","local":1.17037690318617,"other":1.31280342033029,"cases":155,"states":33,"dates":6,"h":4,"wins":5},{"name":"BFrimpong-baseline","local":1.25942610217205,"other":2.43562039004041,"cases":157,"states":33,"dates":6,"h":4,"wins":6},{"name":"BFrimpong-sirs","local":1.3584300637867,"other":2.16286333154418,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"BFrimpong-sirs_hol","local":1.3584300637867,"other":2.48321439134702,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"BFrimpong-trend","local":1.3225692742033,"other":2.19606506581805,"cases":130,"states":32,"dates":5,"h":4,"wins":5},{"name":"BYFlu-STMGGP","local":0.975568680432413,"other":1.23324775933858,"cases":183,"states":32,"dates":7,"h":4,"wins":6},{"name":"CADPH-FluCAT_Ensemble","local":1.0115807153021,"other":1.41834239935337,"cases":2,"states":1,"dates":2,"h":4,"wins":1},{"name":"CADPH-FluCAT_HJudge_BU","local":0.826930613065393,"other":0.296718875071285,"cases":1,"states":1,"dates":1,"h":4,"wins":0},{"name":"CADPH-FluCAT_HJudge_TD","local":0.826930613065393,"other":0.240925582322839,"cases":1,"states":1,"dates":1,"h":4,"wins":0},{"name":"CCC_and_Tom-ARX23","local":1.41995483690312,"other":1.21575204366228,"cases":103,"states":31,"dates":4,"h":4,"wins":0},{"name":"CEPH-Rtrend_dyn","local":1.13261554842388,"other":1.31080568777791,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"CEPH-Rtrend_fluH","local":1.06661415730486,"other":1.20032776892126,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"CFA-PyRenew_H","local":1.15611384308458,"other":1.598310099802,"cases":181,"states":33,"dates":7,"h":4,"wins":7},{"name":"CFA-PyRenew_HE","local":1.05992313106974,"other":1.56084088905811,"cases":208,"states":33,"dates":8,"h":4,"wins":7},{"name":"CMU-TimeSeries","local":1.06661415730486,"other":1.15311692673605,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CMU-TimeSeries_Cal","local":1.06661415730486,"other":1.08358497247977,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"Cornell_JHU-hierarchSIR","local":1.06661415730486,"other":1.79857825414946,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"Cornell_JHU-SCARCHhierarSIR","local":1.06661415730486,"other":1.30999829824549,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"CU-ensemble","local":1.06661415730486,"other":1.18868968676025,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CU-STS_base","local":1.06661415730486,"other":1.31403971858881,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"CU-STS_Residual","local":1.06661415730486,"other":1.15051897390363,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"CyberEpi-EAKF","local":1.13261554842388,"other":1.63840076906646,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"DMAPRIME-HYB","local":1.06661415730486,"other":1.10636362341324,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"DMAPRIME-QR","local":1.61901007972507,"other":2.14385535516031,"cases":30,"states":23,"dates":8,"h":4,"wins":7},{"name":"DMAPRIME-RF","local":1.36502872493301,"other":2.03814767541957,"cases":6,"states":1,"dates":6,"h":4,"wins":5},{"name":"docxology-panelqr","local":1.07585874864982,"other":1.10272397037351,"cases":159,"states":33,"dates":6,"h":4,"wins":5},{"name":"Emory-EpiRSI","local":1.3584300637867,"other":1.54260090464858,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"Epistorm-Ensemble_Flu","local":1.06661415730486,"other":0.939598322871049,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-baseline","local":1.06661415730486,"other":2.06265073849307,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"FluSight-ensemble","local":1.06661415730486,"other":0.9440655988045,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-HJudge_ensemble","local":1.06661415730486,"other":0.93774469442817,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"FluSight-lop_norm","local":1.06661415730486,"other":0.947047763893646,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluSight-trained_mean","local":1.06661415730486,"other":0.916733296322729,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"FluSight-trained_med","local":1.06661415730486,"other":0.947667329983396,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"FluTurists-ensemble","local":1.30152778374476,"other":1.49321638418004,"cases":50,"states":28,"dates":2,"h":4,"wins":1},{"name":"FluTurists-gbqr","local":1.1857670028296,"other":1.89226363093899,"cases":27,"states":27,"dates":1,"h":4,"wins":1},{"name":"Gatech-ensemble_prob","local":1.06661415730486,"other":0.901924619835465,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"Gatech-ensemble_stat","local":1.05774300258457,"other":1.00131514649124,"cases":186,"states":33,"dates":7,"h":4,"wins":3},{"name":"Google_SAI-FluEns","local":1.41069000942556,"other":1.45477471520762,"cases":48,"states":27,"dates":2,"h":4,"wins":1},{"name":"GT_Influencers-ensemble","local":1.06661415730486,"other":1.02707062510784,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"HallAI-FluTrend","local":1.17266004983657,"other":1.39413823494351,"cases":182,"states":33,"dates":7,"h":4,"wins":6},{"name":"influcast-peak_gbm","local":1.43080651101837,"other":1.64384530934483,"cases":78,"states":31,"dates":3,"h":4,"wins":1},{"name":"JPAT-FluGBM","local":1.13261554842388,"other":1.74046208174341,"cases":25,"states":25,"dates":1,"h":4,"wins":1},{"name":"LUcompUncertLab-puca","local":1.06661415730486,"other":0.940667953822667,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"MetroCast-ensemble","local":0.826930613065393,"other":0.905372977781615,"cases":1,"states":1,"dates":1,"h":4,"wins":1},{"name":"MIGHTE-Base","local":1.06661415730486,"other":1.08664110268808,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"MIGHTE-Linear","local":1.06661415730486,"other":1.45993014530774,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"MIGHTE-Nsemble","local":1.06661415730486,"other":0.92425118332684,"cases":211,"states":33,"dates":8,"h":4,"wins":1},{"name":"MOBS-GLEAM_NCB_FLUH","local":1.17266004983657,"other":1.40488972210563,"cases":182,"states":33,"dates":7,"h":4,"wins":6},{"name":"MOBS-GLEAM_PONG","local":1.3584300637867,"other":2.77507490089326,"cases":103,"states":32,"dates":4,"h":4,"wins":4},{"name":"MTsim-FluCast","local":2.11953967235685,"other":3.27171634440764,"cases":1,"states":1,"dates":1,"h":4,"wins":1},{"name":"NAU_PyBNF-GroundHogCGR","local":1.06655634919344,"other":1.34564558991699,"cases":208,"states":33,"dates":8,"h":4,"wins":6},{"name":"NAU_PyBNF-OracleSIHRS","local":1.05371724710689,"other":1.22587207279952,"cases":209,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-ABERT","local":1.17266004983657,"other":0.965485850562062,"cases":182,"states":33,"dates":7,"h":4,"wins":1},{"name":"NAU-epymorph","local":1.06661415730486,"other":1.50105351459429,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-FourCAT","local":1.06661415730486,"other":1.34301102119167,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"NAU-vulPES","local":1.06661415730486,"other":0.947923786791359,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"NDP-v1","local":0.951061386866964,"other":0.835523958453382,"cases":27,"states":27,"dates":1,"h":4,"wins":0},{"name":"NEU_ISI-AdaptiveEnsemble","local":1.3584300637867,"other":1.4694262084096,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"NEU_ISI-FluBcast","local":1.07554866358866,"other":1.18561366412121,"cases":206,"states":33,"dates":8,"h":4,"wins":5},{"name":"NU-EMBERS","local":1.06661415730486,"other":0.923537465918792,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"NU-FLARE","local":1.05756273916716,"other":1.67748994124877,"cases":146,"states":32,"dates":6,"h":4,"wins":6},{"name":"OHT_JHU-nbxd","local":1.06661415730486,"other":1.09001613914213,"cases":211,"states":33,"dates":8,"h":4,"wins":4},{"name":"OHTJHU-BM","local":1.3225692742033,"other":1.38227088433605,"cases":130,"states":32,"dates":5,"h":4,"wins":3},{"name":"OHTJHU-FLUFFHEAD","local":1.3584300637867,"other":1.56448928768508,"cases":103,"states":32,"dates":4,"h":4,"wins":3},{"name":"Ozgen-GBQR","local":1.66166138114981,"other":1.60133915176622,"cases":28,"states":28,"dates":1,"h":4,"wins":0},{"name":"PLANET_NEU-ClaudeScience","local":1.18161529479058,"other":1.42578466863503,"cases":104,"states":31,"dates":4,"h":4,"wins":2},{"name":"PSI-PROF","local":0.506031280561369,"other":0.674263547404561,"cases":54,"states":30,"dates":2,"h":4,"wins":2},{"name":"PSI-PROF_MOA","local":0.506031280561369,"other":0.621283689344814,"cases":54,"states":30,"dates":2,"h":4,"wins":2},{"name":"reasonspire-lagQR","local":1.5031531463766,"other":2.19254532556672,"cases":76,"states":31,"dates":3,"h":4,"wins":2},{"name":"SahilLab-Trio","local":1.13261554842388,"other":1.0030234146093,"cases":25,"states":25,"dates":1,"h":4,"wins":0},{"name":"Schnitzels-stack5","local":0.795632470666378,"other":0.688921372693708,"cases":52,"states":30,"dates":2,"h":4,"wins":1},{"name":"Sentinel-Ens","local":1.06661415730486,"other":1.06680431860512,"cases":211,"states":33,"dates":8,"h":4,"wins":4},{"name":"UGA_CEID-auto_AVG_LB","local":1.05774300258457,"other":1.84754464267636,"cases":186,"states":33,"dates":7,"h":4,"wins":7},{"name":"UGA_CEID-Walk","local":1.05774300258457,"other":2.29712905335984,"cases":186,"states":33,"dates":7,"h":4,"wins":7},{"name":"UGA_flucast-Copycat","local":1.06661415730486,"other":1.66047611446909,"cases":211,"states":33,"dates":8,"h":4,"wins":5},{"name":"UGA_flucast-INFLAenza","local":1.06661415730486,"other":1.17323871718157,"cases":211,"states":33,"dates":8,"h":4,"wins":3},{"name":"UGA_flucast-Scenariocast","local":1.5031531463766,"other":1.37466868808544,"cases":76,"states":31,"dates":3,"h":4,"wins":0},{"name":"UMass-AR2","local":1.06661415730486,"other":1.94899522719924,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"UMass-axial_r2","local":1.5031531463766,"other":1.34602803027326,"cases":76,"states":31,"dates":3,"h":4,"wins":1},{"name":"UMass-flusion","local":1.06661415730486,"other":0.960107463615594,"cases":211,"states":33,"dates":8,"h":4,"wins":2},{"name":"UM-DeepOutbreak","local":1.06661415730486,"other":1.40107607181862,"cases":211,"states":33,"dates":8,"h":4,"wins":8},{"name":"UVAFluX-Ensemble","local":1.06661415730486,"other":1.33644827982613,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"VTSanghani-PRIME","local":0.975568680432413,"other":1.29867566231498,"cases":183,"states":32,"dates":7,"h":4,"wins":4},{"name":"Xi_lab-Agents","local":1.17266004983657,"other":1.21474330467937,"cases":182,"states":33,"dates":7,"h":4,"wins":3},{"name":"Xi_lab-Agents_Adapt","local":1.13261554842388,"other":0.948399313975504,"cases":25,"states":25,"dates":1,"h":4,"wins":0},{"name":"Xi_lab-GLEAM_AI","local":1.06661415730486,"other":1.70794257018087,"cases":211,"states":33,"dates":8,"h":4,"wins":7},{"name":"Xi_lab-GLEAM_AI_hybrid","local":1.06661415730486,"other":1.32102750889708,"cases":211,"states":33,"dates":8,"h":4,"wins":6},{"name":"ACCIDDA-Chromantis","local":1.48287277505548,"other":1.2463854900947,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"ACCIDDA-insightcast","local":1.72608836238176,"other":2.27212292682287,"cases":127,"states":31,"dates":5,"h":5,"wins":5},{"name":"bayvaxbio-CountCast","local":1.59838751108015,"other":1.52870510345932,"cases":127,"states":31,"dates":5,"h":5,"wins":2},{"name":"BFrimpong-baseline","local":1.78228135442853,"other":3.17607427835581,"cases":129,"states":31,"dates":5,"h":5,"wins":5},{"name":"BFrimpong-sirs","local":2.03359970233632,"other":2.77290571082743,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"BFrimpong-sirs_hol","local":2.03359970233632,"other":3.19067413573652,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"BFrimpong-trend","local":1.95417784564612,"other":3.07051718716216,"cases":102,"states":30,"dates":4,"h":5,"wins":4},{"name":"BYFlu-STMGGP","local":1.43320571221457,"other":1.5211674723607,"cases":156,"states":33,"dates":6,"h":5,"wins":4},{"name":"CADPH-FluCAT_Ensemble","local":0.978617428171209,"other":0.512949757053204,"cases":1,"states":1,"dates":1,"h":5,"wins":0},{"name":"CCC_and_Tom-ARX23","local":1.7413715142567,"other":1.58839418362845,"cases":76,"states":30,"dates":3,"h":5,"wins":2},{"name":"CEPH-Rtrend_fluH","local":1.48287277505548,"other":1.43911317031447,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CFA-PyRenew_H","local":1.91996703117465,"other":2.5349973087056,"cases":74,"states":29,"dates":3,"h":5,"wins":2},{"name":"CFA-PyRenew_HE","local":1.91996703117465,"other":2.436440283192,"cases":74,"states":29,"dates":3,"h":5,"wins":2},{"name":"CMU-TimeSeries","local":1.48287277505548,"other":1.3586947789557,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CMU-TimeSeries_Cal","local":1.48287277505548,"other":1.25705149469395,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"Cornell_JHU-hierarchSIR","local":1.48287277505548,"other":2.32277608836156,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"Cornell_JHU-SCARCHhierarSIR","local":1.48287277505548,"other":2.07534652005182,"cases":184,"states":34,"dates":7,"h":5,"wins":5},{"name":"CU-ensemble","local":1.48287277505548,"other":1.48900329338573,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"CU-STS_base","local":1.48287277505548,"other":1.715003074029,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"CU-STS_Residual","local":1.48287277505548,"other":1.49907129015688,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"DMAPRIME-HYB","local":1.48287277505548,"other":1.13959835809626,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"DMAPRIME-QR","local":1.80372822647255,"other":1.57234004108684,"cases":27,"states":21,"dates":7,"h":5,"wins":3},{"name":"DMAPRIME-RF","local":2.12717415801016,"other":1.80391279331911,"cases":6,"states":1,"dates":6,"h":5,"wins":4},{"name":"docxology-panelqr","local":1.30295370530261,"other":1.28215880908442,"cases":158,"states":34,"dates":6,"h":5,"wins":3},{"name":"Emory-EpiRSI","local":2.03359970233632,"other":1.63329067914377,"cases":75,"states":29,"dates":3,"h":5,"wins":1},{"name":"Epistorm-Ensemble_Flu","local":1.48287277505548,"other":1.16987790650111,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-baseline","local":1.48287277505548,"other":2.69424115445765,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"FluSight-ensemble","local":1.48287277505548,"other":1.18928676971909,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-HJudge_ensemble","local":1.48287277505548,"other":1.15422284208979,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-lop_norm","local":1.48287277505548,"other":1.2107708819072,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"FluSight-trained_mean","local":1.48287277505548,"other":1.07157096052197,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"FluSight-trained_med","local":1.48287277505548,"other":1.18450566255523,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"FluTurists-ensemble","local":2.19683996107426,"other":1.75986282026124,"cases":47,"states":26,"dates":2,"h":5,"wins":0},{"name":"FluTurists-gbqr","local":1.73356157706223,"other":2.61020995916632,"cases":27,"states":27,"dates":1,"h":5,"wins":1},{"name":"Gatech-ensemble_prob","local":1.48287277505548,"other":1.03610827152523,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"Gatech-ensemble_stat","local":1.48287277505548,"other":1.34767661139313,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"Google_SAI-FluEns","local":1.72712252371878,"other":1.28958559937735,"cases":21,"states":21,"dates":1,"h":5,"wins":0},{"name":"GT_Influencers-ensemble","local":1.48287277505548,"other":1.33058919473347,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"HallAI-FluTrend","local":1.62208686031078,"other":1.75797533930168,"cases":154,"states":31,"dates":6,"h":5,"wins":4},{"name":"influcast-peak_gbm","local":2.03359970233632,"other":1.86038451079329,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"LUcompUncertLab-puca","local":1.48287277505548,"other":1.17422848029079,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"MIGHTE-Base","local":1.48287277505548,"other":1.21091285680606,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"MIGHTE-Linear","local":1.48287277505548,"other":1.9509354773151,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"MIGHTE-Nsemble","local":1.48287277505548,"other":1.1093058964211,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"MOBS-GLEAM_NCB_FLUH","local":1.62208686031078,"other":1.80319228444614,"cases":154,"states":31,"dates":6,"h":5,"wins":4},{"name":"MOBS-GLEAM_PONG","local":2.03359970233632,"other":3.386037530813,"cases":75,"states":29,"dates":3,"h":5,"wins":3},{"name":"NAU_PyBNF-GroundHogCGR","local":1.49084728048097,"other":1.68421627259066,"cases":183,"states":34,"dates":7,"h":5,"wins":3},{"name":"NAU_PyBNF-OracleSIHRS","local":1.43720393868058,"other":1.68880368780938,"cases":182,"states":34,"dates":7,"h":5,"wins":5},{"name":"NAU-ABERT","local":1.62208686031078,"other":1.09818700154808,"cases":154,"states":31,"dates":6,"h":5,"wins":1},{"name":"NAU-epymorph","local":1.48287277505548,"other":1.95810530189899,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"NAU-FourCAT","local":1.48287277505548,"other":1.84738339784499,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"NAU-vulPES","local":1.48287277505548,"other":1.23220273135095,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"NDP-v1","local":2.57622712201522,"other":1.37670211129956,"cases":26,"states":26,"dates":1,"h":5,"wins":0},{"name":"NEU_ISI-AdaptiveEnsemble","local":2.03359970233632,"other":1.90931783663791,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"NEU_ISI-FluBcast","local":1.51480812785822,"other":1.42041095058693,"cases":179,"states":33,"dates":7,"h":5,"wins":3},{"name":"NU-EMBERS","local":1.48287277505548,"other":1.03355439014642,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"NU-FLARE","local":1.46437762985379,"other":2.04542860767441,"cases":118,"states":30,"dates":5,"h":5,"wins":5},{"name":"OHT_JHU-nbxd","local":1.48287277505548,"other":1.38432799936256,"cases":184,"states":34,"dates":7,"h":5,"wins":3},{"name":"OHTJHU-BM","local":1.95417784564612,"other":1.82736235654026,"cases":102,"states":30,"dates":4,"h":5,"wins":1},{"name":"OHTJHU-FLUFFHEAD","local":2.03359970233632,"other":1.9422827220493,"cases":75,"states":29,"dates":3,"h":5,"wins":2},{"name":"Ozgen-GBQR","local":1.75958926802623,"other":2.20506306691544,"cases":28,"states":28,"dates":1,"h":5,"wins":1},{"name":"PLANET_NEU-ClaudeScience","local":1.7885722298668,"other":1.24464221278048,"cases":101,"states":30,"dates":4,"h":5,"wins":0},{"name":"PSI-PROF","local":0.780623561616854,"other":1.11934076886248,"cases":55,"states":31,"dates":2,"h":5,"wins":2},{"name":"PSI-PROF_MOA","local":0.780623561616854,"other":0.849594676223683,"cases":55,"states":31,"dates":2,"h":5,"wins":1},{"name":"reasonspire-lagQR","local":1.74567494903732,"other":2.73890428861454,"cases":49,"states":28,"dates":2,"h":5,"wins":2},{"name":"Schnitzels-stack5","local":1.70331346939166,"other":0.991894489608316,"cases":51,"states":29,"dates":2,"h":5,"wins":1},{"name":"Sentinel-Ens","local":1.48287277505548,"other":1.12384770804207,"cases":184,"states":34,"dates":7,"h":5,"wins":1},{"name":"UGA_CEID-auto_AVG_LB","local":1.48287277505548,"other":2.57411653198874,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UGA_CEID-Walk","local":1.48287277505548,"other":3.00686573582808,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UGA_flucast-Copycat","local":1.48287277505548,"other":2.12287216570897,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"UGA_flucast-INFLAenza","local":1.48287277505548,"other":1.38491998688076,"cases":184,"states":34,"dates":7,"h":5,"wins":4},{"name":"UGA_flucast-Scenariocast","local":1.74567494903732,"other":1.58134638870122,"cases":49,"states":28,"dates":2,"h":5,"wins":1},{"name":"UMass-AR2","local":1.48287277505548,"other":2.53847257582787,"cases":184,"states":34,"dates":7,"h":5,"wins":7},{"name":"UMass-axial_r2","local":1.74567494903732,"other":1.57599125462657,"cases":49,"states":28,"dates":2,"h":5,"wins":1},{"name":"UMass-flusion","local":1.48287277505548,"other":1.26596499583156,"cases":184,"states":34,"dates":7,"h":5,"wins":2},{"name":"UM-DeepOutbreak","local":1.48287277505548,"other":1.60074128982486,"cases":184,"states":34,"dates":7,"h":5,"wins":5},{"name":"UVAFluX-Ensemble","local":1.48287277505548,"other":1.84495709461176,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"VTSanghani-PRIME","local":1.43320571221457,"other":1.64515083651289,"cases":156,"states":33,"dates":6,"h":5,"wins":4},{"name":"Xi_lab-Agents","local":1.62208686031078,"other":1.53729812615448,"cases":154,"states":31,"dates":6,"h":5,"wins":3},{"name":"Xi_lab-GLEAM_AI","local":1.48287277505548,"other":2.25801169919174,"cases":184,"states":34,"dates":7,"h":5,"wins":6},{"name":"Xi_lab-GLEAM_AI_hybrid","local":1.48287277505548,"other":1.77950274371352,"cases":184,"states":34,"dates":7,"h":5,"wins":6}];
-  const el = id => document.getElementById(id);
-  const peer=el('peer');
-  const lead=el('lead');
-  const score=n=>Number(n).toFixed(3);
-  const groups = [{"target":"occupancy","horizon":"1","period":"all","cases":"1655","weeks":"57","states":"44","states_improved":"30","states_worse":"14","prior_mae":"1.6260944164956936","candidate_mae":"1.6017054636008987","reference_mae":"1.9236072507552853","vs_prior_pct":"1.499848511094093","vs_reference_pct":"16.73427811358036","interval_n":"1465","coverage90":"0.9249146757679181","width90":"8.928589162460021","interval_score90":"12.128535925064762"},{"target":"occupancy","horizon":"1","period":"late","cases":"605","weeks":"23","states":"39","states_improved":"30","states_worse":"9","prior_mae":"1.2532291350792857","candidate_mae":"1.1634342473344215","reference_mae":"1.4503801652892556","vs_prior_pct":"7.165081407015272","vs_reference_pct":"19.78418657549742","interval_n":"605","coverage90":"0.9223140495867769","width90":"6.467879172774503","interval_score90":"9.382413277522005"},{"target":"occupancy","horizon":"1","period":"peak","cases":"166","weeks":"55","states":"9","states_improved":"4","states_worse":"5","prior_mae":"1.4151029086126838","candidate_mae":"1.4227635263112752","reference_mae":"1.7352409638554207","vs_prior_pct":"-0.541347039283635","vs_reference_pct":"18.007725961578956","interval_n":"150","coverage90":"0.9333333333333333","width90":"8.756402426661138","interval_score90":"10.645960184425931"},{"target":"occupancy","horizon":"2","period":"all","cases":"1622","weeks":"56","states":"44","states_improved":"23","states_worse":"21","prior_mae":"1.840642440628164","candidate_mae":"1.833357146334516","reference_mae":"2.0304115289765696","vs_prior_pct":"0.39580171210014115","vs_reference_pct":"9.705144983164027","interval_n":"1403","coverage90":"0.9287241625089094","width90":"9.56165613149661","interval_score90":"13.860316003862817"},{"target":"occupancy","horizon":"2","period":"late","cases":"576","weeks":"22","states":"39","states_improved":"31","states_worse":"8","prior_mae":"1.4618990285362843","candidate_mae":"1.4305380902084446","reference_mae":"1.4421108217592595","vs_prior_pct":"2.145219178320379","vs_reference_pct":"0.8024855909962048","interval_n":"576","coverage90":"0.9201388888888888","width90":"8.059168864602876","interval_score90":"11.852284853372112"},{"target":"occupancy","horizon":"2","period":"peak","cases":"163","weeks":"54","states":"8","states_improved":"5","states_worse":"3","prior_mae":"1.5402086534416795","candidate_mae":"1.5296517828588436","reference_mae":"1.6787678936605326","vs_prior_pct":"0.6854182100097916","vs_reference_pct":"8.882473352319309","interval_n":"144","coverage90":"0.9722222222222222","width90":"9.408101354117598","interval_score90":"11.780318075403025"},{"target":"icu_occupancy","horizon":"2","period":"all","cases":"1034","weeks":"56","states":"32","states_improved":"20","states_worse":"12","prior_mae":"2.20268465594688","candidate_mae":"2.2009557071621044","reference_mae":"2.376736782720824","vs_prior_pct":"0.07849279651118701","vs_reference_pct":"7.395899993498234","interval_n":"874","coverage90":"0.9050343249427918","width90":"10.435367806561478","interval_score90":"15.30482724271516"},{"target":"icu_occupancy","horizon":"2","period":"late","cases":"402","weeks":"22","states":"26","states_improved":"17","states_worse":"9","prior_mae":"1.9068261418142296","candidate_mae":"1.9003362684779903","reference_mae":"1.9563702321724703","vs_prior_pct":"0.3403495050715355","vs_reference_pct":"2.8641799375702326","interval_n":"402","coverage90":"0.9154228855721394","width90":"9.73084778542733","interval_score90":"12.438200826231233"},{"target":"icu_occupancy","horizon":"2","period":"peak","cases":"104","weeks":"52","states":"11","states_improved":"3","states_worse":"8","prior_mae":"3.5948220568927853","candidate_mae":"3.605132677863807","reference_mae":"3.6520592948717954","vs_prior_pct":"-0.28681867441120446","vs_reference_pct":"1.2849357915377335","interval_n":"77","coverage90":"0.8051948051948052","width90":"10.331391531961193","interval_score90":"21.31947556519949"},{"target":"flu_rate","horizon":"4","period":"all","cases":"1584","weeks":"54","states":"43","states_improved":"37","states_worse":"0","prior_mae":"1.3193878520568865","candidate_mae":"1.284016912049131","reference_mae":"2.133841003314578","vs_prior_pct":"2.680859911860889","vs_reference_pct":"39.826026866358944","interval_n":"1291","coverage90":"0.9488768396591789","width90":"9.222110488543242","interval_score90":"9.807929425715505"},{"target":"flu_rate","horizon":"4","period":"late","cases":"528","weeks":"20","states":"38","states_improved":"36","states_worse":"0","prior_mae":"0.6842680958597928","candidate_mae":"0.5580771771263491","reference_mae":"1.120662264392379","vs_prior_pct":"18.441736432981426","vs_reference_pct":"50.20112706044068","interval_n":"528","coverage90":"0.9071969696969697","width90":"2.665016565763907","interval_score90":"3.4310018306770145"},{"target":"flu_rate","horizon":"4","period":"peak","cases":"159","weeks":"17","states":"35","states_improved":"9","states_worse":"0","prior_mae":"3.817728525080826","candidate_mae":"3.8043216250502443","reference_mae":"8.155158554106265","vs_prior_pct":"0.35117478737695107","vs_reference_pct":"53.350733774088276","interval_n":"45","coverage90":"0.9111111111111111","width90":"19.789109839458533","interval_score90":"22.339107746698396"},{"target":"flu_rate","horizon":"5","period":"all","cases":"1559","weeks":"53","states":"43","states_improved":"33","states_worse":"5","prior_mae":"1.4095086085332689","candidate_mae":"1.3587622646102033","reference_mae":"2.4266962950044935","vs_prior_pct":"3.6002862001582314","vs_reference_pct":"44.00773317174874","interval_n":"1230","coverage90":"0.9658536585365853","width90":"11.13524370286457","interval_score90":"11.529233084161088"},{"target":"flu_rate","horizon":"5","period":"late","cases":"502","weeks":"19","states":"38","states_improved":"36","states_worse":"1","prior_mae":"0.9293116425845704","candidate_mae":"0.7315229617603286","reference_mae":"1.3359627682791997","vs_prior_pct":"21.283353372627356","vs_reference_pct":"45.24376134354596","interval_n":"502","coverage90":"0.9163346613545816","width90":"3.318689303579897","interval_score90":"4.284041771696865"},{"target":"flu_rate","horizon":"5","period":"peak","cases":"156","weeks":"17","states":"37","states_improved":"10","states_worse":"0","prior_mae":"4.317546937363027","candidate_mae":"4.294282670253857","reference_mae":"9.00672909380799","vs_prior_pct":"0.53883067044036","vs_reference_pct":"52.321396307943566","interval_n":"32","coverage90":"0.90625","width90":"17.51661036164511","interval_score90":"22.077324833703532"}];
-  function showPeriod(){
-    const chosen=el('period').value;
-    const list=groups.filter(r=>r.period===chosen);
-    const body=document.querySelector('#results tbody');
-    body.replaceChildren();
-    const labels=['Measure','Cases','Simple rule','v0.7','v0.8','Change vs v0.7','90% range coverage'];
-    for (const r of list) {
-      const row=body.insertRow();
-      const label=r.target==='flu_rate'?'Flu admissions':r.target==='occupancy'?'Inpatient occupancy':'ICU occupancy';
-      const values=[label+' · '+(r.horizon==='1'?'Nowcast':r.horizon+' weeks'),r.cases,score(r.reference_mae),
-        score(r.prior_mae),score(r.candidate_mae),Math.abs(Number(r.vs_prior_pct)).toFixed(2)+'% '+(Number(r.vs_prior_pct)>0?'lower':Number(r.vs_prior_pct)<0?'higher':'change'),(100*r.coverage90).toFixed(1)+'% ('+r.interval_n+' cases)'];
-      values.forEach((v,i)=>{
-        const cell=row.insertCell();
-        cell.dataset.label=labels[i];
-        cell.textContent=v;
-        if(i===5) cell.className=r.vs_prior_pct>0?'good':'poor';
-      });
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
+<script>(()=>{
+const rows=[{"metric":0,"measure":"Visit requests","scenario":"Regular activity","h":1,"mae":9.735740086353303,"simple":9.375,"inside":14,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Regular activity","h":2,"mae":11.85911142020272,"simple":12.875,"inside":14,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Regular activity","h":4,"mae":14.166342027327648,"simple":12.875,"inside":15,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Regular activity","h":1,"mae":12.141407284408414,"simple":13.9375,"inside":15,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Regular activity","h":2,"mae":11.262035490669602,"simple":13.25,"inside":13,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Regular activity","h":4,"mae":12.82805842006303,"simple":13.25,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Regular activity","h":1,"mae":14.006350370083638,"simple":14.390625,"inside":14,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Regular activity","h":2,"mae":12.73002178283756,"simple":14.75,"inside":16,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Regular activity","h":4,"mae":15.984618440145365,"simple":19.6875,"inside":16,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Regular activity","h":1,"mae":22.2322379964854,"simple":28.4375,"inside":14,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Regular activity","h":2,"mae":19.646526873189096,"simple":28.4375,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Regular activity","h":4,"mae":24.528496952580124,"simple":28.4375,"inside":14,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Seasonal peak","h":1,"mae":10.311738856383549,"simple":11.875,"inside":14,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Seasonal peak","h":2,"mae":14.654131273697143,"simple":13.4375,"inside":12,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Seasonal peak","h":4,"mae":13.489300990363958,"simple":13.4375,"inside":15,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Seasonal peak","h":1,"mae":12.91439777371678,"simple":15.9375,"inside":14,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Seasonal peak","h":2,"mae":12.117913939075544,"simple":13.875,"inside":14,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Seasonal peak","h":4,"mae":12.441234907073488,"simple":13.875,"inside":16,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Seasonal peak","h":1,"mae":13.816009994618867,"simple":19.125,"inside":13,"show":false},{"metric":2,"measure":"Staff hours","scenario":"Seasonal peak","h":2,"mae":13.085488345218348,"simple":13.3125,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Seasonal peak","h":4,"mae":14.511020017956216,"simple":19.9375,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Seasonal peak","h":1,"mae":22.911004434678212,"simple":29.25,"inside":12,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Seasonal peak","h":2,"mae":22.410287902841244,"simple":29.25,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Seasonal peak","h":4,"mae":25.423196095134106,"simple":29.25,"inside":14,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Unexpected jump","h":1,"mae":15.842854035980523,"simple":15.1875,"inside":13,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Unexpected jump","h":2,"mae":18.74721423873274,"simple":19.9375,"inside":13,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Unexpected jump","h":4,"mae":19.397911611432587,"simple":19.9375,"inside":14,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Unexpected jump","h":1,"mae":17.023497652072386,"simple":18.4375,"inside":14,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Unexpected jump","h":2,"mae":16.690508531407467,"simple":19,"inside":12,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Unexpected jump","h":4,"mae":17.16182913242363,"simple":19,"inside":14,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Unexpected jump","h":1,"mae":15.691236516475627,"simple":16.546875,"inside":13,"show":false},{"metric":2,"measure":"Staff hours","scenario":"Unexpected jump","h":2,"mae":15.303036190760572,"simple":17.8125,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Unexpected jump","h":4,"mae":17.806873139662255,"simple":23.9375,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Unexpected jump","h":1,"mae":28.604336732579217,"simple":33.0625,"inside":13,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Unexpected jump","h":2,"mae":27.797064706729515,"simple":33.0625,"inside":14,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Unexpected jump","h":4,"mae":30.353202353400892,"simple":33.0625,"inside":13,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Steady growth","h":1,"mae":12.114100657293758,"simple":12.3125,"inside":14,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Steady growth","h":2,"mae":15.672373424522313,"simple":78.375,"inside":15,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Steady growth","h":4,"mae":23.14199081768373,"simple":78.375,"inside":16,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Steady growth","h":1,"mae":16.3199080919145,"simple":17.875,"inside":14,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Steady growth","h":2,"mae":15.145457592290464,"simple":67.375,"inside":15,"show":true},{"metric":1,"measure":"Completed visits","scenario":"Steady growth","h":4,"mae":22.190640057907235,"simple":67.375,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Steady growth","h":1,"mae":17.325569302392697,"simple":17.9375,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Steady growth","h":2,"mae":16.803433713894098,"simple":18.53125,"inside":15,"show":true},{"metric":2,"measure":"Staff hours","scenario":"Steady growth","h":4,"mae":26.607583327055266,"simple":63.1875,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Steady growth","h":1,"mae":25.766680101535993,"simple":86.125,"inside":12,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Steady growth","h":2,"mae":23.823066837344175,"simple":86.125,"inside":15,"show":true},{"metric":3,"measure":"Supplies used","scenario":"Steady growth","h":4,"mae":37.43371025469293,"simple":86.125,"inside":15,"show":true},{"metric":0,"measure":"Visit requests","scenario":"Temporary closure","h":1,"mae":36.313403562399856,"simple":29.625,"inside":12,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Temporary closure","h":2,"mae":51.219442038436604,"simple":44.0625,"inside":12,"show":false},{"metric":0,"measure":"Visit requests","scenario":"Temporary closure","h":4,"mae":46.1382371521011,"simple":44.0625,"inside":13,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Temporary closure","h":1,"mae":35.72477981262348,"simple":28.5625,"inside":12,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Temporary closure","h":2,"mae":43.66064018256405,"simple":39.625,"inside":11,"show":false},{"metric":1,"measure":"Completed visits","scenario":"Temporary closure","h":4,"mae":40.29492529239863,"simple":39.625,"inside":12,"show":false},{"metric":2,"measure":"Staff hours","scenario":"Temporary closure","h":1,"mae":38.623923347095655,"simple":44.046875,"inside":13,"show":false},{"metric":2,"measure":"Staff hours","scenario":"Temporary closure","h":2,"mae":40.63085922974095,"simple":49.078125,"inside":13,"show":false},{"metric":2,"measure":"Staff hours","scenario":"Temporary closure","h":4,"mae":40.72165791434355,"simple":43.5,"inside":12,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Temporary closure","h":1,"mae":61.73237419737688,"simple":66.9375,"inside":12,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Temporary closure","h":2,"mae":70.4114631411681,"simple":66.9375,"inside":13,"show":false},{"metric":3,"measure":"Supplies used","scenario":"Temporary closure","h":4,"mae":66.86266641174419,"simple":66.9375,"inside":11,"show":false}];
+const id=s=>document.getElementById(s),num=x=>Number(x).toFixed(2);
+function show(){
+ const m=id('measure').selectedIndex,h=+id('h').value,unit=['requests','visits','hours','units'][m];
+ const set=rows.filter(r=>r.metric===m&&r.h===h);
+ const total=set.reduce((s,r)=>s+r.inside,0);
+ id('facts').textContent='Average error is measured in '+unit+'. '+total+' of 80 outcomes fell inside the estimated range across these five scenarios.';
+ const t=id('scores');t.replaceChildren();
+ const headers=t.closest('table').querySelectorAll('th');
+ for(const [p,rec] of set.entries()){
+  const tr=t.insertRow();
+  [rec.scenario,num(rec.mae),num(rec.simple),rec.inside+' of 16',rec.show?'Available':'Withheld'].forEach((text,i)=>{const c=tr.insertCell();c.dataset.label=headers[i].textContent;c.textContent=text;
+    if(i===0){
+      const link=document.createElement('a');link.textContent=text+' →';
+      link.href='index.html#replay-'+[p,m,h].join('-');
+      link.setAttribute('aria-label','Replay '+text+', '+id('measure').selectedOptions[0].textContent+', '+id('h').selectedOptions[0].textContent+' ahead');
+      c.replaceChildren(link);
     }
-    el('periodNote').textContent={
-      all:'The full archive includes development weeks. Improvements range from 0.08% to 3.60%.',
-      late:'This period begins in July 2026. It helped shape the model, so these gains need a fresh test.',
-      peak:'Selected after seeing the outcomes. At high occupancy, two of the three occupancy estimates got worse. Ranges cover only the cases with enough history.'
-    }[chosen];
-  }
-  el('period').onchange=showPeriod;
-  showPeriod();
-  function comparison() {
-    const group=rows.filter(r=>r.h===+lead.value);
-    const selected=group.find(r=>r.name===peer.value);
-    const {local,other,cases,dates,states,wins,name}=selected;
-    const total=Math.max(...group.map(r=>r.cases));
-    el('sample').textContent=(cases===total?'Full match. ':'Partial match. ')+cases+' of '+total+' eligible cases across '+dates+(dates===1?' week':' weeks')+' and '+states+(states===1?' location.':' locations.');
-    const chart=el('comparison');
-    chart.replaceChildren();
-    for (const [label,value] of [['Clinostat 0.8',local],[name,other]]) {
-      const row=document.createElement('div');
-      row.className='line';
-      const title=document.createElement('span');
-      title.textContent=label;
-      const val=document.createElement('b');
-      val.textContent=score(value);
-      row.append(title,val);
-      const bar=document.createElement('progress');
-      bar.setAttribute('aria-hidden','true');
-      bar.max=Math.max(local,other,.001);
-      bar.value=value;
-      chart.append(row,bar);
-    }
-    const p=document.createElement('p');
-    p.textContent='Average error in flu admissions per 100,000 people. Lower is better. Clinostat was closer in '+wins+' of '+dates+(dates===1?' week.':' weeks.');
-    const delta=100*(local-other)/other;
-    const result=document.createElement('p');
-    result.className=delta>0?'poor':'good';
-    result.textContent=Math.abs(delta)<.05 ? 'The two average errors were nearly equal.' :
-      'Clinostat’s average error was '+Math.abs(delta).toFixed(1)+'% '+(delta>0?'higher':'lower')+' than this model’s on the matched cases.';
-    chart.append(result,p);
-  }
-  function choices() {
-    const group=rows.filter(r=>r.h===+lead.value);
-    const total=Math.max(...group.map(r=>r.cases));
-    const previous=peer.value;
-    peer.replaceChildren();
-    for(const full of [true,false]){
-      const list=document.createElement('optgroup');
-      list.label=full?'All matched cases · lowest error first':'Some matched cases · alphabetical';
-      for(const r of group.filter(r=>(r.cases===total)===full)
-          .sort((a,b)=>full?a.other-b.other:a.name.localeCompare(b.name))){
-        list.append(new Option(r.name,r.name));
-      }
-      peer.append(list);
-    }
-    peer.value=group.some(r=>r.name===previous)?previous:'FluSight-ensemble';
-    comparison();
-  }
-  lead.onchange=choices;
-  peer.onchange=comparison;
-  choices();
-})();
-</script>
-</body>
-</html>
+    if(i===4&&!rec.show)c.className='cautionText'});
+ }
+}
+id('measure').onchange=id('h').onchange=show;show();
+if(location.hash==='#benchmark')id('benchmark').open=true;
+})();</script></body></html>

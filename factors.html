@@ -1,0 +1,713 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Test factors · Clinostat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cSZ9Ybt9ze23CDr7ubtenyZtc83FUzZX46ZGfrwwDv0='; script-src 'sha256-f3/Gnqj6FyhH70I3/2YP85Z0FInfEXAm/NSFo2hGG9E='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'"><style>*{box-sizing:border-box}
+:root{--ink:#102e32;--muted:#53696a;--rule:#d9e2df;--paper:#f4f7f4;--teal:#006f63;--mint:#daf3e8;--blue:#335cca;--warm:#a44a21;--small: .875rem;color-scheme:light}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,select,input[type=range],summary{cursor:pointer;touch-action:manipulation}
+button,select{min-height:42px;border:1px solid var(--rule);border-radius:9px;background:white;font-size:var(--small);font-weight:600;padding:9px 15px}
+button:hover,select:hover{border-color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b76422;outline-offset:4px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;top:10px;left:12px;padding:12px;background:white;z-index:5}
+.wrap{width:min(1190px,91%);margin:auto}
+.mast{background:#fff;border-bottom:1px solid var(--rule)}
+.mastrow,.heading,.toolbar,.plothead,.lower,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mastrow{min-height:68px}
+.brand{display:inline-flex;gap:10px;align-items:center;font-size:1.55rem;line-height:1;letter-spacing:-1.2px;font-weight:700;color:var(--ink);text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-15deg);height:36px;margin:0 4px}
+.mark i{background:var(--teal);width:6px;height:14px;border-radius:4px}
+.mark i:nth-child(2){height:31px}
+.mark i:nth-child(3){height:23px;background:#30ab89}
+.mark i:last-child{height:11px;background:#30ab89}
+nav{display:flex;gap:clamp(18px,3vw,45px);align-self:stretch}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-block:3px solid transparent;font-size:.93rem}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+.quiet{background:transparent;color:var(--teal)}
+.primary{display:inline-block;background:var(--teal);border:0;border-radius:9px;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
+.primary:hover{background:#004f47}
+.heading{padding:25px 0 14px;align-items:end}
+.kicker,.mini{font-size:.735rem;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.036em;font-weight:620;text-wrap:balance}
+h1{font:normal clamp(2.15rem,4.1vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin-top:6px}
+h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+h3{font-size:1.42rem}
+.scenario,.lower{font-size:var(--small);color:var(--muted);font-weight:500}
+.scenario select,.lower select{color:var(--ink);max-width:100%;margin-left:9px}
+#metricPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.measure,.card{border:1px solid var(--rule);border-radius:16px;background:#fff;min-width:0}
+.measure{padding:13px 18px;text-align:left;font-weight:500;color:var(--muted)}
+.measure strong,.big strong,.range b,.audit b,td{font-variant-numeric:tabular-nums}
+.measure strong{font-size:1.83rem;font-weight:600;color:var(--ink);letter-spacing:-.04em}
+.measure .line{flex-wrap:nowrap;gap:6px;margin-top:6px}
+.measure canvas{width:46%;min-width:0;height:38px}
+.measure[aria-pressed=true]{background:var(--ink);color:#ddfcf2;border-color:var(--ink)}
+.measure[aria-pressed=true] strong{color:#fff}
+.toolbar{margin:22px 0 4px}
+.seg{display:flex;border-radius:10px;background:#e5ece8;padding:3px;gap:3px}
+.seg button{border-color:transparent;min-height:38px;border-radius:7px;background:transparent;color:var(--muted);padding:6px 14px}
+.seg [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 5px #16393314}
+.seg button:hover{color:var(--teal)}
+.context,.caution{color:var(--muted);font-size:.91rem}
+.context{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(322px,1fr);gap:18px}
+.card{padding:clamp(18px,2vw,28px)}
+.plot{display:flex;flex-direction:column}
+.plothead{align-items:start}
+.big{font-size:1rem;color:var(--muted)}
+.big strong{font-size:clamp(2.35rem,4vw,3.25rem);color:var(--ink);letter-spacing:-.05em;line-height:1.25;font-weight:610}
+.range{background:#eef3ff;color:#294f9d;padding:10px 18px;font-size:.845rem;border-radius:11px}
+.range b{display:block;font-size:1.28rem;letter-spacing:-.02em}
+#visual{position:relative;margin:16px 0 7px}
+#chart{height:clamp(215px,27vh,330px);display:block;width:100%}
+.tip{font-size:.82rem;position:absolute;pointer-events:none;top:2px;border-radius:8px;background:var(--ink);color:white;padding:6px 10px;max-width:100%}
+.key{display:flex;justify-content:center;gap:6px 19px;flex-wrap:wrap;color:var(--muted);font-size:.81rem}
+.key span:before{content:'';display:inline-block;vertical-align:middle;margin-right:6px;width:19px;border-top:3px solid var(--teal)}
+.key span:nth-child(2):before{border-top:3px dashed var(--blue)}
+.key span:nth-child(3):before{border-top:10px solid #c7d9ff}
+.key span:nth-child(4):before{border-color:var(--warm)}
+.lower{border-top:1px solid var(--rule);margin-top:22px;padding-top:15px;justify-content:start;gap:10px}
+.lower a{margin-left:auto}
+.lower select{padding:5px 8px;font-size:.83rem}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:95px;min-height:42px}
+#response{margin-top:12px;font-size:.95rem}
+.audit h3{margin:11px 0 20px}
+.audit p,.audit .line,.details{font-size:.91rem}
+.audit p{color:var(--muted);margin-top:13px}
+.audit .line{gap:6px}
+.audit progress{display:block;height:9px;margin:8px 0 16px;width:100%;border:none;border-radius:5px;overflow:hidden;background:#edf1f0;appearance:none}
+progress::-webkit-progress-bar{background:#edf1f0}
+progress::-webkit-progress-value{background:var(--bar,var(--teal));border-radius:5px}
+progress::-moz-progress-bar{background:var(--bar,var(--teal))}
+.audit progress:last-child{--bar:#91a2ae}
+#calibration{padding-top:19px;border-top:1px solid var(--rule);margin-top:22px}
+.blocks{margin:14px 0;display:flex;gap:4px}
+.blocks i{flex:1;height:21px;border-radius:3px;background:var(--teal)}
+.blocks .miss{background:repeating-linear-gradient(135deg,#fcdec3 0 3px,#ad5523 3px 5px)}
+.notes{padding:12px 15px;background:#fff5e8;color:#753e20!important;border-radius:9px}
+.details{margin:23px 0}
+details{border-top:1px solid var(--rule);padding:0 2px}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{padding:17px 0;font-weight:600;color:var(--teal)}
+details>div{padding:0 0 18px;overflow:auto}
+details p+p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+td,th{padding:12px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+caption{text-align:left;margin-bottom:10px}
+.prose p{margin:14px 0;max-width:76ch;color:#344f51}
+.prose h3:not(:first-child){margin-top:30px}
+.caution{margin-top:18px}
+footer.wrap{margin-top:32px;padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:var(--small)}
+@media(max-width:930px){
+ .grid{grid-template-columns:1fr}
+ #metricPicker{grid-template-columns:repeat(2,1fr)}
+ .heading{padding-top:24px}
+}
+@media(max-width:650px){
+ .mastrow{padding-top:12px;gap:5px}
+ nav{order:3;flex-basis:100%;justify-content:space-between}
+ .brand{font-size:1.36rem}
+ .scenario,.scenario select{display:block;width:100%;margin:4px 0 0}
+ .heading{padding-bottom:16px;gap:10px}
+ #metricPicker{gap:8px}
+ .measure{padding:11px;font-size:.82rem;border-radius:12px}
+ .measure strong{font-size:1.45rem}
+ .measure canvas{height:30px}
+ .toolbar{margin:22px 0 12px;gap:12px}
+ .seg{width:100%}
+ .seg button{flex:1;padding:5px;font-size:.84rem}
+ .range{padding:8px 10px}
+ .range b{font-size:1.1rem}
+ .mini{letter-spacing:1px;font-size:.69rem}
+ .plothead{gap:7px}
+ #chart{height:210px}
+ .lower a{margin-left:0}
+ .lower{justify-content:space-between}
+ #reveal{width:100%}
+ .key{font-size:.78rem;gap:5px 10px}
+ .key span:before{width:12px}
+ footer.wrap{gap:8px}
+}
+@media print{.mast,footer.wrap,.seg,.lower,.scenario,#metricPicker{display:none}.grid{display:block}.card{break-inside:avoid}body{background:#fff}.blocks{print-color-adjust:exact}}
+.safety{font-size:.91rem;line-height:1.6;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#e3efea}
+.safety a{white-space:normal}
+#withheld{font-size:.98rem;line-height:1.6}
+@media print{.safety,#withheld:not([hidden]){display:block;color:#152f31!important;border:1px solid}}
+:root{--ink:#10383a;--rule:#d6e2de;--paper:#f6f8f4;--muted:#496364}
+.mast{background:#0a3437;border-bottom:0}.mast .brand,.mast nav a:hover,.mast nav a[aria-current]{color:white}
+.mast .brand{font-size:1.45rem}.mast .mark i{background:#99e6bf}.mast .mark i:nth-child(3){background:#50c29a}
+.mast nav a{color:#c7dcd7;font-size:.93rem;letter-spacing:.005em}.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:#9fe9bf}
+.mast .quiet{color:#eefff9;border:1px solid #578082;padding:6px 13px;min-height:37px}.mast .quiet span{font-size:1.05rem;line-height:1}
+.mast :focus-visible,.capacity :focus-visible{outline-color:#ffd691}
+nav a{text-align:center}.wrap{width:min(1190px,92%)}.intro{color:#425e60;margin-top:8px;max-width:72ch;font-size:1rem}
+.scenario{display:flex;align-items:center;gap:10px;padding-bottom:2px;font-weight:600}
+.scenario select{margin:0;min-width:194px;font-size:.95rem}
+.snapshot{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:560;margin-bottom:9px;color:var(--muted)}
+.snapshot:after{content:'';height:1px;flex:1;background:var(--rule)}
+.measure,.card{box-shadow:0 2px 4px #14333704;border-radius:14px}
+.measure:hover{border-color:var(--teal);box-shadow:0 3px 10px #1433370d}
+.measure[aria-pressed=true]{border-color:#0d4341;background:#0d4341}
+.measure strong{font-weight:650;font-size:1.7rem}.measure .line{margin-top:3px}
+.measure>span{font-weight:600;font-size:.925rem}
+.safety{background:transparent;color:#56655e;padding:0;font-size:.835rem;line-height:1.55}
+.safety strong{color:#73491d}.rail{display:grid;align-content:start;gap:14px;min-width:0}
+.capacity{background:#0c4142;color:#fff;padding:20px 23px}
+.capacity h3{font-size:1.45rem;margin:4px 0 12px}.capacity .mini{color:#b3edce;font-size:.69rem}
+.slots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.slots button{padding:6px 14px;color:#f2fcf5;background:none;border-color:#6d9690;min-height:37px}
+.slots button[aria-pressed=true]{color:#163b37;background:#b5f4d1;border-color:#b5f4d1}
+.slots span{font-size:.88rem;margin-left:4px}
+#gap{font-weight:600;color:#e1fbec;margin:13px 0 3px;line-height:1.28;font-size:1.06rem;letter-spacing:-.01em}
+.capacity p{font-size:.89rem;line-height:1.4;color:#def0ed}.capacity .assume{margin-top:10px;color:#c8e2de;font-size:.8rem}
+.audit{padding:22px}.audit h3{font-size:1.24rem;margin:7px 0 12px}.audit progress{height:8px;margin:6px 0 11px}
+.audit p,.audit .line{font-size:.855rem}.audit p{margin-top:9px;line-height:1.46}
+#calibration{margin-top:14px;padding-top:14px}.blocks{gap:4px;margin:10px 0}.blocks i{height:13px}
+#calibration b{font-size:.92rem}.grid{align-items:start}.show-slots .plot{align-self:stretch}.show-slots #visual{margin-block:auto;padding-top:9px}
+.show-slots #chart{height:clamp(235px,25vw,315px)}
+#rescue,.again{display:inline-block;margin-top:12px;align-self:flex-start}.again{font-size:.92rem}.key{margin-top:8px}
+#response{font-weight:600}.caution,.host{font-size:.84rem}.participant{padding:11px 15px;border:1px solid #b7d9cd;background:#e8f5ed;border-radius:10px;font-size:.9rem;margin-bottom:15px}
+.prose{padding:clamp(18px,4vw,48px)}.prose p{line-height:1.67}.prose h3{font-size:1.25rem}
+.prose h2{font-size:1.47rem;margin:32px 0 10px}.prose h2:first-child{margin-top:0}
+.secondary{color:#b8e3d4}.mast .secondary{color:#b8e3d4;text-decoration:none;font-size:.9rem}
+.eyebrow{font-size:.8rem;color:#4c6568;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.report{max-width:1020px;margin:28px auto 30px}.report h1{margin:13px 0 8px}
+.report .intro{font-size:1.08rem;margin:10px 0 25px;line-height:1.55;max-width:68ch}
+.report .card{margin-top:14px}.report h2{font-size:1.45rem}.report .card>p{margin:12px 0;font-size:1rem;line-height:1.55;max-width:79ch}
+.report h3{font-size:1.13rem;margin:22px 0 9px}
+.report .foot{color:#4b6666;font-size:.88rem!important}.report p.foot:last-child{margin-bottom:0}
+.report .row{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row label{font-size:.89rem;font-weight:600}.row select{margin-left:10px}
+.report details{margin-top:20px}.report details+details{margin-top:0}
+.report details p{padding:0 0 13px;max-width:78ch;color:#324e51}.report details p+p{margin-top:0}
+.report table{font-variant-numeric:tabular-nums}.report th{background:#edf5f1;color:#314e4c}
+.report td:first-child{font-weight:600}.report select{max-width:100%}.report a{overflow-wrap:anywhere}
+.report td,.report th{font-size:.915rem;padding:14px 10px}.report button.primary{font-size:1rem}
+.report .primary{display:inline-block;margin-top:10px}
+.linkrow{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px}.kicker{letter-spacing:1.22px}
+@media(max-width:930px){.rail{grid-template-columns:1fr 1fr}.rail .audit:only-child,.capacity[hidden]+.audit{grid-column:1/-1}
+.heading{align-items:start;gap:12px}.heading>div{flex:1;min-width:min(390px,100%)}.heading h1{font-size:2.45rem}
+.scenario{align-self:end}.show-slots #chart{height:248px}
+}
+@media(max-width:760px){.mastrow{padding-top:12px;gap:5px}.mast nav{order:3;flex-basis:100%;gap:8px;justify-content:space-between}
+.mast nav a{font-size:.86rem}.rail{grid-template-columns:1fr}.measure>span{font-size:.83rem}
+.wrap{width:92%}.heading{padding-top:20px}.heading h1{font-size:2.18rem}.intro{font-size:.94rem;line-height:1.4}
+.snapshot{font-size:.77rem}.scenario{flex-basis:100%;width:100%;display:flex}.scenario select{margin:0;width:auto;flex:1;min-width:0}
+.safety{font-size:.8rem;margin:0 0 14px}.measure{padding:11px}.measure strong{font-size:1.43rem}
+.grid{gap:13px}.capacity,.audit,.card{padding:17px}
+#chart,.show-slots #chart{height:209px}
+.plothead{align-items:center}.big{font-size:.87rem}.big strong{font-size:2.2rem;display:block}
+.range{max-width:48%;font-size:.78rem;padding:8px}.range b{font-size:1rem}
+.mini{font-size:.66rem;letter-spacing:.06em}.plothead>div:first-child{max-width:51%}
+.lower{margin-top:15px;padding-top:12px}.lower a{margin-left:0}.report .row label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report select{margin-left:0}
+.report .data,.report .data tbody,.report .data tr{display:block;min-width:0}
+.report .data thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.report .data tr{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0}
+.report .data td{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:.87rem;text-align:right}
+.report .data td:not(:first-child):before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
+.report .data td:first-child{background:#e6f2ed}.report .data td:last-child{border:none}.host{order:3;flex-basis:100%}
+}
+@media(max-width:355px){.mast nav a{font-size:.8rem}.measure>span{font-size:.78rem}.measure{padding:10px 8px}.plothead{flex-wrap:wrap}.range{max-width:100%}.plothead>div:first-child{max-width:100%}.scenario{gap:6px}.scenario select{font-size:.85rem}.snapshot{font-size:.72rem}}
+@media print{.capacity,.measure[aria-pressed=true]{color:#102e32;border:1px solid #677;background:#fff}.capacity *{color:#102e32!important}.slots button{display:none}.slots button[aria-pressed=true]{display:block}.rescue,.again,.participant,.linkrow{display:none!important}#chart,.show-slots #chart{height:215px}.measure{display:none}.card{box-shadow:none}.prose h2{break-after:avoid}#gap{color:#102e32}}
+.choices,#inputs,.actionrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.choices label{display:block;min-width:0;font-weight:600;color:#385657;font-size:.91rem}
+.choices label:first-child{flex:2;min-width:min(100%,248px)}.choices label+label{flex:1;min-width:146px}
+.choices select{display:block;width:100%;margin-top:6px;border-color:#b8cdc4}
+#facts{font-weight:500;background:#e5f2ed;color:#16493f;margin:20px 0 15px;border-radius:9px;padding:16px 19px}
+.report fieldset{margin:24px 0 14px;padding:0;border:0;min-width:0}
+.report legend{font-weight:600;margin-bottom:12px}
+#inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr));gap:9px}
+#inputs label{display:flex;gap:10px;padding:12px;border:1px solid var(--rule);border-radius:9px;align-items:center;cursor:pointer;font-size:.93rem}
+#inputs label:has(:checked){background:#e3f4eb;border-color:#508378}
+#inputs label:has(:disabled){color:#5a6765;cursor:auto;background:#f4f5f3}
+#inputs input{accent-color:var(--teal);width:19px;height:19px;margin:0}
+.actionrow button.primary{margin:0}.actionrow button:disabled{background:#576b68;cursor:default}
+#message:empty{display:none}#verdict{scroll-margin:15px}.cautionText{color:#904018}
+.report .data{margin-top:18px}.report details .data{margin:0}.report details a{display:inline}
+@media(max-width:580px){.choices label:first-child{flex-basis:100%}.choices select{padding-inline:8px}.report table{max-width:100%}#facts{font-size:.92rem;padding:13px}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="mast"><div class="wrap mastrow">  <a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Clinostat</a>
+<nav aria-label="Main"><a href="index.html#outlook">Forecast</a><a href="index.html#replay">Replay</a><a href="performance.html">Accuracy</a><a href="index.html#methods">Guide</a></nav>
+<a class="secondary" href="privacy.html">Privacy</a></div></header>
+<main id="main" tabindex="-1" class="wrap report">
+<div class="eyebrow" id="study">Historical exercise &nbsp; / &nbsp; Fictional data</div>
+<h1>Do extra factors help?</h1>
+<p class="intro">Test whether an earlier signal, such as a closure or change in temperature, helps predict a later week. Both approaches use the same 16 test weeks.</p>
+<p class="safety"><strong>Fictional examples only.</strong> This experiment uses a separate practice dataset. Your choices have no effect on the Tara Clinic forecast. Never use for care, staffing, scheduling or purchases.</p>
+<form id="experiment" class="card">
+<div class="choices"><label>Measure<select id="metric"></select></label><label>Weeks ahead<select id="h"><option value="1">1 week</option><option value="2" selected>2 weeks</option><option value="4">4 weeks</option></select></label></div>
+<fieldset><legend>Choose up to three factors</legend><div id="inputs"></div></fieldset>
+<p id="picked" class="foot" role="status"></p>
+<div class="actionrow"><button class="primary" type="button" id="run">Test factors</button><button class="quiet" type="button" id="clear">Reset</button></div>
+<p id="message" role="status"></p>
+<noscript>JavaScript is required to run the exercise.</noscript>
+</form>
+<section id="result" class="card" hidden><h2 tabindex="-1" id="verdict"></h2>
+<p id="reason"></p><table class="data"><thead><tr><th>Test</th><th>Average error</th><th>Inside 90% range</th><th>Average width</th></tr></thead><tbody id="scored"></tbody></table>
+<p class="foot" id="units"></p><details><summary>Individual test weeks</summary><div><table class="data"><thead><tr><th>Week ending</th><th>Observed</th><th>History only</th><th>Extra factors offered</th></tr></thead><tbody id="weeks"></tbody></table></div></details></section>
+<section class="card"><h2>How to read this test</h2>
+<p>Lower average error is better. A wider range can cover more weeks without giving a more precise estimate. Check both the error and the width.</p>
+<p>Each example uses 112 fictional weeks. The first approach chooses a method using the measure’s own history. The second can also choose methods that use the extra factors. If the same method wins twice, the result can stay the same.</p>
+<p>All factors come from earlier weeks. The exercise uses invented patterns that can coincide by chance. A lower error here does not establish cause or predict what would work at a real facility.</p>
+</section>
+</main>
+<footer class="wrap"><span>Clinostat &nbsp; · &nbsp; Student research &nbsp; · &nbsp; <a href="privacy.html">Safety &amp; privacy</a></span><a href="index.html">Open forecast →</a></footer>
+<script>const HOSTED_DEMO=true || (typeof location==='undefined' || location.protocol!=='file:');/* Independent, offline research-only local aggregate forecasting.
+   No networking, storage, personal records, staffing decisions, or order logic.
+   Candidate selection, interval calibration and later evaluation separated by
+   target-availability gaps. Not a clinical or operational decision system. */
+'use strict';
+const SCHEMA=['week_ending','appointments_requested','visits_completed','available_slots','scheduled_staff_hours','worked_staff_hours','consumable_units_used'];
+const MIN_WEEKS=96,MAX_WEEKS=260,BLOCK=16,DAY=86400000;
+const LABELS={appointments_requested:'Appointment requests',visits_completed:'Completed visits',worked_staff_hours:'Worked staff hours',consumable_units_used:'Consumable units used'};
+const CANDIDATES=['persistence','mean4','seasonal','ridge','boosted_stumps','median_ensemble','damped_trend','seasonal_shift','tiny_neural'];
+const CONTEXT_CANDIDATES=['context_ridge','context_boosted','context_ensemble'];
+const ML=['ridge','boosted_stumps','median_ensemble'];
+const BASE=['persistence','mean4','seasonal'];
+const MODEL_NAMES={persistence:'Last observation',mean4:'4-week mean',seasonal:'Year-ago week (or persistence)',ridge:'Regularized autoregression',boosted_stumps:'Gradient-boosted trees',median_ensemble:'Median ensemble',damped_trend:'Damped local trend',seasonal_shift:'Seasonal change blend',tiny_neural:'Small neural network',context_ridge:'Context-enhanced regression',context_boosted:'Context-enhanced trees',context_ensemble:'Context ensemble'};
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const med=a=>{let b=[...a].sort((x,y)=>x-y),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2};
+const clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+const mae=(a,b)=>avg(a.map((v,i)=>Math.abs(v-b[i])));
+const rmse=(a,b)=>Math.sqrt(avg(a.map((v,i)=>(v-b[i])**2)));
+function iso(d){return new Date(d).toISOString().slice(0,10)}
+function todayUTC(){return iso(Date.now())}
+function validDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&iso(Date.parse(d))===d&&new Date(d+'T00:00:00Z').getUTCDay()===6}
+function parseCSV(text,asof=todayUTC()){
+ if(typeof text!=='string'||text.length>1_000_000)throw Error('CSV exceeds 1 MB.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(asof)||!Number.isFinite(Date.parse(asof)))throw Error('Invalid review date.');
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ const split=s=>s.split(',').map(x=>x.trim().replace(/^"([^"]*)"$/,'$1'));
+ if(split(lines.shift()||'').join(',')!==SCHEMA.join(','))throw Error('The file must use the exact seven aggregate columns. No extra columns or identifiers.');
+ if(lines.length<MIN_WEEKS||lines.length>MAX_WEEKS)throw Error('Provide 96 to 260 consecutive historical weekly observations.');
+ const rows=lines.map((line,i)=>{
+   const fields=split(line);
+   if(fields.length!==SCHEMA.length)throw Error('Invalid column count in row '+(i+2)+'.');
+   if(!validDate(fields[0])||fields[0]>asof)throw Error('Invalid Saturday or future date in row '+(i+2)+'.');
+   const values=fields.slice(1).map((v,j)=>{
+     if(!/^\d+(\.\d{1,3})?$/.test(v)||!Number.isFinite(+v)||+v>1e8||(![3,4].includes(j)&&!Number.isInteger(+v)))throw Error('Missing, nonnumeric, negative or invalid aggregate in row '+(i+2)+'.');
+     return +v;
+   });
+   return [fields[0],...values];
+ }).sort((a,b)=>a[0].localeCompare(b[0]));
+ for(let i=1;i<rows.length;i++)if(Date.parse(rows[i][0])-Date.parse(rows[i-1][0])!==7*DAY)throw Error('Reporting weeks must be unique and consecutive.');
+ return rows;
+}
+function synthetic(asof=todayUTC(),n=112){
+ let d=new Date(asof+'T00:00:00Z');d=new Date(d.valueOf()-((d.getUTCDay()+1)%7)*DAY);
+ // Purely generated seasonal data, not a real clinic or evidence of performance.
+ return Array.from({length:n},(_,i)=>{
+   let w=iso(d.valueOf()-(n-1-i)*7*DAY);
+   let seasonal=28*Math.sin(i*2*Math.PI/52.18)+8*Math.cos(i*4*Math.PI/52.18);
+   let noise=((i*29+17)%19)-9,req=Math.max(30,Math.round(210+.55*i+seasonal+noise));
+   let visits=Math.round(req*.87+((i*17)%7)-3),slots=Math.round(240+.5*i+10*Math.sin(i*2*Math.PI/52.18)),sch=Math.round(320+.7*i),worked=Math.round(sch-(i*13)%22);
+   return [w,req,visits,slots,sch,worked,Math.round(1.7*visits+15*Math.cos(i*2*Math.PI/52.18))];
+ });
+}
+function features(y,dates,i,h){
+ const v=y.map(Math.log1p),last=v[i],recent=v.slice(i-3,i+1),target=Date.parse(dates[i])+h*7*DAY,t=2*Math.PI*(target/(DAY*365.2425));
+ const prev=i+h-52,yearAgo=prev>=0?v[prev]-last:0;
+ return [last,v[i-1]-last,v[i-2]-last,v[i-4]-last,v[i-8]-last,
+   avg(recent)-last,Math.sqrt(avg(recent.map(x=>(x-avg(recent))**2))),
+   Math.sin(t),Math.cos(t),yearAgo,prev>=0?1:0];
+}
+function fitRidge(x,y,alpha=5){
+ const n=x.length,d=x[0].length,mu=Array.from({length:d},(_,j)=>avg(x.map(r=>r[j]))),sd=mu.map((m,j)=>Math.max(1e-8,Math.sqrt(avg(x.map(r=>(r[j]-m)**2))))),ym=avg(y);
+ const zs=x.map(r=>r.map((v,j)=>(v-mu[j])/sd[j])),aug=Array.from({length:d},(_,j)=>Array.from({length:d+1},(_,k)=>k===d?zs.reduce((s,z,i)=>s+z[j]*(y[i]-ym),0):zs.reduce((s,z)=>s+z[j]*z[k],0)+(j===k?alpha:0)));
+ for(let j=0;j<d;j++){
+   let pivot=j;for(let k=j+1;k<d;k++)if(Math.abs(aug[k][j])>Math.abs(aug[pivot][j]))pivot=k;
+   [aug[j],aug[pivot]]=[aug[pivot],aug[j]];let div=aug[j][j];if(Math.abs(div)<1e-12)throw Error('Singular ridge system.');
+   for(let k=j;k<=d;k++)aug[j][k]/=div;
+   for(let r=0;r<d;r++)if(r!==j){let f=aug[r][j];for(let k=j;k<=d;k++)aug[r][k]-=f*aug[j][k]}
+ }
+ const coef=aug.map(r=>r[d]);
+ return row=>ym+coef.reduce((s,w,j)=>s+w*(row[j]-mu[j])/sd[j],0);
+}
+function fitBoost(x,y){
+ const base=avg(y),p=y.map(()=>base),trees=[],rate=.12,d=x[0].length;
+ // Gradient boosting of shallow regression trees, fixed hyperparameters.
+ for(let iter=0;iter<25;iter++){
+   const r=y.map((v,i)=>v-p[i]);let best=null;
+   for(let j=0;j<d;j++){
+     const sorted=x.map((v,i)=>[v[j],i]).sort((a,b)=>a[0]-b[0]);
+     const total=r.reduce((s,v)=>s+v,0);let sum=0;
+     for(let k=0;k<sorted.length-1;k++){
+       sum+=r[sorted[k][1]];
+       if(k+1<5||sorted.length-k-1<5||sorted[k][0]===sorted[k+1][0])continue;
+       let l=sum/(k+1),rr=(total-sum)/(sorted.length-k-1);
+       let gain=(k+1)*l*l+(sorted.length-k-1)*rr*rr;
+       if(!best||gain>best.gain)best={j,t:(sorted[k][0]+sorted[k+1][0])/2,l,rr,gain};
+     }
+   }
+   if(!best)break;
+   trees.push(best);for(let i=0;i<x.length;i++)p[i]+=rate*(x[i][best.j]<=best.t?best.l:best.rr);
+ }
+ return row=>base+trees.reduce((s,t)=>s+rate*(row[t.j]<=t.t?t.l:t.rr),0);
+}
+// Small, fixed, deterministic neural network; no external weights or services.
+function fitTinyNeural(x,y){
+ const n=x.length,d=x[0].length,k=6,mu=Array.from({length:d},(_,j)=>avg(x.map(r=>r[j]))),sd=mu.map((m,j)=>Math.max(1e-6,Math.sqrt(avg(x.map(r=>(r[j]-m)**2))))),ym=avg(y),ys=Math.max(.02,Math.sqrt(avg(y.map(v=>(v-ym)**2))));
+ const z=x.map(r=>r.map((v,j)=>clamp((v-mu[j])/sd[j],-5,5))),t=y.map(v=>clamp((v-ym)/ys,-5,5));
+ let w=Array.from({length:k},(_,a)=>Array.from({length:d},(_,j)=>.13*Math.sin((a+1)*17+(j+1)*11))),b=Array(k).fill(0),u=Array.from({length:k},(_,a)=>.10*Math.cos((a+1)*13)),c=0;
+ for(let ep=0;ep<36;ep++){
+  let gw=Array.from({length:k},()=>Array(d).fill(0)),gb=Array(k).fill(0),gu=Array(k).fill(0),gc=0;
+  for(let i=0;i<n;i++){
+   const a=w.map((r,j)=>Math.tanh(b[j]+r.reduce((ss,v,l)=>ss+v*z[i][l],0))),e=clamp(c+u.reduce((ss,v,j)=>ss+v*a[j],0)-t[i],-5,5);gc+=e;
+   for(let j=0;j<k;j++){gu[j]+=e*a[j];const v=e*u[j]*(1-a[j]*a[j]);gb[j]+=v;for(let l=0;l<d;l++)gw[j][l]+=v*z[i][l]}
+  }
+  const lr=.055/n;c-=lr*gc;
+  for(let j=0;j<k;j++){u[j]-=lr*gu[j]+.001*u[j];b[j]-=lr*gb[j];for(let l=0;l<d;l++)w[j][l]-=lr*gw[j][l]+.001*w[j][l]}
+ }
+ return row=>{const z=row.map((v,j)=>clamp((v-mu[j])/sd[j],-5,5));return ym+ys*(c+u.reduce((ss,v,j)=>ss+v*Math.tanh(b[j]+w[j].reduce((s,a,l)=>s+a*z[l],0)),0))};
+}
+// Covariates are lagged one full reporting week. No contemporaneous or future
+// observed predictors; calendar seasonality is already known in base features.
+function contextFeatures(aux,origin){
+ return aux.flatMap(col=>{
+  const z=Math.asinh(col[origin-1]),m=avg(col.slice(origin-4,origin).map(Math.asinh));
+  return [z,z-m,z-Math.asinh(col[origin-4])];
+ });
+}
+function predictAt(y,dates,origin,h,aux=[]){
+ if(![1,2,4].includes(h)||origin<20||origin>=y.length)throw Error('Invalid forecast origin or horizon.');
+ // Every training target known at this origin. No future rows passed into fit.
+ let x=[],t=[];
+ for(let i=8;i+h<=origin;i++){x.push(features(y,dates,i,h));t.push(Math.log1p(y[i+h])-Math.log1p(y[i]))}
+ if(x.length<12)throw Error('Not enough past observations for research fit.');
+ const last=y[origin],feat=features(y,dates,origin,h),inv=z=>Math.max(0,Math.expm1(clamp(Math.log1p(last)+z,0,Math.log1p(1e8))));
+ const pred={persistence:last,mean4:avg(y.slice(origin-3,origin+1)),seasonal:origin+h>=52?y[origin+h-52]:last,ridge:inv(fitRidge(x,t)(feat)),boosted_stumps:inv(fitBoost(x,t)(feat))};
+ pred.median_ensemble=med(Object.values(pred));
+ const rlog=y.slice(origin-7,origin+1).map(Math.log1p),recent=med(rlog.slice(4))-med(rlog.slice(0,4));
+ pred.damped_trend=inv(clamp(recent*h/4,-.7,.7)*.55);
+ const prev=origin-52;
+ pred.seasonal_shift=prev>=0?inv(.55*clamp(Math.log1p(y[prev+h])-Math.log1p(y[prev]),-1,1)+.15*clamp(recent*h/4,-.7,.7)):pred.damped_trend;
+ pred.tiny_neural=inv(fitTinyNeural(x,t)(feat));
+ if(aux.length){
+  const xc=x.map((row,j)=>row.concat(contextFeatures(aux,j+8))),fc=feat.concat(contextFeatures(aux,origin));
+  pred.context_ridge=inv(fitRidge(xc,t,10)(fc));
+  pred.context_boosted=inv(fitBoost(xc,t)(fc));
+  pred.context_ensemble=med([pred.context_ridge,pred.context_boosted,pred.median_ensemble]);
+ }
+ if(Object.values(pred).some(v=>!Number.isFinite(v)||v<0))throw Error('Nonfinite forecast rejected.');
+ return pred;
+}
+function temporalSplit(n,h){
+ const holdStart=n-h-BLOCK,holdEnd=n-h-1,calEnd=holdStart-h-1,calStart=calEnd-BLOCK+1,devEnd=calStart-h-1,devStart=devEnd-BLOCK+1;
+ if(devStart<20||devEnd+h>=calStart||calEnd+h>=holdStart)throw Error('Invalid temporal split.');
+ return {development:[devStart,devEnd],calibration:[calStart,calEnd],holdout:[holdStart,holdEnd]};
+}
+function qConformal(a,level){const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.ceil((s.length+1)*level)-1)]}
+function analyzeFacility(rows,metric,h,asof=todayUTC(),mode="historical"){
+ const j=SCHEMA.indexOf(metric);if(!Object.prototype.hasOwnProperty.call(LABELS,metric))throw Error('Unsupported aggregate measure.');
+ return analyzeSeries(rows.map(r=>r[j]),rows.map(r=>r[0]),metric,h,asof,mode);
+}
+// Also reusable for clearly identified public aggregate proxy series; never
+// relabel them as a facility's real appointment, staff or inventory data.
+function analyzeSeries(y,dates,metric,h,asof=todayUTC(),mode="historical",intervalMode="envelope",aux=[]){
+ if(y.length<MIN_WEEKS||y.length>MAX_WEEKS||y.length!==dates.length)throw Error('Insufficient history.');
+ if(y.some(v=>!Number.isFinite(v)||v<0||v>1e8)||dates.some((d,i)=>!validDate(d)||d>asof||(i>0&&Date.parse(d)-Date.parse(dates[i-1])!==7*DAY)))throw Error('Series contains invalid values or nonconsecutive dates.');
+ if(!Array.isArray(aux)||aux.length>3||aux.some(c=>!Array.isArray(c)||c.length!==y.length||c.some(v=>!Number.isFinite(v)||Math.abs(v)>1e8)))throw Error('Invalid or incomplete context series.');
+ const pool=aux.length?CANDIDATES.concat(CONTEXT_CANDIDATES):CANDIDATES;
+ const split=temporalSplit(y.length,h);
+ const preds=(range)=>Array.from({length:range[1]-range[0]+1},(_,k)=>{let i=range[0]+k;return {origin:i,target:i+h,actual:y[i+h],...predictAt(y,dates,i,h,aux)}});
+ const dev=preds(split.development),cal=preds(split.calibration),hold=preds(split.holdout),score=(rs,m)=>mae(rs.map(r=>r.actual),rs.map(r=>r[m]));
+ const best=arr=>[...arr].sort((a,b)=>score(dev,a)-score(dev,b)||arr.indexOf(a)-arr.indexOf(b))[0];
+ const selected=best(pool),targetOnly=best(CANDIDATES),baseline=best(BASE),radius90=qConformal(cal.map(r=>Math.abs(r.actual-r[selected])),.9),radius50=qConformal(cal.map(r=>Math.abs(r.actual-r[selected])),.5);
+ // Exploratory conservative envelope: original-scale and log-scale residuals
+ // calibrated on the same separate block; wider intervals may not be useful.
+ // This modification was considered after observing proxy undercoverage.
+ const logErrors=cal.map(r=>Math.abs(Math.log1p(r.actual)-Math.log1p(r[selected])));
+ const log90=qConformal(logErrors,.9),log50=qConformal(logErrors,.5);
+ function bounds(p,r,l){
+   const rawLo=Math.max(0,p-r),rawHi=p+r;
+   if(intervalMode==='raw')return [rawLo,rawHi];
+   return [Math.max(0,Math.min(rawLo,Math.expm1(Math.log1p(p)-l))),Math.min(1e8,Math.max(rawHi,Math.expm1(Math.log1p(p)+l)))];
+ }
+ const evaluated=hold.map(r=>{const [lo90,hi90]=bounds(r[selected],radius90,log90),[lo50,hi50]=bounds(r[selected],radius50,log50);return {...r,lo90,hi90,lo50,hi50}});
+ const cov90=avg(evaluated.map(r=>+(r.lo90<=r.actual&&r.actual<=r.hi90))),cov50=avg(evaluated.map(r=>+(r.lo50<=r.actual&&r.actual<=r.hi50)));
+ const m=score(hold,selected),b=score(hold,baseline),gain=b>0?100*(b-m)/b:0;
+ const flags=[],age=(Date.parse(asof)-Date.parse(dates[dates.length-1]))/DAY;
+ if(age>14||age<0)flags.push('Stale or future-dated data; no experimental output.');
+ if(aux.length&&CONTEXT_CANDIDATES.includes(selected)&&m>=score(hold,targetOnly))flags.push('The context-enhanced candidate did not improve on the target-only model in the final test.');
+ if(m>=b)flags.push('The selected candidate did not improve on its development-selected simple benchmark in the holdout.');
+ if(cov90<.85)flags.push('The nominal 90% interval contained fewer than 85% of holdout outcomes.');
+ if(!Number.isFinite(m)||!Number.isFinite(radius90))flags.push('Numerical quality check failed.');
+ if(y.slice(-8).every(v=>v===0))flags.push('Recent series is all zero; the meaning of zero reporting must be reviewed.');
+ // No real-facility forward release in this research prototype. A real
+ // prospective study requires independent institutional oversight.
+ const date=iso(Date.parse(dates[dates.length-1])+h*7*DAY);
+ if(mode!=="synthetic")flags.push("Forward research estimate withheld: only the generated fictional example may show a future estimate.");
+ if(date<=asof)flags.push('Target date is not in the future.');
+ const permitted=mode==="synthetic"&&flags.length===0;
+ const next=permitted?predictAt(y,dates,y.length-1,h,aux)[selected]:null;
+ const [nextLo,nextHi]=permitted?bounds(next,radius90,log90):[null,null];
+ return {n:y.length,metric,h,selected,baseline,split,development:dev,calibration:cal,holdout:evaluated,devScores:pool.map(k=>({model:k,mae:score(dev,k)})),contextCount:aux.length,targetOnlySelected:targetOnly,targetOnlyMAE:score(hold,targetOnly),holdoutMAE:m,baselineMAE:b,holdoutRMSE:rmse(hold.map(r=>r.actual),hold.map(r=>r[selected])),gain,cov90,cov50,radius90,radius50,log90,log50,intervalMode,mean90Width:avg(evaluated.map(r=>r.hi90-r.lo90)),flags,latest:dates[dates.length-1],date,estimate:permitted?next:null,lo:permitted?nextLo:null,hi:permitted?nextHi:null,age,permitted};
+}
+// Audit-only comparison. Shorter windows are never automatically promoted.
+// All windows choose their model on the SAME pre-calibration development block.
+function recentWindowForecast(y,dates,origin,h,aux,window){
+ if(![26,52].includes(window))throw Error('Unsupported training window.');
+ const start=Math.max(0,origin-window+1),end=origin+1;
+ return predictAt(y.slice(start,end),dates.slice(start,end),end-start-1,h,aux.map(col=>col.slice(start,end)));
+}
+function windowDiagnostics(y,dates,h,aux,full){
+ const pool=aux.length?CANDIDATES.concat(CONTEXT_CANDIDATES):CANDIDATES;
+ const bounds=full.split,origin=Math.min(...[1,2,4].map(k=>temporalSplit(y.length,k).holdout[0]));
+ // Common fixed scaling denominator uses only observations available at the earliest
+ // final-test origin across all three horizons (the four-week horizon). A constant past series makes scaled error undefined.
+ const differences=y.slice(1,origin+1).map((v,i)=>Math.abs(v-y[i])),scale=avg(differences);
+ const metric=(rs,name)=>{
+  const error=rs.map(r=>r[name]-r.actual),m=avg(error.map(Math.abs));
+  return {mae:m,rmse:Math.sqrt(avg(error.map(v=>v*v))),mase:scale>0?m/scale:null,bias:avg(error),n:rs.length};
+ };
+ const persistence=metric(full.holdout,'persistence');
+ const summarize=(name,selection,dev,hold)=>({
+  window:name,model:selection,developmentMAE:metric(dev,selection).mae,
+  ...metric(hold,selection),persistenceMAE:persistence.mae,
+  relativePersistence:persistence.mae>0?100*(1-metric(hold,selection).mae/persistence.mae):null
+ });
+ const rows=[summarize('Expanding',full.selected,full.development,full.holdout)];
+ for(const window of [26,52]){
+  const collect=range=>Array.from({length:range[1]-range[0]+1},(_,j)=>{
+   const i=range[0]+j;return {origin:i,target:i+h,actual:y[i+h],...recentWindowForecast(y,dates,i,h,aux,window)};
+  });
+  const dev=collect(bounds.development);
+  const selected=[...pool].sort((a,b)=>metric(dev,a).mae-metric(dev,b).mae||pool.indexOf(a)-pool.indexOf(b))[0];
+  const hold=collect(bounds.holdout);
+  if(hold.some((r,i)=>r.origin!==full.holdout[i].origin||r.target!==full.holdout[i].target||r.actual!==full.holdout[i].actual))throw Error('Unmatched diagnostic cases.');
+  rows.push(summarize(window+' weeks',selected,dev,hold));
+ }
+ const winner=rows.reduce((a,b)=>b.developmentMAE<a.developmentMAE?b:a);
+ return {rows,developmentSelectedWindow:winner.window,developmentSelectedModel:winner.model,developmentSelectedMAE:winner.mae,scale:scale>0?scale:null,
+  persistenceMAE:persistence.mae,persistenceMASE:persistence.mase,holdoutCases:full.holdout.length,
+  selection:'Chronological development only; final scores diagnostic; no change to deployed or forward model.'};
+}
+// Paired research-only quarterly cadence ablation. t denotes the TARGET
+// reporting week; t-12 and t-13 always predate the origin for h=1,2,4.
+function quarterlyVisitAt(y,dates,origin,h,visits,aux=[]){
+ if(![1,2,4].includes(h)||origin<20||origin>=y.length||visits.length!==y.length)throw Error('Invalid cadence test scope.');
+ const first=Math.max(8,13-h),base=[],extended=[],outcomes=[];
+ const common=i=>features(y,dates,i,h).concat(aux.length?contextFeatures(aux,i):[]);
+ const cadence=i=>[Math.log1p(visits[i+h-12]),Math.log1p(visits[i+h-13])];
+ for(let i=first;i+h<=origin;i++){
+  const f=common(i);base.push(f);extended.push(f.concat(cadence(i)));outcomes.push(Math.log1p(y[i+h])-Math.log1p(y[i]));
+ }
+ if(base.length<12)throw Error('Insufficient prior cases for quarterly ablation.');
+ const f=common(origin),alpha=aux.length?10:5;
+ const inverse=z=>Math.max(0,Math.expm1(clamp(Math.log1p(y[origin])+z,0,Math.log1p(1e8))));
+ const a=inverse(fitRidge(base,outcomes,alpha)(f)),b=inverse(fitRidge(extended,outcomes,alpha)(f.concat(cadence(origin))));
+ if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('Nonfinite cadence test.');
+ return {base:a,cadence:b};
+}
+function quarterlyVisitDiagnostic(y,dates,h,visits,aux,full){
+ if(visits.some(v=>!Number.isFinite(v)||v<0||v>1e8))throw Error('Invalid completed-visit series.');
+ const score=range=>{
+  const records=Array.from({length:range[1]-range[0]+1},(_,j)=>{
+   const i=range[0]+j;return {origin:i,target:i+h,actual:y[i+h],...quarterlyVisitAt(y,dates,i,h,visits,aux)};
+  });
+  return {records,baseMAE:avg(records.map(r=>Math.abs(r.actual-r.base))),cadenceMAE:avg(records.map(r=>Math.abs(r.actual-r.cadence)))};
+ };
+ const development=score(full.split.development),hold=score(full.split.holdout);
+ if(hold.records.some((r,i)=>r.origin!==full.holdout[i].origin||r.target!==full.holdout[i].target||r.actual!==full.holdout[i].actual))throw Error('Unmatched cadence cases.');
+ return {developmentBaseMAE:development.baseMAE,developmentCadenceMAE:development.cadenceMAE,baseMAE:hold.baseMAE,cadenceMAE:hold.cadenceMAE,primaryMAE:full.holdoutMAE,n:hold.records.length,relativeReduction:hold.baseMAE>0?100*(1-hold.cadenceMAE/hold.baseMAE):null,developmentChoice:development.cadenceMAE<development.baseMAE?'quarterly':'base',status:'Diagnostic only; no automatic promotion or forward output.'};
+}
+if(typeof module!=='undefined')module.exports={SCHEMA,MIN_WEEKS,MAX_WEEKS,CANDIDATES,CONTEXT_CANDIDATES,MODEL_NAMES,parseCSV,synthetic,temporalSplit,predictAt,analyzeFacility,analyzeSeries,features,fitRidge,fitBoost,recentWindowForecast,windowDiagnostics,quarterlyVisitAt,quarterlyVisitDiagnostic};
+
+/* Facility research workflow: strict single-series inputs, never operational output. */
+'use strict';
+const METRICS={
+ ed_arrivals:{label:'Emergency department arrivals',unit:'arrivals',description:'Total ED arrivals during each finalized reporting week.'},
+ weekly_admissions:{label:'Inpatient admissions',unit:'admissions',description:'Total inpatient admissions during each finalized reporting week.'},
+ inpatient_beds_used_avg:{label:'Average occupied inpatient beds',unit:'beds',decimal:true,description:'Weekly average occupied inpatient beds, not licensed capacity or required beds.'},
+ appointments_requested:{label:'Appointment requests',unit:'requests',description:'Total requests recorded during each finalized reporting week.'},
+ visits_completed:{label:'Completed visits',unit:'visits',description:'Total completed visits during each finalized reporting week.'},
+ worked_staff_hours:{label:'Observed staff hours worked',unit:'hours',decimal:true,description:'Actual aggregate hours worked, across a stable team scope. Not hours needed.'},
+ consumable_units_used:{label:'Observed non-medication consumable use',unit:'units',description:'Observed units used of one consistently defined routine non-medication item. Not purchase quantities.'},
+ stockout_incidents:{label:'Recorded stockout incidents',unit:'incidents',description:'Count observed stockout incidents for a consistently defined non-medication item or item group. Not an inventory order or shortage recommendation.'},
+ unfilled_staff_hours:{label:'Recorded unfilled staff hours',unit:'hours',decimal:true,description:'Observed unfilled hours against a stable, institution-defined schedule. Not a recommendation for staffing levels.'}
+};
+const SETTINGS={hospital:['ed_arrivals','weekly_admissions','inpatient_beds_used_avg','worked_staff_hours','consumable_units_used','stockout_incidents','unfilled_staff_hours'],clinic:['appointments_requested','visits_completed','worked_staff_hours','consumable_units_used','stockout_incidents','unfilled_staff_hours']};
+function localReviewDate(d=new Date()){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function lastClosedSaturday(asof){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(asof)||!Number.isFinite(Date.parse(asof))||iso(Date.parse(asof))!==asof)throw Error('Invalid review date.');
+ const d=new Date(asof+'T00:00:00Z');
+ return iso(+d-(((d.getUTCDay()+1)%7)||7)*DAY);
+}
+function metricSpec(metric){if(!Object.prototype.hasOwnProperty.call(METRICS,metric))throw Error('Unknown aggregate measure.');return METRICS[metric]}
+function parseSeriesCSV(text,metric,asof=localReviewDate()){
+ const spec=metricSpec(metric),closed=lastClosedSaturday(asof);
+ if(typeof text!=='string'||text.length>1_000_000)throw Error('CSV exceeds 1 MB.');
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ const split=line=>line.split(',').map(x=>x.trim().replace(/^"([^"]*)"$/,'$1'));
+ const header=split(lines.shift()||'').join(',');
+ let rows;
+ if(header===SCHEMA.join(',')&&SCHEMA.includes(metric)){
+  rows=parseCSV(text,closed).map(r=>[r[0],r[SCHEMA.indexOf(metric)]]);
+ }else{
+  if(header!=='week_ending,'+metric)throw Error('Use the exact two columns in the selected measure’s CSV template. No identifiers or extra fields.');
+  if(lines.length<MIN_WEEKS||lines.length>MAX_WEEKS)throw Error('Provide 96 to 260 finalized, consecutive reporting weeks.');
+  rows=lines.map((line,i)=>{
+   const [d,v,...rest]=split(line);
+   if(rest.length||!validDate(d)||d>closed)throw Error('Invalid date, unfinished reporting week, or column count in row '+(i+2)+'.');
+   if(!/^\d+(\.\d{1,3})?$/.test(v||'')||!Number.isFinite(+v)||+v>1e8||(!spec.decimal&&!Number.isInteger(+v)))throw Error('Invalid aggregate in row '+(i+2)+'. Use a nonnegative '+(spec.decimal?'number (up to 3 decimal places)':'whole number')+'.');
+   return [d,+v];
+  }).sort((a,b)=>a[0].localeCompare(b[0]));
+ }
+ if(rows.some((r,i)=>i>0&&Date.parse(r[0])-Date.parse(rows[i-1][0])!==7*DAY))throw Error('Reporting weeks must be unique and consecutive. Missing weeks cannot be replaced with zero.');
+ return rows;
+}
+function syntheticSeries(metric,asof=localReviewDate(),n=112){
+ metricSpec(metric);
+ const src=synthetic(lastClosedSaturday(asof),n);
+ return src.map((r,i)=>{
+  let value=SCHEMA.includes(metric)?r[SCHEMA.indexOf(metric)]:metric==='ed_arrivals'?Math.round(r[1]*3.7+((i*7)%23)):metric==='weekly_admissions'?Math.round(r[2]*1.2+((i*11)%9)):metric==='inpatient_beds_used_avg'?Math.round((r[2]*.85+15)*10)/10:metric==='stockout_incidents'?Math.max(0,Math.round(1.1+1.4*Math.sin(i*2*Math.PI/26)+(i*11%5)*.45)):Math.max(0,Math.round(9+8*Math.sin(i*2*Math.PI/52)+(i*13%7)*1.5));
+  return [r[0],value];
+ });
+}
+function serializeSeries(metric,rows=[]){metricSpec(metric);return 'week_ending,'+metric+'\n'+rows.map(r=>r.join(',')).join('\n')+(rows.length?'\n':'')}
+function runReview(rows,metric,h,asof,source){
+ if(!['synthetic','local'].includes(source))throw Error('Unrecognized research source.');
+ // Revalidate all fields at the moment of computation; local forward estimates are never released.
+ const clean=parseSeriesCSV(serializeSeries(metric,rows),metric,asof);
+ return analyzeSeries(clean.map(r=>r[1]),clean.map(r=>r[0]),metric,h,asof,source==='synthetic'?'synthetic':'historical');
+}
+if(typeof module!=='undefined')module.exports={METRICS,SETTINGS,localReviewDate,lastClosedSaturday,parseSeriesCSV,syntheticSeries,serializeSeries,runReview};
+
+// Optional, narrowly defined aggregate predictors. Imported inputs remain local
+// and only enable historical research; no individual or demographic records.
+const CONTEXT_OPTIONS={
+ temperature_c:{label:'Average outdoor temperature',unit:'°C',min:-90,max:65,decimal:true,description:'Historical weekly mean temperature for a consistent public weather region.'},
+ precipitation_mm:{label:'Weekly precipitation',unit:'mm',min:0,max:2500,decimal:true,description:'Historical weekly total precipitation from the same public weather region.'},
+ closure_days:{label:'Recorded closure days',unit:'days',min:0,max:7,description:'Days the facility was closed in each completed week.'},
+ community_resp_rate:{label:'Community respiratory admission rate',unit:'per 100,000',min:0,max:100000,decimal:true,description:'Historical public health surveillance for a consistent catchment area.'},
+ other_service_volume:{label:'Other aggregate service volume',unit:'visits',min:0,max:1e8,description:'Historical weekly totals from a distinct service; never individual records or the target itself.'},
+ available_service_hours:{label:'Recorded service hours available',unit:'hours',min:0,max:1e8,decimal:true,description:'Historical aggregate service availability; not a future roster or recommended staffing level.'},
+ scheduled_visit_total:{label:'Historical scheduled visits',unit:'visits',min:0,max:1e8,description:'Historical weekly total of scheduled visits; no individual bookings or future schedules.'},
+ scheduled_staff_hours_total:{label:'Historical scheduled staff hours',unit:'hours',min:0,max:1e8,decimal:true,description:'Historical finalized aggregate hours scheduled; no roster or worker details.'},
+ nonmed_inventory_onhand:{label:'Historical non-medication inventory',unit:'units',min:0,max:1e8,description:'Historical end-of-week units on hand for one consistently defined routine non-medication item.'},
+ nonmed_units_received:{label:'Historical non-medication units received',unit:'units',min:0,max:1e8,description:'Actual units received during completed weeks; not future orders or medication stock.'},
+ holiday_days:{label:'Historical holiday days',unit:'days',min:0,max:7,description:'Public holiday count in the completed reporting week.'},
+ high_aqi_days:{label:'Historical poor air quality days',unit:'days',min:0,max:7,description:'Completed-week days above AQI 100 in a consistent public region.'},
+ completed_visits_total:{label:'Historical completed visits',unit:'visits',min:0,max:1e8,description:'Finalized weekly completed visits for a distinct, consistently defined service. No encounter records. Used in a paired quarterly-cadence test.'},
+ regional_initial_claims:{label:'Regional initial unemployment claims',unit:'claims',min:0,max:1e8,description:'Finalized historical weekly initial unemployment claim count for one consistent region and publication vintage; not a direct measure of clinic vacancies.'},
+ nonmed_supplier_lead_days:{label:'Historical supplier lead time',unit:'days',min:0,max:3650,decimal:true,description:'Mean completed delivery lead time (days) for one consistent routine non-medication item group. Omit if no reliable historical deliveries; never substitute missing weeks with zero.'}
+};
+const GOALS={demand:['ed_arrivals','weekly_admissions','inpatient_beds_used_avg','appointments_requested','visits_completed'],supplies:['consumable_units_used','stockout_incidents'],workforce:['worked_staff_hours','unfilled_staff_hours']};
+SETTINGS.ngo=[...SETTINGS.clinic];
+function contextAllowed(key,metric){
+ if(key==='completed_visits_total')return GOALS.demand.includes(metric)&&metric!=='visits_completed';
+ if(key==='regional_initial_claims')return GOALS.workforce.includes(metric);
+ if(key==='nonmed_supplier_lead_days')return GOALS.supplies.includes(metric);
+ return true;
+}
+function contextKeys(keys,metric=null){
+ if(!Array.isArray(keys)||keys.length>3||new Set(keys).size!==keys.length||keys.some(k=>!Object.prototype.hasOwnProperty.call(CONTEXT_OPTIONS,k)))throw Error('Choose at most three distinct supported context variables.');
+ if(metric&&keys.some(k=>!contextAllowed(k,metric)))throw Error('A selected aggregate context field does not match this research measure.');
+ return keys;
+}
+function serializeStudy(metric,keys=[],rows=[]){
+ metricSpec(metric);contextKeys(keys,metric);
+ return ['week_ending',metric,...keys].join(',')+'\n'+rows.map(r=>r.join(',')).join('\n')+(rows.length?'\n':'');
+}
+function parseStudyCSV(text,metric,keys=[],asof=localReviewDate()){
+ contextKeys(keys,metric);
+ if(!keys.length)return parseSeriesCSV(text,metric,asof);
+ if(typeof text!=='string'||text.length>1_000_000)throw Error('CSV exceeds 1 MB.');
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/),split=line=>line.split(',').map(x=>x.trim().replace(/^"([^"]*)"$/,'$1'));
+ const header=split(lines.shift()||'');
+ if(header.join(',')!==['week_ending',metric,...keys].join(','))throw Error('Use the exact selected columns from the new template, in order. Never include identifiers or extra fields.');
+ if(lines.length<MIN_WEEKS||lines.length>MAX_WEEKS)throw Error('Provide 96 to 260 consecutive finalized reporting weeks.');
+ const parsed=lines.map((line,i)=>{
+  const fields=split(line);
+  if(fields.length!==2+keys.length)throw Error('Incorrect column count in row '+(i+2)+'.');
+  const context=keys.map((key,j)=>{
+   const spec=CONTEXT_OPTIONS[key],v=fields[j+2];
+   if(!/^-?\d+(\.\d{1,3})?$/.test(v)||!Number.isFinite(+v)||+v<spec.min||+v>spec.max||(!spec.decimal&&!Number.isInteger(+v)))throw Error('Invalid '+spec.label+' in row '+(i+2)+'.');
+   return +v;
+  });
+  return [fields[0],fields[1],...context];
+ }).sort((a,b)=>a[0].localeCompare(b[0]));
+ const base=parseSeriesCSV(serializeSeries(metric,parsed.map(r=>r.slice(0,2))),metric,asof);
+ const rows=base.map((r,i)=>[...r,...parsed[i].slice(2)]);
+ for(let j=0;j<keys.length;j++)if(rows.every(r=>r[1]===r[2+j]))throw Error('A context column exactly duplicates the target. Choose a distinct measure.');
+ return rows;
+}
+function syntheticStudy(metric,keys=[],asof=localReviewDate(),n=112){
+ contextKeys(keys,metric);
+ return syntheticSeries(metric,asof,n).map((r,i)=>{
+  const v={temperature_c:Math.round((13+14*Math.sin((i-13)*2*Math.PI/52.18))*10)/10,precipitation_mm:Math.round((10+(i*17%27)+7*Math.sin(i*2*Math.PI/26))*10)/10,closure_days:i%13===0?1:0,community_resp_rate:Math.round((9+7*Math.cos(i*2*Math.PI/52.18)+(i*3%5))*10)/10,other_service_volume:Math.round(108+i*.3+12*Math.sin(i*2*Math.PI/52)+(i*7%13)),available_service_hours:Math.round(280+(i*13%31)),scheduled_visit_total:Math.round(220+.5*i+18*Math.cos(i*2*Math.PI/52)+i%7),scheduled_staff_hours_total:Math.round(350+i*.7+i%9),nonmed_inventory_onhand:Math.round(650+120*Math.cos(i*2*Math.PI/13)+(i%5)*12),nonmed_units_received:i%4===0?500:0,holiday_days:i%13===0?1:0,high_aqi_days:i%17===0?2:0,completed_visits_total:Math.round(140+i*.4+24*Math.cos(i*2*Math.PI/13)+(i%7)),regional_initial_claims:Math.round(400+45*Math.sin(i*2*Math.PI/26)+(i*13%43)),nonmed_supplier_lead_days:Math.round((9+2.5*Math.cos(i*2*Math.PI/26)+(i%5)*.7)*10)/10};
+  return [...r,...keys.map(k=>v[k])];
+ });
+}
+function runStudy(rows,metric,h,asof,source,keys=[],diagnostics=false){
+ if(!['synthetic','local'].includes(source))throw Error('Unrecognized research source.');
+ const clean=parseStudyCSV(serializeStudy(metric,keys,rows),metric,keys,asof);
+ const y=clean.map(r=>r[1]),dates=clean.map(r=>r[0]),aux=keys.map((_,j)=>clean.map(r=>r[j+2]));
+ const result=analyzeSeries(y,dates,metric,h,asof,source==='synthetic'?'synthetic':'historical','envelope',aux);
+ if(diagnostics){try{result.windowDiagnostics=windowDiagnostics(y,dates,h,aux,result)}catch{
+  result.windowDiagnostics=null;result.flags.push('Recent-window diagnostic failed; no fictional future estimate.');result.permitted=false;result.estimate=result.lo=result.hi=null;
+ }}
+ if(diagnostics&&(metric==='visits_completed'||keys.includes('completed_visits_total'))){
+  const visits=metric==='visits_completed'?y:aux[keys.indexOf('completed_visits_total')];
+  try{result.cadenceDiagnostic=quarterlyVisitDiagnostic(y,dates,h,visits,aux,result)}catch{
+   result.cadenceDiagnostic=null;result.flags.push('Quarterly cadence diagnostic unavailable; fictional forward estimate withheld.');result.permitted=false;result.estimate=result.lo=result.hi=null;
+  }
+ }
+ return result;
+}
+(()=>{
+ const el=n=>document.getElementById(n);
+ const metric=el('metric'), h=el('h'), btn=el('run'), asof='2026-12-27';
+ const names=['appointments_requested','visits_completed','worked_staff_hours','consumable_units_used','ed_arrivals','weekly_admissions','inpatient_beds_used_avg','stockout_incidents','unfilled_staff_hours'];
+ for(const k of names)metric.append(new Option(METRICS[k].label,k));
+ const set=[['closure_days','Closure days'],['temperature_c','Temperature'],['precipitation_mm','Rainfall'],['available_service_hours','Service hours'],['other_service_volume','Other visits'],['community_resp_rate','Respiratory activity']];
+ let serial=0;
+ const keys=()=>Array.from(el('inputs').querySelectorAll('input:checked'),e=>e.value);
+ function change(){
+   serial++;
+   const n=keys().length;
+   el('picked').textContent=n+' of 3 selected. '+(n===3?'Clear one to try another.':'Only measurements from past weeks are used.');
+   for(const b of el('inputs').querySelectorAll('input')) b.disabled=!b.checked&&n===3;
+   btn.disabled=n===0; el('result').hidden=true; el('message').textContent='';btn.textContent='Test factors';
+   for(const r of ['reason','weeks','scored','verdict','units'])el(r).replaceChildren();
+ }
+ for(const [k,label] of set){
+  const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=k;b.checked=k==='closure_days';l.append(b,label);el('inputs').append(l);
+ }
+ el('experiment').onsubmit=e=>e.preventDefault();
+ el('experiment').onchange=change;
+ el('clear').onclick=()=>{metric.selectedIndex=0;h.value='2';for(const b of el('inputs').querySelectorAll('input'))b.checked=b.value==='closure_days';change();metric.focus()};
+ const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+ const row=(id,values)=>{const t=el(id),tr=t.insertRow(),ths=t.closest('table').querySelectorAll('th');values.forEach((v,j)=>{const cell=tr.insertCell();cell.textContent=v;cell.dataset.label=ths[j].textContent})};
+ btn.onclick=()=>{
+  const id=++serial, metricName=metric.value,n=+h.value,k=keys();
+  if(!k.length||k.length>3)return;
+  el('result').hidden=true;el('message').textContent='Checking 16 earlier outcomes…';btn.disabled=true;btn.textContent='Testing…';
+  setTimeout(()=>{
+    if(serial!==id)return;
+    try {
+      const d=syntheticStudy(metricName,k,asof,112),d0=d.map(r=>r.slice(0,2));
+      const a=runStudy(d0,metricName,n,asof,'synthetic',[],false), b=runStudy(d,metricName,n,asof,'synthetic',k,false);
+      if(b.holdout.length!==16||a.holdout.length!==16||!b.holdout.every((v,i)=>v.actual===a.holdout[i].actual&&v.target===a.holdout[i].target)||![a,b].every(x=>[x.holdoutMAE,x.cov90,x.mean90Width].every(Number.isFinite))||Math.abs(b.targetOnlyMAE-a.holdoutMAE)>1e-6)throw Error();
+      const delta=b.holdoutMAE-a.holdoutMAE;
+      el('verdict').textContent=Math.abs(delta)<1e-8?'Average error stayed the same':delta<0?'Average error fell':'Average error rose';
+      const showError=Math.abs(delta)>=1e-8&&fmt(a.holdoutMAE)===fmt(b.holdoutMAE)?x=>x.toFixed(6):fmt;
+      const picked=CONTEXT_CANDIDATES.includes(b.selected);
+      el('reason').textContent=picked?'The selected method used the extra factors. Results apply only to this example.':'A history-only method performed best or tied during selection, so the extra factors were left out.';
+      el('scored').replaceChildren();el('weeks').replaceChildren();
+      for(const [l,r] of [['History only',a],['Extra factors offered',b]])row('scored',[l,showError(r.holdoutMAE),Math.round(r.cov90*16)+' of 16',fmt(r.mean90Width)]);
+      b.holdout.forEach((v,i)=>row('weeks',[d[v.target][0],fmt(v.actual),fmt(a.holdout[i][a.selected]),fmt(v[b.selected])]));
+      el('units').textContent='Error and range width are in '+METRICS[metricName].unit+'. Comparisons use unrounded errors. The target is 90% coverage over many weeks. Sixteen weeks give only a rough check.';
+      el('message').textContent='Test complete.';el('result').hidden=false;el('verdict').focus();
+    }catch(e){el('result').hidden=true;el('message').textContent='This example could not be scored. Reset and try another combination.'}
+    finally{btn.disabled=false;btn.textContent='Test factors'}
+  },40)
+ };
+ change();
+})();</script></body></html>
